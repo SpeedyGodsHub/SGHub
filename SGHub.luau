@@ -166,85 +166,86 @@ UserInputType==Enum.UserInputType.MouseMovement)then local an=am.Position-ah if
 an.Magnitude>5 then aj=true end if aj then ak(ai.X.Offset+an.X,ai.Y.Offset+an.Y)
 k[ac]={ab.Position.X.Offset,ab.Position.Y.Offset}end end end)_(h.InputEnded,
 function(am)if am~=ag then return end ag=nil if af and not aj then af()end end)
-end local ab={'','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'}local 
-function ac(ad)local ae=1 while ad>=1000 and ae<#ab do ad/=1000 ae+=1 end if ad
->=1000 then return string.format('%.2fe%d',ad/10^math.floor(math.log10(ad)),33+
-math.floor(math.log10(ad)))end return(ae==1 and tostring(math.floor(ad))or
-string.format('%.2f',ad)..ab[ae])end local ad=d.Shared.Configs local function ae
-()local af=e:get()local ag,ah={},{}local function ai(aj,ak,al,am,an)table.
-insert(ag,{group=aj,name=ak,info=al,ratio=am,category=an or ak})end local 
-function aj(ak,al)local am,an=pcall(al)if not am then table.insert(ah,ak..' '..
-tostring(an))ai(3,ak,'Donn\u{e9}es indisponibles')end end local function ak(al,
-am)local an=table.clone(al[am]or{})al[am]=an return an end local function al(am,
-an,ao,ap,aq,ar)local as=require(A[am])local function at(au)local av=1 local 
-function aw(ax)if not aq or ax.id==aq then av+=(ax.mult and ax.mult.Power or 0)
-end end as(au,aw,aw)return av end local au=table.clone(af)ap(au)local av=at(au)/
-at(af)if av>1.000001 then ai(1,an,ao,av,ar or am)end return av end local 
-function am(an,ao)table.sort(ao)if#ao==0 then ai(2,an,'Collection compl\u{e8}te'
-)end for ap,aq in ao do ai(2,an,aq)end end for an,ao in A:GetChildren()do if ao:
-IsA('ModuleScript')then aj(ao.Name,function()local function ap(aq)local ar=aq.
-mult and aq.mult.Power if ar and ar>0 then ai(3,ao.Name..'  \u{b7}  \u{d7}'..(ar
-<999 and string.format('%.2f',1+ar)or ac(1+ar)),tostring(aq.sourceName or aq.id
-or ao.Name),nil,ao.Name)end end require(ao)(af,ap,ap)end)end end aj(
-'Succ\u{e8}s',function()for an,ao in G do if not(af.Achievements or{})[ao.id]
-then local ap=I.Directory[ao.id]local aq,ar=pcall(I.GetStatValue,I,ap,af)local
-as=aq and type(ar)=='number'and type(ap.Target)=='number'and('  \u{b7}  '..ac(ar
-)..' / '..ac(ap.Target))or''local at=string.lower(ao.id..' '..(ap.Category or'')
-..' '..(ap.Statistic or''))local au=at:find('raid')and'Succ\u{e8}s de raid'or at
-:find('dungeon')and'Succ\u{e8}s de donjon'or'Autres succ\u{e8}s'al(
-'Achievements',ao.title,'Succ\u{e8}s +'..ao.value..' %'..as,function(av)ak(av,
-'Achievements')[ao.id]=os.time()end,nil,au)end end end)aj('Champions',function()
-local an=require(ad.Player.ChampionsConfig)local ao=af.Inventory.Champions or{}
-local ap=af.Equipped.Champions or{}local aq,ar={},{}local as,at=nil,-1 for au,av
-in ao do aq[av.Id]=true if ap[au]then local aw=table.clone(af)ak(ak(aw,
-'Equipped'),'Champions')[au]=nil local ax=E(B,aw)if ax>at then at,as=ax,au end
-if(av.Level or 1)<an.MAX_LEVEL then al('Champions',D[av.Id].Name..
-' \u{2192} niv. '..an.MAX_LEVEL,'\u{c9}quip\u{e9} \u{b7} niveau '..(av.Level or
-1),function(ay)ak(ak(ak(ay,'Inventory'),'Champions'),au).Level=an.MAX_LEVEL end)
-end end end local function au(av,aw,ax)local ay=ak(ak(av,'Equipped'),'Champions'
-)if as then ay[as]=nil end if not ax then ax='PulseAudit'ak(ak(av,'Inventory'),
-'Champions')[ax]={Id=aw,Level=an.MAX_LEVEL,Exp=0}end ay[ax]=true end local av={}
-for aw,ax in ao do if not ap[aw]and not av[ax.Id..':'..tostring(ax.Level)]then
-av[ax.Id..':'..tostring(ax.Level)]=true al('Champions','\u{c9}quiper '..D[ax.Id]
-.Name,'D\u{e9}j\u{e0} poss\u{e9}d\u{e9} \u{b7} niv. '..(ax.Level or 1),function(
-ay)au(ay,ax.Id,aw)end)end end for aw,ax in D do if not aq[aw]then local ay=''for
-az,aA in require(ad.Champions).Zones do if aA[aw]then ay=az break end end table.
-insert(ar,ax.Name..' \u{b7} '..ay)al('Champions',ax.Name..' \u{b7} niv. '..an.
-MAX_LEVEL,ay..' \u{b7} '..(as and'remplace le plus faible'or
-'\u{e0} \u{e9}quiper'),function(az)au(az,aw)end)end end am(
-'Persos hors inventaire',ar)end)local an={CurseGacha='Curse',ChristmasGacha=
-'SantasCrew',LineageGacha='Lineage',DoujutsuGacha='Doujutsu'}for ao,ap in
-require(ad.GachaConfig).Directory do aj(ao,function()local aq=(af.GachaOwned or{
-})[ao]or{}local ar={}for as,at in ap.Items do if not aq[as]then table.insert(ar,
-at.Name..' \u{b7} '..tostring(ap.RequireZone or''))end if an[ao]then local au=((
-(af.GachaUpgrades or{})[ao]or{})[as]or{}).Level or 1 local av=ap.Progression and
-#ap.Progression.Requirements+1 or 1 local function aw(ax)al('Gacha',at.Name..
-' \u{b7} niv. '..ax,ap.DisplayName..' \u{b7} '..(not aq[as]and'\u{e0} obtenir'or
-ax>au and'\u{e0} am\u{e9}liorer'or'\u{e0} \u{e9}quiper'),function(ay)ak(ay,
-'Equipped')[an[ao] ]=as ak(ak(ay,'GachaOwned'),ao)[as]=true ak(ak(ay,
-'GachaUpgrades'),ao)[as]={Level=ax,Progress=0}end,'Gacha/'..ao)end if aq[as]and
-af.Equipped[an[ao] ]~=as then aw(au)end if not aq[as]or au<av then aw(av)end
-elseif ao=='SwordGacha'and af.Swords then local au=0 for av,aw in af.Swords.List
-or{}do if aw.Id==as then au=math.max(au,aw.Stars or 0)end end for av,aw in{
-'Right','Left'}do if aw=='Right'or af.Swords.Left then al('Swords',at.Name..
-' \u{b7} '..au..' \u{2605}','\u{c9}p\u{e9}e \u{b7} '..(aw=='Right'and'droite'or
-'gauche'),function(ax)local ay=ak(ax,'Swords')ak(ay,'List').PulseAudit={Id=as,
-Stars=au}ay[aw]='PulseAudit'ak(ax,'Equipped')[aw=='Right'and'Sword'or'SwordLeft'
-]=as end)end end end end am('Gacha \u{b7} '..ap.DisplayName,ar)end)end aj(
-'Progression',function()local ao=require(ad.Player.UpgradesConfig).Upgrades.
-Power local ap=af.Upgrades.Power or 0 if ap<#ao.Costs then al('Upgrades',
-'Power \u{b7} niv. '..(ap+1),'Donjon \u{b7} co\u{fb}t '..ac(ao.Costs[ap+1]),
-function(aq)ak(aq,'Upgrades').Power=ap+1 end)end if af.Rankup.Level<g.MAX_LEVEL
-then al('Rankup','Rang '..(af.Rankup.Level+1),'Apr\u{e8}s le prochain rebirth',
-function(aq)ak(aq,'Rankup').Level+=1 end)end for aq,ar in require(ad.
-ProgressionsConfig).List do local as=af.Progressions.Levels[aq]or 0 if as<ar.
-MaxLevel then al('Progressions',ar.DisplayName,'Niv. '..as..' \u{2192} '..(as+1)
-,function(at)ak(ak(at,'Progressions'),'Levels')[aq]=as+1 end)end end end)aj(
-'Missions secr\u{e8}tes',function()for ao,ap in require(ad.Quests).Directory do
-if ap.SecretPowerPercent and not af.Missions.Finished[ao..'_1']then al(
-'SecretMissions','Secret \u{b7} '..ap.ZoneRestriction,'Mission +'..ap.
-SecretPowerPercent..' %',function(aq)ak(ak(aq,'Missions'),'Finished')[ao..'_1']=
-os.time()end)end end end)aj('Niveau',function()local ao=require(ad.Player.
+end local ab={'','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','UD','DD',
+'TD','QdD','QnD','SxD','SpD','OcD','NvD','VgN','UvG','DVg','TVg','qtV','QnV',
+'SeV','SPG','OVG','NVG','TGN'}local function ac(ad)local ae=1 while ad>=1000 and
+ae<#ab do ad/=1000 ae+=1 end if ad>=1000 then return string.format('%.2fe%d',ad/
+10^math.floor(math.log10(ad)),33+math.floor(math.log10(ad)))end return(ae==1 and
+tostring(math.floor(ad))or string.format('%.2f',ad)..ab[ae])end local ad=d.
+Shared.Configs local function ae()local af=e:get()local ag,ah={},{}local 
+function ai(aj,ak,al,am,an)table.insert(ag,{group=aj,name=ak,info=al,ratio=am,
+category=an or ak})end local function aj(ak,al)local am,an=pcall(al)if not am
+then table.insert(ah,ak..' '..tostring(an))ai(3,ak,'Donn\u{e9}es indisponibles')
+end end local function ak(al,am)local an=table.clone(al[am]or{})al[am]=an return
+an end local function al(am,an,ao,ap,aq,ar)local as=require(A[am])local function 
+at(au)local av=1 local function aw(ax)if not aq or ax.id==aq then av+=(ax.mult
+and ax.mult.Power or 0)end end as(au,aw,aw)return av end local au=table.clone(af
+)ap(au)local av=at(au)/at(af)if av>1.000001 then ai(1,an,ao,av,ar or am)end
+return av end local function am(an,ao)table.sort(ao)if#ao==0 then ai(2,an,
+'Collection compl\u{e8}te')end for ap,aq in ao do ai(2,an,aq)end end for an,ao
+in A:GetChildren()do if ao:IsA('ModuleScript')then aj(ao.Name,function()local 
+function ap(aq)local ar=aq.mult and aq.mult.Power if ar and ar>0 then ai(3,ao.
+Name..'  \u{b7}  \u{d7}'..(ar<999 and string.format('%.2f',1+ar)or ac(1+ar)),
+tostring(aq.sourceName or aq.id or ao.Name),nil,ao.Name)end end require(ao)(af,
+ap,ap)end)end end aj('Succ\u{e8}s',function()for an,ao in G do if not(af.
+Achievements or{})[ao.id]then local ap=I.Directory[ao.id]local aq,ar=pcall(I.
+GetStatValue,I,ap,af)local as=aq and type(ar)=='number'and type(ap.Target)==
+'number'and('  \u{b7}  '..ac(ar)..' / '..ac(ap.Target))or''local at=string.
+lower(ao.id..' '..(ap.Category or'')..' '..(ap.Statistic or''))local au=at:find(
+'raid')and'Succ\u{e8}s de raid'or at:find('dungeon')and'Succ\u{e8}s de donjon'or
+'Autres succ\u{e8}s'al('Achievements',ao.title,'Succ\u{e8}s +'..ao.value..' %'..
+as,function(av)ak(av,'Achievements')[ao.id]=os.time()end,nil,au)end end end)aj(
+'Champions',function()local an=require(ad.Player.ChampionsConfig)local ao=af.
+Inventory.Champions or{}local ap=af.Equipped.Champions or{}local aq,ar={},{}
+local as,at=nil,-1 for au,av in ao do aq[av.Id]=true if ap[au]then local aw=
+table.clone(af)ak(ak(aw,'Equipped'),'Champions')[au]=nil local ax=E(B,aw)if ax>
+at then at,as=ax,au end if(av.Level or 1)<an.MAX_LEVEL then al('Champions',D[av.
+Id].Name..' \u{2192} niv. '..an.MAX_LEVEL,'\u{c9}quip\u{e9} \u{b7} niveau '..(av
+.Level or 1),function(ay)ak(ak(ak(ay,'Inventory'),'Champions'),au).Level=an.
+MAX_LEVEL end)end end end local function au(av,aw,ax)local ay=ak(ak(av,
+'Equipped'),'Champions')if as then ay[as]=nil end if not ax then ax='PulseAudit'
+ak(ak(av,'Inventory'),'Champions')[ax]={Id=aw,Level=an.MAX_LEVEL,Exp=0}end ay[ax
+]=true end local av={}for aw,ax in ao do if not ap[aw]and not av[ax.Id..':'..
+tostring(ax.Level)]then av[ax.Id..':'..tostring(ax.Level)]=true al('Champions',
+'\u{c9}quiper '..D[ax.Id].Name,'D\u{e9}j\u{e0} poss\u{e9}d\u{e9} \u{b7} niv. '..
+(ax.Level or 1),function(ay)au(ay,ax.Id,aw)end)end end for aw,ax in D do if not
+aq[aw]then local ay=''for az,aA in require(ad.Champions).Zones do if aA[aw]then
+ay=az break end end table.insert(ar,ax.Name..' \u{b7} '..ay)al('Champions',ax.
+Name..' \u{b7} niv. '..an.MAX_LEVEL,ay..' \u{b7} '..(as and
+'remplace le plus faible'or'\u{e0} \u{e9}quiper'),function(az)au(az,aw)end)end
+end am('Persos hors inventaire',ar)end)local an={CurseGacha='Curse',
+ChristmasGacha='SantasCrew',LineageGacha='Lineage',DoujutsuGacha='Doujutsu'}for
+ao,ap in require(ad.GachaConfig).Directory do aj(ao,function()local aq=(af.
+GachaOwned or{})[ao]or{}local ar={}for as,at in ap.Items do if not aq[as]then
+table.insert(ar,at.Name..' \u{b7} '..tostring(ap.RequireZone or''))end if an[ao]
+then local au=(((af.GachaUpgrades or{})[ao]or{})[as]or{}).Level or 1 local av=ap
+.Progression and#ap.Progression.Requirements+1 or 1 local function aw(ax)al(
+'Gacha',at.Name..' \u{b7} niv. '..ax,ap.DisplayName..' \u{b7} '..(not aq[as]and
+'\u{e0} obtenir'or ax>au and'\u{e0} am\u{e9}liorer'or'\u{e0} \u{e9}quiper'),
+function(ay)ak(ay,'Equipped')[an[ao] ]=as ak(ak(ay,'GachaOwned'),ao)[as]=true
+ak(ak(ay,'GachaUpgrades'),ao)[as]={Level=ax,Progress=0}end,'Gacha/'..ao)end if
+aq[as]and af.Equipped[an[ao] ]~=as then aw(au)end if not aq[as]or au<av then aw(
+av)end elseif ao=='SwordGacha'and af.Swords then local au=0 for av,aw in af.
+Swords.List or{}do if aw.Id==as then au=math.max(au,aw.Stars or 0)end end for av
+,aw in{'Right','Left'}do if aw=='Right'or af.Swords.Left then al('Swords',at.
+Name..' \u{b7} '..au..' \u{2605}','\u{c9}p\u{e9}e \u{b7} '..(aw=='Right'and
+'droite'or'gauche'),function(ax)local ay=ak(ax,'Swords')ak(ay,'List').PulseAudit
+={Id=as,Stars=au}ay[aw]='PulseAudit'ak(ax,'Equipped')[aw=='Right'and'Sword'or
+'SwordLeft']=as end)end end end end am('Gacha \u{b7} '..ap.DisplayName,ar)end)
+end aj('Progression',function()local ao=require(ad.Player.UpgradesConfig).
+Upgrades.Power local ap=af.Upgrades.Power or 0 if ap<#ao.Costs then al(
+'Upgrades','Power \u{b7} niv. '..(ap+1),'Donjon \u{b7} co\u{fb}t '..ac(ao.Costs[
+ap+1]),function(aq)ak(aq,'Upgrades').Power=ap+1 end)end if af.Rankup.Level<g.
+MAX_LEVEL then al('Rankup','Rang '..(af.Rankup.Level+1),
+'Apr\u{e8}s le prochain rebirth',function(aq)ak(aq,'Rankup').Level+=1 end)end
+for aq,ar in require(ad.ProgressionsConfig).List do local as=af.Progressions.
+Levels[aq]or 0 if as<ar.MaxLevel then al('Progressions',ar.DisplayName,'Niv. '..
+as..' \u{2192} '..(as+1),function(at)ak(ak(at,'Progressions'),'Levels')[aq]=as+1
+end)end end end)aj('Missions secr\u{e8}tes',function()for ao,ap in require(ad.
+Quests).Directory do if ap.SecretPowerPercent and not af.Missions.Finished[ao..
+'_1']then al('SecretMissions','Secret \u{b7} '..ap.ZoneRestriction,'Mission +'..
+ap.SecretPowerPercent..' %',function(aq)ak(ak(aq,'Missions'),'Finished')[ao..
+'_1']=os.time()end)end end end)aj('Niveau',function()local ao=require(ad.Player.
 LevelConfig)local ap=ao.GetAvailablePoints(af.LevelUp)if ap>0 or af.LevelUp.
 Level<ao.MAX_LEVEL then al('Level','Point en Power',ap>0 and(ap..
 ' points disponibles')or'Au prochain niveau',function(aq)local ar=ak(aq,
@@ -1112,780 +1113,798 @@ then return nil end if e:get('zone')==dP.ZoneRestriction then dO.there=dO.there
 or os.clock()if os.clock()-dO.there>30 then dO.tried=os.clock()dO.there=nil
 return nil end end return{zone=dP.ZoneRestriction,have=dQ and 1 or 0,need=1,name
 ='Qu\u{ea}te du jour',what=dQ and'Je r\u{e9}cup\u{e8}re les 100 diamants'or
-'Je vais la prendre',done=dQ~=nil}end local function dP()local dQ=e:get(
-'Missions.Finished')or{}local dR=e:get('Missions.OnGoing')or{}local function dS(
-dT,dU,dV,dW,dX,dY)local dZ=dM[dT].Quests[dU]return{zone=dV,diff=dW~='any'and dW
-or nil,have=dX or 0,need=dY,stage=dU,line=dT,name=dZ.Name,what=(dZ.Description
-or''):match('^Defeat [%d,]+ (.-)%.$')or dW,done=(dR[dT..'_'..dU]or{}).Completed
-==true}end local function dT(dU,dV)for dW,dX in dM do if dX.Category==dU and dX.
-ZoneRestriction==dV and not dQ[dW..'_1']then local dY,dZ=dX.Quests[1],dR[dW..
-'_1']or{}if not dZ.Completed then if dY.Objective.Type=='Slayer'then local d_=
-dS(dW,1,dV,dY.Objective.Target,dZ.Progress,dY.Objective.Goal)d_.what=d_.diff and
-d_.what or"N'importe quel ennemi"return d_ end for d_,d0 in dY.Objectives or{}do
-local d1=(dZ.ObjectiveProgress or{})[d0.Id]or 0 if d0.MinDifficulty and d1<d0.
-Goal then local d2=dS(dW,1,dV,d0.MinDifficulty,d1,d0.Goal)d2.what=(d0.Label or''
-):match('^Defeat [%d,]+ (.+)$')or d0.MinDifficulty return d2 end end end end end
-end local dU=dq.dailyTrip()if dU then return dU end local dV=dq.huntGoal()if dV
-then return dV end if dq.needTeam()then return dq.teamGoal()end for dW,dX in dq.
-chain do if dJ(dX.zone)then for dY=1,dX.finalStage do if not dQ[dX.lineId..'_'..
-dY]then local dZ=dM[dX.lineId].Quests[dY].Objective local d_=dS(dX.lineId,dY,dX.
-zone,dZ.Target,(dR[dX.lineId..'_'..dY]or{}).Progress,dZ.Goal)d_.of=dX.finalStage
-return not d_.done and dq.detour(d_)or d_ end end end end for dW,dX in dq.chain
-do local dY=dJ(dX.zone)and(dT('Trainer',dX.zone)or dT('SideQuests',dX.zone))if
-dY then return dY end end for dW,dX in dq.chain do local dY=dJ(dX.zone)and dT(
-'Secret',dX.zone)if dY then return dY end end if dq.noSpend then return nil end
-local dW=dq.collection()for dX,dY in dq.chain do for dZ,d_ in dW do if d_.zone==
-dY.zone then return{zone=dY.zone,have=d_.have,need=d_.need,name=d_.name,what=
+'Je vais la prendre',done=dQ~=nil}end local dP={at=-99,ids={},key=''}function dq
+.taken(dQ)if os.clock()-dP.at>10 then dP.at=os.clock()local dR,dS,dT={},{},game:
+GetService('HttpService')pcall(function()for dU,dV in listfiles('')do local dW=
+tostring(dV):match('SGHub%-live%-(%d+)%.json$')if dW and dW~=tostring(b.UserId)
+and a:GetPlayerByUserId(tonumber(dW))then pcall(function()if os.time()-(dT:
+JSONDecode(readfile('SGHub-live-'..dW..'.json')).at or 0)>600 then return end
+local dX=dT:JSONDecode(readfile('Pulse-'..dW..'.json'))if dX.farm.on and not dX.
+prog then for dY,dZ in dX.farm.picked do if dZ and not dR[dY]then dR[dY]=true
+table.insert(dS,dY)end end end end)end end end)table.sort(dS)dP.ids=dR dP.key=
+table.concat(dS,',')end return dq.prog and dP.ids[dQ]==true end function dq.
+takenKind(dQ,dR)for dS,dT in dR and dN[dQ].Spawners or{}do if dq.taken(dT.
+EnemyId)and dt[dT.EnemyId]and dt[dT.EnemyId].Difficulty==dR then return true end
+end return false end local function dQ()local dR=e:get('Missions.Finished')or{}
+local dS=e:get('Missions.OnGoing')or{}local function dT(dU,dV,dW,dX,dY,dZ)local
+d_=dM[dU].Quests[dV]return{zone=dW,diff=dX~='any'and dX or nil,have=dY or 0,need
+=dZ,stage=dV,line=dU,name=d_.Name,what=(d_.Description or''):match(
+'^Defeat [%d,]+ (.-)%.$')or dX,done=(dS[dU..'_'..dV]or{}).Completed==true}end
+local function dU(dV,dW)for dX,dY in dM do if dY.Category==dV and dY.
+ZoneRestriction==dW and not dR[dX..'_1']then local dZ,d_=dY.Quests[1],dS[dX..
+'_1']or{}if not d_.Completed then if dZ.Objective.Type=='Slayer'then local d0=
+dT(dX,1,dW,dZ.Objective.Target,d_.Progress,dZ.Objective.Goal)d0.what=d0.diff and
+d0.what or"N'importe quel ennemi"return not dq.takenKind(dW,d0.diff)and d0 or
+nil end for d0,d1 in dZ.Objectives or{}do local d2=(d_.ObjectiveProgress or{})[
+d1.Id]or 0 if d1.MinDifficulty and d2<d1.Goal and not dq.takenKind(dW,d1.
+MinDifficulty)then local d3=dT(dX,1,dW,d1.MinDifficulty,d2,d1.Goal)d3.what=(d1.
+Label or''):match('^Defeat [%d,]+ (.+)$')or d1.MinDifficulty return d3 end end
+end end end end local dV=dq.dailyTrip()if dV then return dV end local dW=dq.
+huntGoal()if dW then return dW end if dq.needTeam()then return dq.teamGoal()end
+for dX,dY in dq.chain do if dJ(dY.zone)then for dZ=1,dY.finalStage do if not dR[
+dY.lineId..'_'..dZ]then local d_=dM[dY.lineId].Quests[dZ].Objective local d0=dT(
+dY.lineId,dZ,dY.zone,d_.Target,(dS[dY.lineId..'_'..dZ]or{}).Progress,d_.Goal)d0.
+of=dY.finalStage return not d0.done and dq.detour(d0)or d0 end end end end for
+dX,dY in dq.chain do local dZ=dJ(dY.zone)and(dU('Trainer',dY.zone)or dU(
+'SideQuests',dY.zone))if dZ then return dZ end end for dX,dY in dq.chain do
+local dZ=dJ(dY.zone)and dU('Secret',dY.zone)if dZ then return dZ end end if dq.
+noSpend then return nil end local dX=dq.collection()for dY,dZ in dq.chain do for
+d_,d0 in dX do if d0.zone==dZ.zone then return{zone=dZ.zone,have=d0.have,need=d0
+.need,name=d0.name,what=
 "N'importe quel ennemi, pour gagner pi\u{e8}ces et jetons",tokens=true}end end
-end return nil end local dQ=require(ad.GachaConfig).Directory local dR=require(
-ad.ProgressionsConfig)function dq.collection()local dS,dT=e:get(),{}for dU,dV in
-dR.List do local dW=(dS.Progressions.Levels or{})[dU]or 0 if dW<dV.MaxLevel and
-dR.IsUnlocked(dU,dS)==true then table.insert(dT,{kind='progress',id=dU,zone=dV.
-Zone,name=dV.DisplayName,have=dW,need=dV.MaxLevel,cost=dR.GetCost(dU,dW),bag=dS.
-Inventory.Items[dV.Token]or 0})end end for dU,dV in dQ do local dW,dX=0,0 for dY
-in dV.Items do dX+=1 if((dS.GachaOwned or{})[dU]or{})[dY]then dW+=1 end end if
-dW<dX and dJ(dV.RequireZone)then table.insert(dT,{kind='gacha',id=dU,zone=dV.
-RequireZone,name='Gacha '..dV.DisplayName,have=dW,need=dX,cost=dV.Cost.Amount,
-bag=dS.Inventory.Items[dV.Cost.SubType]or 0})end end table.sort(dT,function(dU,
-dV)return dU.id<dV.id end)return dT end dq.journal={}function dq.say(dS)table.
-insert(dq.journal,os.date('%H:%M')..'   '..dS)if#dq.journal>40 then table.
-remove(dq.journal,1)end end local dS=require(ad.Player.ChampionsGachaConfig)
-local function dT()local dU for dV,dW in dq.chain do if dS.Zones[dW.zone]and dJ(
-dW.zone)then dU=dW.zone end end return dU end local dU='christmasvillage'local 
-function dV(dW)for dX,dY in(dS.Zones[dW]or{}).Champions or{}do if dY.Rarity.Name
-=='Legendary'then return dY.Drop.Multiplier end end return 0 end local function 
-dW()local dX,dY=dT(),dS.Zones[dU]if dY and dN[dU]and(e:get(dY.Cost.Type)or 0)>=
-dY.Cost.Amount then local dZ=dX and dS.Zones[dX].Cost if not dZ or dV(dU)>dV(dX)
-or(e:get(dZ.Type)or 0)<dZ.Amount then return dU end end return dX end local dX
-local dY={at=-9}local function dZ(d_)return d_=='Legendary'or d_=='Mythic'or d_
-=='Secret'end local function d_()dY.champs,dY.crew=false,false local d0=dQ.
-ChristmasGacha if not dS.Zones[dU]or not dN[dU]or not dq.summon or dq.noSpend or
-dJ('dragonplanet')then return false end dX=dX or os.clock()local d1=e:get('zone'
-)if d1==dU or d1=='ChristmasRaid'then dq.sawXmas=true k.xmasAt=k.xmasAt or os.
-time()end if not dq.sawXmas and os.clock()-dX>60 then return false end if k.
-xmasAt and os.time()-k.xmasAt>1800 then return false end local d2,d3={},0 for d4
-,d5 in dS.Zones[dU].Champions do if dZ(d5.Rarity.Name)then d2[d5.Drop.Id]=true
-end end for d4,d5 in e:get('Inventory.Champions')or{}do if d2[d5.Id]then d3+=1
-end end local d4={}local d5,d6=pcall(function()return ag:GetChampionsEquipLimit(
-ag:GetEntity(d4,e:get()))end)ag:ReleaseEntity(d4)dY.have,dY.slots=d3,d5 and
-tonumber(d6)or 1 dY.champs=d3<dY.slots dY.crew=d0~=nil for d7,d8 in d0 and d0.
-Items or{}do if dZ(d8.Rarity.Name)and((e:get('GachaOwned')or{}).ChristmasGacha
-or{})[d7]then dY.crew=false end end return dY.champs or dY.crew end function dq.
-needTeam()if os.clock()-dY.at>1 then dY.at=os.clock()dY.now=d_()end return dY.
-now end local function d0(d1)local d2=as(e:get(),1,nil,d1)local d3,d4=math.max(
-d2.dps,d2.hit*2),nil for d5,d6 in dN[d1].Spawners do local d7=dt[d6.EnemyId]
-local d8=d7 and(d6.MaxHealth or d7.MaxHealth)if d8 and d7.Difficulty~='Boss'and(
-not d4 or(d8<=d3*6 and d8>d4.hp)or(d4.hp>d3*6 and d8<d4.hp))then d4={hp=d8,diff=
-d7.Difficulty,name=d7.DisplayName}end end return d4,d3 end local d1={}function
-dq.detour(d2)if dq.noSpend or not d2.diff then return nil end local d3=d2.line..
-d2.stage if d1.key~=d3 then d1={key=d3,at=-99}end if os.clock()-d1.at>10 then d1
-.at=os.clock()local d4,d5=d0(d2.zone)local d6 for d7,d8 in dN[d2.zone].Spawners
-do local d9=dt[d8.EnemyId]if d9 and d9.Difficulty==d2.diff then d6=math.max(d6
-or 0,d8.MaxHealth or d9.MaxHealth or 0)end end d1.left=d6 and d5>0 and(d2.need-
-d2.have)*d6/d5 or 0 local d7=d1.goal and d1.goal.zone d1.goal=nil local d8=dJ(dq
-.chain[#dq.chain].zone)and 1 or 6 if d1.left>(d1.on and 1200 or 1800)*d8 then
-for d9=#dq.chain,1,-1 do local ea=dq.chain[d9].zone for eb,ec in not d1.goal and
-dJ(ea)and dq.collection()or{}do if ec.zone==ea and ec.bag<ec.cost*(d7==ea and
-300 or 100)then local ed=ea==d2.zone and d4 or d0(ea)d1.goal=ed and{zone=ea,diff
-=ed.diff,have=ec.have,need=ec.need,name=ec.name,what=ed.name..' ('..ed.diff..
-'), pour gagner pi\u{e8}ces et jetons',tokens=true}break end end end if not d1.
-goal and d4 then d1.goal={zone=d2.zone,diff=d4.diff,have=d2.have,need=d2.need,
-name=d2.name..' (plus tard)',what=d4.name..' ('..d4.diff..
-'), pour gagner des pi\u{e8}ces',tokens=true}end end local d9=d1.goal~=nil if d9
-~=(d1.on or false)then dq.say(d9 and d2.name..' : trop long ('..math.ceil(d1.
-left/60).." min), je gagne en force d'abord"or d2.name..
-" : assez fort, j'y retourne")end d1.on=d9 end return d1.goal end local d2={at=-
-99}local d3=ad:FindFirstChild('HunterRankConfig')and require(ad.HunterRankConfig
-)local d4={Hard=true,['Ultra Hard']=true,Insane=true,Boss=true}function dq.
-huntTask(d5)local d6=dq.hunter and d3 and e:get('HunterRank.Missions')or{}local
-d7=d6[tostring(d5)]or d6[d5]return d7 and(d7.Progress or 0)<(d7.Goal or 0)and d7
-or nil end function dq.huntGoal()if os.clock()-d2.at<1 then return d2.goal end
-d2.at=os.clock()local d5=dq.huntTask(1)if not d5 then d2.goal=nil d2.key=nil
-return nil end local d6=d5.Id..d5.Goal if d2.key~=d6 then local d7,d8 for d9=#dq
-.chain,1,-1 do local ea=dq.chain[d9].zone if dJ(ea)then local eb,ec=d0(ea)local
-ed d7,d8=ea,{}for ee,ef in dN[ea].Spawners do local eg=dt[ef.EnemyId]local eh=eg
-and(ef.MaxHealth or eg.MaxHealth)if eh and(d5.Id=='Kills'or d5.Id=='Bosses'and
-eg.Difficulty=='Boss'or d5.Id=='HardKills'and d4[eg.Difficulty])then if eh<=ec*2
-then d8[eg.Difficulty]=true end if not ed or eh<ed.hp then ed={hp=eh,diff=eg.
-Difficulty}end end end if next(d8)then break end if ed then d8[ed.diff]=true end
-end end if not d7 then return nil end d2.key=d6 d2.zone=d7 d2.diffs=d8 end local
-d7=d5.Id=='Bosses'and'boss'or d5.Id=='HardKills'and'ennemis Hard ou plus'or
-'ennemis'd2.goal={zone=d2.zone,diff=d5.Id,diffs=d2.diffs,have=d5.Progress or 0,
-need=d5.Goal,name='Rang de chasseur',what=d5.Goal..' '..d7}return d2.goal end
-task.spawn(function()local d5,d6=nil,-999 while s.Parent do task.wait(3)if dq.
-hunter and d3 then local d7,d8=pcall(function()local d7=require(d.Client.UI.
-InterfaceManager)if not d3.IsStarted(e:get())and dJ(d3.ZONE)and dN[e:get('zone')
-]and os.clock()-d6>60 and not d7:getDisplayingUi()then d6=os.clock()d7:openUi(
-'Teleport')task.wait(2)d7:closeUi('Teleport')end local d8=e:get(
-'HunterRank.Level')or 0 if d5 and d8>d5 then dq.say('Rang de chasseur : niveau '
-..d8..' / '..d3.MAX_LEVEL)end d5=d8 end)if not d7 then l.event(3,'Chasseur : '..
-tostring(d8))end end end end)function dq.teamGoal()local d5=d0(dU)return{zone=dU
-,diff=d5.diff,have=dY.have,need=dY.slots,name=dY.champs and
-'\u{c9}quipe l\u{e9}gendaire de No\u{eb}l'or"Gacha Santa's Crew l\u{e9}gendaire"
-,what=d5.name..' ('..d5.diff..')',tokens=true}end local d5={}local function d6(
-d7)local d8=c:FindFirstChild('Summon')local d9=d8 and d8:FindFirstChild(d7)
-return d9 and d9:FindFirstChild('Button'),d9 end local function d7()if d5.kind==
-'champion'then local d8=d6('Stop')if d8 then firesignal(d8.Activated)end elseif
-d5.id then pcall(dr.Fire,dr,'spins/stop',d5.id)end d5={}end local d8 local 
-function d9()if d8 and os.clock()-d8<120 or not firesignal or dq.broken.swords
-then return end local ea=require(d.Client.UI.InterfaceManager)if ea:
-getDisplayingUi()then return end d8=os.clock()task.spawn(function()local eb,ec=
-pcall(function()local eb=c.Main.Container.Inventory ea:openUi('Inventory')task.
-wait(1)firesignal(eb.Tabs.Scroll.Swords.Button.Activated)task.wait(0.6)
-firesignal(eb.Swords.Toolbar.FuseAll.Button.Activated)task.wait(2)end)pcall(
-function()ea:closeUi('Inventory')end)pcall(dr.Fire,dr,'swords/equipBest')dq.say(
-eb and
+end return nil end local dR=require(ad.GachaConfig).Directory local dS=require(
+ad.ProgressionsConfig)function dq.collection()local dT,dU=e:get(),{}for dV,dW in
+dS.List do local dX=(dT.Progressions.Levels or{})[dV]or 0 if dX<dW.MaxLevel and
+dS.IsUnlocked(dV,dT)==true then table.insert(dU,{kind='progress',id=dV,zone=dW.
+Zone,name=dW.DisplayName,have=dX,need=dW.MaxLevel,cost=dS.GetCost(dV,dX),bag=dT.
+Inventory.Items[dW.Token]or 0})end end for dV,dW in dR do local dX,dY=0,0 for dZ
+in dW.Items do dY+=1 if((dT.GachaOwned or{})[dV]or{})[dZ]then dX+=1 end end if
+dX<dY and dJ(dW.RequireZone)then table.insert(dU,{kind='gacha',id=dV,zone=dW.
+RequireZone,name='Gacha '..dW.DisplayName,have=dX,need=dY,cost=dW.Cost.Amount,
+bag=dT.Inventory.Items[dW.Cost.SubType]or 0})end end table.sort(dU,function(dV,
+dW)return dV.id<dW.id end)return dU end dq.journal={}function dq.say(dT)table.
+insert(dq.journal,os.date('%H:%M')..'   '..dT)if#dq.journal>40 then table.
+remove(dq.journal,1)end end local dT=require(ad.Player.ChampionsGachaConfig)
+local function dU()local dV for dW,dX in dq.chain do if dT.Zones[dX.zone]and dJ(
+dX.zone)then dV=dX.zone end end return dV end local dV='christmasvillage'local 
+function dW(dX)for dY,dZ in(dT.Zones[dX]or{}).Champions or{}do if dZ.Rarity.Name
+=='Legendary'then return dZ.Drop.Multiplier end end return 0 end local function 
+dX()local dY,dZ=dU(),dT.Zones[dV]if dZ and dN[dV]and(e:get(dZ.Cost.Type)or 0)>=
+dZ.Cost.Amount then local d_=dY and dT.Zones[dY].Cost if not d_ or dW(dV)>dW(dY)
+or(e:get(d_.Type)or 0)<d_.Amount then return dV end end return dY end local dY
+local dZ={at=-9}local function d_(d0)return d0=='Legendary'or d0=='Mythic'or d0
+=='Secret'end local function d0()dZ.champs,dZ.crew=false,false local d1=dR.
+ChristmasGacha if not dT.Zones[dV]or not dN[dV]or not dq.summon or dq.noSpend or
+dJ('dragonplanet')then return false end dY=dY or os.clock()local d2=e:get('zone'
+)if d2==dV or d2=='ChristmasRaid'then dq.sawXmas=true k.xmasAt=k.xmasAt or os.
+time()end if not dq.sawXmas and os.clock()-dY>60 then return false end if k.
+xmasAt and os.time()-k.xmasAt>1800 then return false end local d3,d4={},0 for d5
+,d6 in dT.Zones[dV].Champions do if d_(d6.Rarity.Name)then d3[d6.Drop.Id]=true
+end end for d5,d6 in e:get('Inventory.Champions')or{}do if d3[d6.Id]then d4+=1
+end end local d5={}local d6,d7=pcall(function()return ag:GetChampionsEquipLimit(
+ag:GetEntity(d5,e:get()))end)ag:ReleaseEntity(d5)dZ.have,dZ.slots=d4,d6 and
+tonumber(d7)or 1 dZ.champs=d4<dZ.slots dZ.crew=d1~=nil for d8,d9 in d1 and d1.
+Items or{}do if d_(d9.Rarity.Name)and((e:get('GachaOwned')or{}).ChristmasGacha
+or{})[d8]then dZ.crew=false end end return dZ.champs or dZ.crew end function dq.
+needTeam()if os.clock()-dZ.at>1 then dZ.at=os.clock()dZ.now=d0()end return dZ.
+now end local function d1(d2)local d3=as(e:get(),1,nil,d2)local d4,d5=math.max(
+d3.dps,d3.hit*2),nil for d6,d7 in dN[d2].Spawners do local d8=dt[d7.EnemyId]
+local d9=d8 and(d7.MaxHealth or d8.MaxHealth)if d9 and d8.Difficulty~='Boss'and
+not dq.taken(d7.EnemyId)and(not d5 or(d9<=d4*6 and d9>d5.hp)or(d5.hp>d4*6 and d9
+<d5.hp))then d5={hp=d9,diff=d8.Difficulty,name=d8.DisplayName}end end return d5,
+d4 end local d2={}function dq.detour(d3)local d4=dq.takenKind(d3.zone,d3.diff)if
+dq.noSpend and not d4 or not d3.diff then return nil end local d5=d3.line..d3.
+stage..tostring(d4)if d2.key~=d5 then d2={key=d5,at=-99}end if os.clock()-d2.at>
+10 then d2.at=os.clock()local d6,d7=d1(d3.zone)local d8 for d9,ea in dN[d3.zone]
+.Spawners do local eb=dt[ea.EnemyId]if eb and eb.Difficulty==d3.diff then d8=
+math.max(d8 or 0,ea.MaxHealth or eb.MaxHealth or 0)end end d2.left=d4 and math.
+huge or d8 and d7>0 and(d3.need-d3.have)*d8/d7 or 0 local d9=d2.goal and d2.goal
+.zone d2.goal=nil local ea=dJ(dq.chain[#dq.chain].zone)and 1 or 6 if d2.left>(d2
+.on and 1200 or 1800)*ea then for eb=#dq.chain,1,-1 do local ec=dq.chain[eb].
+zone for ed,ee in not d2.goal and dJ(ec)and dq.collection()or{}do if ee.zone==ec
+and ee.bag<ee.cost*(d9==ec and 300 or 100)then local ef=ec==d3.zone and d6 or
+d1(ec)d2.goal=ef and{zone=ec,diff=ef.diff,have=ee.have,need=ee.need,name=ee.name
+,what=ef.name..' ('..ef.diff..'), pour gagner pi\u{e8}ces et jetons',tokens=true
+}break end end end if not d2.goal and d6 then d2.goal={zone=d3.zone,diff=d6.diff
+,have=d3.have,need=d3.need,name=d3.name..' (plus tard)',what=d6.name..' ('..d6.
+diff..'), pour gagner des pi\u{e8}ces',tokens=true}end end local eb=d2.goal~=nil
+if eb~=(d2.on or false)then dq.say(d4 and d3.name..
+' : je laisse ces mobs \u{e0} ton autre compte'or eb and d3.name..
+' : trop long ('..math.ceil(d2.left/60).." min), je gagne en force d'abord"or d3
+.name.." : assez fort, j'y retourne")end d2.on=eb end return d2.goal end local
+d3={at=-99}local d4=ad:FindFirstChild('HunterRankConfig')and require(ad.
+HunterRankConfig)local d5={Hard=true,['Ultra Hard']=true,Insane=true,Boss=true}
+function dq.huntTask(d6)local d7=dq.hunter and d4 and e:get(
+'HunterRank.Missions')or{}local d8=d7[tostring(d6)]or d7[d6]return d8 and(d8.
+Progress or 0)<(d8.Goal or 0)and d8 or nil end function dq.huntGoal()if os.
+clock()-d3.at<1 then return d3.goal end d3.at=os.clock()local d6=dq.huntTask(1)
+if not d6 then d3.goal=nil d3.key=nil return nil end dq.taken()local d7=d6.Id..
+d6.Goal..(dq.prog and dP.key or'')if d3.key~=d7 then local d8,d9 for ea=#dq.
+chain,1,-1 do local eb=dq.chain[ea].zone if dJ(eb)then local ec,ed=d1(eb)local
+ee d8,d9=eb,{}for ef,eg in dN[eb].Spawners do local eh=dt[eg.EnemyId]local ei=eh
+and(eg.MaxHealth or eh.MaxHealth)if ei and not dq.taken(eg.EnemyId)and(d6.Id==
+'Kills'or d6.Id=='Bosses'and eh.Difficulty=='Boss'or d6.Id=='HardKills'and d5[eh
+.Difficulty])then if ei<=ed*2 then d9[eh.Difficulty]=true end if not ee or ei<ee
+.hp then ee={hp=ei,diff=eh.Difficulty}end end end if next(d9)then break end if
+ee then d9[ee.diff]=true end end end if not d8 then return nil end d3.key=d7 d3.
+zone=d8 d3.diffs=d9 end local d8=d6.Id=='Bosses'and'boss'or d6.Id=='HardKills'
+and'ennemis Hard ou plus'or'ennemis'd3.goal={zone=d3.zone,diff=d6.Id,diffs=d3.
+diffs,have=d6.Progress or 0,need=d6.Goal,name='Rang de chasseur',what=d6.Goal..
+' '..d8}return d3.goal end task.spawn(function()local d6,d7=nil,-999 while s.
+Parent do task.wait(3)if dq.hunter and d4 then local d8,d9=pcall(function()local
+d8=require(d.Client.UI.InterfaceManager)if not d4.IsStarted(e:get())and dJ(d4.
+ZONE)and dN[e:get('zone')]and os.clock()-d7>60 and not d8:getDisplayingUi()then
+d7=os.clock()d8:openUi('Teleport')task.wait(2)d8:closeUi('Teleport')end local d9
+=e:get('HunterRank.Level')or 0 if d6 and d9>d6 then dq.say(
+'Rang de chasseur : niveau '..d9..' / '..d4.MAX_LEVEL)end d6=d9 end)if not d8
+then l.event(3,'Chasseur : '..tostring(d9))end end end end)function dq.teamGoal(
+)local d6=d1(dV)or{diff='Easy',name='Ennemi'}return{zone=dV,diff=d6.diff,have=dZ
+.have,need=dZ.slots,name=dZ.champs and'\u{c9}quipe l\u{e9}gendaire de No\u{eb}l'
+or"Gacha Santa's Crew l\u{e9}gendaire",what=d6.name..' ('..d6.diff..')',tokens=
+true}end local d6={}local function d7(d8)local d9=c:FindFirstChild('Summon')
+local ea=d9 and d9:FindFirstChild(d8)return ea and ea:FindFirstChild('Button'),
+ea end local function d8()if d6.kind=='champion'then local d9=d7('Stop')if d9
+then firesignal(d9.Activated)end elseif d6.id then pcall(dr.Fire,dr,'spins/stop'
+,d6.id)end d6={}end local d9 local function ea()if d9 and os.clock()-d9<120 or
+not firesignal or dq.broken.swords then return end local eb=require(d.Client.UI.
+InterfaceManager)if eb:getDisplayingUi()then return end d9=os.clock()task.spawn(
+function()local ec,ed=pcall(function()local ec=c.Main.Container.Inventory eb:
+openUi('Inventory')task.wait(1)firesignal(ec.Tabs.Scroll.Swords.Button.Activated
+)task.wait(0.6)firesignal(ec.Swords.Toolbar.FuseAll.Button.Activated)task.wait(2
+)end)pcall(function()eb:closeUi('Inventory')end)pcall(dr.Fire,dr,
+'swords/equipBest')dq.say(ec and
 '\u{c9}p\u{e9}es fusionn\u{e9}es, meilleure \u{e9}p\u{e9}e \u{e9}quip\u{e9}e'or
-'Fusion des \u{e9}p\u{e9}es impossible : '..tostring(ec))end)end function dq.
-junkSwords(ea,eb)local ec,ed=eb.Inventory.GetStarMultiplier,nil local function 
-ee(ef,eg)return eb.Items[ef].Multipliers[1].Amount*ec(eg)end for ef,eg in{
-'Right','Left'}do local eh=ea[eg]and ea.List[ea[eg] ]if eh then ed=math.min(ed
-or math.huge,ee(eh.Id,eh.Stars or 1))end end local ef,eg={},{}if not ed then
-return ef,eg end for eh in eb.Items do if ee(eh,#eb.Inventory.Fuse+1)<ed then ef
-[eh]=true end end for eh,ei in ea.List do if ef[ei.Id]and not ei.Locked and eh~=
-ea.Right and eh~=ea.Left then table.insert(eg,eh)end end return ef,eg end local
-ea=0 local function eb(ec)if not dq.prog or os.clock()-ea<30 then return end ea=
-os.clock()local ed=e:get('Swords')if not ed or not ed.List then return end local
-ee,ef=dq.junkSwords(ed,ec)local eg=e:get('GachaOwned.SwordGacha')or{}for eh in
-ee do if eg[eh]and not(ed.AutoDelete or{})[eh]then dr:Fire(
-'swords/setAutoDelete',eh,true)end end if#ef>0 then dr:Fire('swords/delete',ef)
-dq.say(#ef..' \u{e9}p\u{e9}es trop faibles supprim\u{e9}es')end end function dq.
-spend(ec)if not ec then d7()dq.rolling=nil return end local ed,ee=d6(
-'HiddenSpinToggle')if d5.id and ed and ee.Visible and ed:FindFirstChild('Title')
-and ed.Title.Text=='Hide'and os.clock()-(d5.hideAt or 0)>1.5 then d5.hideAt=os.
-clock()firesignal(ed.Activated)end local ef,eg,eh local ei,ej=pcall(eb,dQ.
-SwordGacha)if not ei then l.event(3,'Tri des \u{e9}p\u{e9}es : '..tostring(ej))
-end if not dq.noSpend then for ek,el in dq.collection()do local em=el.kind==
-'gacha'and dQ[el.id]local en=em and em.Inventory and em.Visual and e:get(
-tostring(em.Visual.SkinName)..'.List')local eo=0 if type(en)=='table'then for ep
-in en do eo+=1 end end local ep=eo>0 and eo>=(em.Inventory.Capacity or math.huge
-)if em and em.Inventory then if ep and not dq.bagFull then dq.say(
-"Sac d'\u{e9}p\u{e9}es plein ("..eo..')')end if ep then d9()end dq.bagFull=ep
-end if el.bag>=el.cost and not ep then if el.kind=='progress'then pcall(dr.Fire,
-dr,'progressions/upgrade',el.id)else if el.id=='ChristmasGacha'then eh=el end el
-.ease=dq.ease and dq.ease(el.id)or el.have if not ef or el.ease<ef.ease then ef=
-el end end end end end local ek=dq.summon and dW()local el=dq.summon and(dq.
-huntTask(3)or{}).Id=='Summon'if el then ek=dq.chain[1].zone end if ek then local
-em=dS.Zones[ek].Cost local en=e:get(em.Type)or 0 if en>=em.Amount then eg={kind=
-'champion',id=ek,name='Persos '..((dN[ek]or{}).DisplayName or ek),bag=en}end end
-local em=ef or eg if ef and eg then local en=d5.kind=='champion'and eg or ef em=
-(not d5.since or os.clock()-d5.since<600)and en or(en==ef and eg or ef)end if el
-and eg then em=eg elseif not dq.prog then em=nil end if dq.needTeam()then local
-en=d5.id=='ChristmasGacha'if eh and dY.crew and(not dY.champs or en or eh.bag>=
-eh.cost*10)then em=eh elseif eg and eg.id==dU and dY.champs then em=eg end end
-dq.rolling=em and em.name if not em then if d5.id then d7()end return end if d5.
-id~=em.id then d7()d5={id=em.id,kind=em.kind,since=os.clock(),ready=os.clock()+2
-}for en in dQ do pcall(dr.Fire,dr,'spins/stop',en)end return end if os.clock()<
-d5.ready then return end if em.bag<(d5.bag or 0)then d5.moved=os.clock()end d5.
-bag=em.bag if not d5.at or os.clock()-math.max(d5.at,d5.moved or 0)>6 then d5.at
-=os.clock()if em.kind=='champion'then pcall(dr.Fire,dr,'champions/spin','auto',
-em.id)else pcall(dr.Fire,dr,'gacha/spin',em.id,'auto')end end end local ec=0
-function dq.team()if os.clock()-ec<6 then return end ec=os.clock()if e:get(
+'Fusion des \u{e9}p\u{e9}es impossible : '..tostring(ed))end)end function dq.
+junkSwords(eb,ec)local ed,ee=ec.Inventory.GetStarMultiplier,nil local function 
+ef(eg,eh)return ec.Items[eg].Multipliers[1].Amount*ed(eh)end for eg,eh in{
+'Right','Left'}do local ei=eb[eh]and eb.List[eb[eh] ]if ei then ee=math.min(ee
+or math.huge,ef(ei.Id,ei.Stars or 1))end end local eg,eh={},{}if not ee then
+return eg,eh end for ei in ec.Items do if ef(ei,#ec.Inventory.Fuse+1)<ee then eg
+[ei]=true end end for ei,ej in eb.List do if eg[ej.Id]and not ej.Locked and ei~=
+eb.Right and ei~=eb.Left then table.insert(eh,ei)end end return eg,eh end local
+eb=0 local function ec(ed)if not dq.prog or os.clock()-eb<30 then return end eb=
+os.clock()local ee=e:get('Swords')if not ee or not ee.List then return end local
+ef,eg=dq.junkSwords(ee,ed)local eh=e:get('GachaOwned.SwordGacha')or{}for ei in
+ef do if eh[ei]and not(ee.AutoDelete or{})[ei]then dr:Fire(
+'swords/setAutoDelete',ei,true)end end if#eg>0 then dr:Fire('swords/delete',eg)
+dq.say(#eg..' \u{e9}p\u{e9}es trop faibles supprim\u{e9}es')end end function dq.
+spend(ed)if not ed then d8()dq.rolling=nil return end local ee,ef=d7(
+'HiddenSpinToggle')if d6.id and ee and ef.Visible and ee:FindFirstChild('Title')
+and ee.Title.Text=='Hide'and os.clock()-(d6.hideAt or 0)>1.5 then d6.hideAt=os.
+clock()firesignal(ee.Activated)end local eg,eh,ei local ej,ek=pcall(ec,dR.
+SwordGacha)if not ej then l.event(3,'Tri des \u{e9}p\u{e9}es : '..tostring(ek))
+end if not dq.noSpend then for el,em in dq.collection()do local en=em.kind==
+'gacha'and dR[em.id]local eo=en and en.Inventory and en.Visual and e:get(
+tostring(en.Visual.SkinName)..'.List')local ep=0 if type(eo)=='table'then for eq
+in eo do ep+=1 end end local eq=ep>0 and ep>=(en.Inventory.Capacity or math.huge
+)if en and en.Inventory then if eq and not dq.bagFull then dq.say(
+"Sac d'\u{e9}p\u{e9}es plein ("..ep..')')end if eq then ea()end dq.bagFull=eq
+end if em.bag>=em.cost and not eq then if em.kind=='progress'then pcall(dr.Fire,
+dr,'progressions/upgrade',em.id)else if em.id=='ChristmasGacha'then ei=em end em
+.ease=dq.ease and dq.ease(em.id)or em.have if not eg or em.ease<eg.ease then eg=
+em end end end end end local el=dq.summon and dX()local em=dq.summon and(dq.
+huntTask(3)or{}).Id=='Summon'if em then el=dq.chain[1].zone end if el then local
+en=dT.Zones[el].Cost local eo=e:get(en.Type)or 0 if eo>=en.Amount then eh={kind=
+'champion',id=el,name='Persos '..((dN[el]or{}).DisplayName or el),bag=eo}end end
+local en=eg or eh if eg and eh then local eo=d6.kind=='champion'and eh or eg en=
+(not d6.since or os.clock()-d6.since<600)and eo or(eo==eg and eh or eg)end if em
+and eh then en=eh elseif not dq.prog then en=nil end if dq.needTeam()then local
+eo=d6.id=='ChristmasGacha'if ei and dZ.crew and(not dZ.champs or eo or ei.bag>=
+ei.cost*10)then en=ei elseif eh and eh.id==dV and dZ.champs then en=eh end end
+dq.rolling=en and en.name if not en then if d6.id then d8()end return end if d6.
+id~=en.id then d8()d6={id=en.id,kind=en.kind,since=os.clock(),ready=os.clock()+2
+}for eo in dR do pcall(dr.Fire,dr,'spins/stop',eo)end return end if os.clock()<
+d6.ready then return end if en.bag<(d6.bag or 0)then d6.moved=os.clock()end d6.
+bag=en.bag if not d6.at or os.clock()-math.max(d6.at,d6.moved or 0)>6 then d6.at
+=os.clock()if en.kind=='champion'then pcall(dr.Fire,dr,'champions/spin','auto',
+en.id)else pcall(dr.Fire,dr,'gacha/spin',en.id,'auto')end end end local ed=0
+function dq.team()if os.clock()-ed<6 then return end ed=os.clock()if e:get(
 'Settings.showGachaDrops')~=false then pcall(dr.Fire,dr,'settings/set',
 'showGachaDrops',false)end pcall(require(d.Client.UI.ChampionsManager).EquipBest
-)if dq.fuse then pcall(dq.fuse,dW())end end function dq.firstTime()if dq.started
+)if dq.fuse then pcall(dq.fuse,dX())end end function dq.firstTime()if dq.started
 then return end dq.started=true dq.noSpend=false dq.summon=true dq.progEquip=
-true for ed,ee in am do if ee.Stat=='Power'then k.drink[ee._id]=true end end if
-aa.merchant then aa.merchant.use=true end local ed=(e:get('AutoGamemodes')or{}).
-Mode or{}for ee,ef in require(ad.AutoGamemodesConfig):GetOrdered(nil)do if(ef.Id
-=='Raid'or ef.Id=='ChristmasRaid'or ef.Id=='Dungeon:1')and(ed[ef.Id]or'')==''and
-dJ(ef.ReferenceZone)then pcall(dr.Fire,dr,'autoGamemodes/setMode',ef.Id,'join')
-end end end local ed function dq.watch()local ee=e:get()local ef={zone=ee.zone,
-rank=ee.Rankup.Level,on={},done={},items={},levels={},team={},potions=0}for eg
-in ee.Missions.OnGoing or{}do ef.on[eg]=true end for eg in ee.Missions.Finished
-or{}do ef.done[eg]=true end for eg,eh in ee.GachaOwned or{}do for ei,ej in eh do
-if ej and dQ[eg]then ef.items[eg..'/'..ei]=dQ[eg].DisplayName..' : '..((dQ[eg].
-Items[ei]or{}).Name or ei)end end end for eg,eh in ee.Progressions.Levels or{}do
-ef.levels[eg]=eh end for eg,eh in ee.Equipped.Champions or{}do local ei=eh and
-ee.Inventory.Champions[eg]if ei then ef.team[ei.Id]=true end end for eg,eh in am
-do if eh.Stat=='Power'then ef.potions+=ee.Inventory.Items[eh._id]or 0 end end
-local eg=ed ed=ef if not eg then return end local function eh(ei)local ej,ek=ei:
-match('^(.*)_(%d+)$')local el=ej and dM[ej]and dM[ej].Quests[tonumber(ek)]return
-el and el.Name or ei end if ef.zone~=eg.zone then dq.say(dN[ef.zone]and
-'Arriv\u{e9} \u{e0} '..dN[ef.zone].DisplayName or
-'Entr\u{e9} dans un raid ou un donjon')end for ei in ef.done do if not eg.done[
-ei]then dq.say('Qu\u{ea}te finie : '..eh(ei))end end for ei in ef.on do if not
-eg.on[ei]then dq.say('Qu\u{ea}te prise : '..eh(ei))end end for ei,ej in ef.items
-do if not eg.items[ei]then dq.say('Nouveau dans '..ej)end end for ei,ej in ef.
-levels do local ek=eg.levels[ei]or 0 if ej//10>ek//10 then dq.say(dR.List[ei].
-DisplayName..' niveau '..ej)end end for ei in ef.team do if not eg.team[ei]then
-dq.say('Perso \u{e9}quip\u{e9} : '..((D[ei]or{}).Name or ei))end end if ef.rank>
-eg.rank then dq.say('Rang '..ef.rank..' atteint')end if ef.potions<eg.potions
-then dq.say('Power Potion bue')end end local ee={}function dq.takeQuests()local
-ef,eg,eh=e:get('zone'),e:get('Missions.Finished')or{},e:get('Missions.OnGoing')
-or{}for ei,ej in dM do if ej.ZoneRestriction==ef then for ek,el in ej.Quests do
-local em=ei..'_'..ek local en=not eh[em]and(not eg[em]or em=='DailyQuest_1'and
-dq.dailyOpen())and os.clock()-(ee[em]or-99)>10 for eo,ep in el.Requirements or{}
-do en=en and eg[ep]~=nil end if en then ee[em]=os.clock()pcall(dr.Fire,dr,
-'missions/start',ei,tostring(ek))end end end end end local function ef(eg)local
-eh=dq.prog and dq.progGoal or not dq.prog and dq.huntNow if eh and eh.diffs then
-return eh.diffs[eg._config.Difficulty]==true end if dq.prog then local ei=dq.
-progGoal return ei~=nil and(not ei.diff or eg._config.Difficulty==ei.diff)end if
-dq.bpq and dq.bpTarget and dq.bpTarget.enemy then return eg._config._id==dq.
-bpTarget.enemy end return next(dq.picked)==nil or dq.picked[eg._config._id]end
-function dq.ground(eg)local eh=RaycastParams.new()eh.FilterType=Enum.
-RaycastFilterType.Exclude eh.RespectCanCollide=true local ei={}if b.Character
-then ei[#ei+1]=b.Character end local ej=workspace:FindFirstChild('Enemies')or
-workspace:FindFirstChild('Mobs')if ej then ei[#ei+1]=ej end eh.
-FilterDescendantsInstances=ei local ek=workspace:Raycast(eg+Vector3.new(0,6,0),
-Vector3.new(0,-40,0),eh)or workspace:Raycast(eg+Vector3.new(0,60,0),Vector3.new(
-0,-600,0),eh)if ek then local el=b.Character and b.Character:
-FindFirstChildOfClass('Humanoid')local em=el and el.RootPart local en=em and el.
-RigType==Enum.HumanoidRigType.R15 and el.HipHeight+em.Size.Y/2 or 3 return
-Vector3.new(eg.X,ek.Position.Y+en,eg.Z)end if os.clock()-(dq.streamAt or 0)>3
-then dq.streamAt=os.clock()task.spawn(function()pcall(b.RequestStreamAroundAsync
-,b,eg,5)end)end return nil end function dq.land(eg,eh,ei)if not dq.pin and(eg.
-Position-eh).Magnitude>3000 then return false end if ei and Vector2.new(ei.X-eh.
-X,ei.Z-eh.Z).Magnitude<2 then eh=Vector3.new(ei.X,eh.Y,ei.Z+4)end local ej=dq.
-ground(eh)if not ej then return false end local ek=ei and CFrame.lookAt(ej,
-Vector3.new(ei.X,ej.Y,ei.Z))or CFrame.new(ej)*eg.CFrame.Rotation dq.pin=ek
-return true end local function eg(eh)local ei=dq.sets[eh.key]if ei then return
-ei end ei={}for ej,ek in eh.mobs do local el=dt[ek.id]or{}local em=x(dD,((ej-1)%
-3)*157,((ej-1)//3)*130,150,'',function()dq.picked[ek.id]=not dq.picked[ek.id]or
-nil end)em.Size=n(150,122)local en=j('ViewportFrame',em,{Position=n(0,0),Size=n(
-150,80),BackgroundTransparency=1,Ambient=m('CDD5FF'),LightColor=m('FFF1DA'),
-LightDirection=Vector3.new(-1,-1,-1)})local eo=d.Assets.Enemies:FindFirstChild(
-ek.id)local ep,eq=pcall(function()return eo and eo:Clone()end)if ep and eq then
-for er,es in eq:GetDescendants()do if es:IsA('LuaSourceContainer')or es:IsA(
-'Sound')or es:IsA('ParticleEmitter')or es:IsA('BillboardGui')or es:IsA('Trail')
-or es:IsA('Beam')then es:Destroy()elseif es:IsA('BasePart')then es.Anchored=true
-end end eq:PivotTo(CFrame.new())eq.Parent=en local er,es=eq:GetBoundingBox()
-local et=j('Camera',en,{FieldOfView=30})en.CurrentCamera=et et.CFrame=CFrame.
-lookAt(er.Position+Vector3.new(0,es.Y*0.08,-es.Magnitude*1.9),er.Position)end
-local er=w(em,8,80,136,20,el.DisplayName or ek.id,q,12)er.FontFace=l.bold er.
-TextXAlignment=Enum.TextXAlignment.Center local es=w(em,8,99,136,18,'',r,11)es.
-TextXAlignment=Enum.TextXAlignment.Center table.insert(ei,{id=ek.id,diff=el.
-Difficulty or'',card=em,info=es,model=ep and eq or nil})end dq.sets[eh.key]=ei
-return ei end function dq.draw(eh)if not dq.zi then for ei,ej in dq.zones do if
-ej.key==eh.zone then dq.zi=ei end end end local ei=dq.zones[dq.zi or 1]if not ei
-then return end dv.Image=ei.icon or''dx.Text=ei.name dy.Text=ei.key==eh.zone and
-'\u{25cf}  TU ES ICI'or"Clique sur Aller pour t'y rendre"for ej,ek in dB do
-local el=ek.setting and((eh.Settings or{})[ek.setting]==true)or(not ek.setting
-and dq[ek.key]==true)l.flip(ek.btn,ek.title,el)end local ej,ek={},{}if ei.key==
-eh.zone then for el,em in ds.GetAllEnemies()do local en=em._config._id ek[en]=(
-ek[en]or 0)+1 if em._alive then ej[en]=(ej[en]or 0)+1 end end end for el,em in
-dq.sets do for en,eo in em do eo.card.Visible=el==ei.key end end local el,em=eg(
-ei),0 for en,eo in el do local ep=dq.picked[eo.id]==true if ep then em+=1 end eo
-.card.Visible=true eo.info.Text=(ek[eo.id]and((ej[eo.id]or 0)..' / '..ek[eo.id]
-..' en vie  \u{b7}  ')or'')..eo.diff a5(eo.card,ep)end dD.CanvasSize=n(0,math.
-ceil(#el/3)*130)dC.Text=dq.bpq and('Qu\u{ea}te BP  \u{b7}  '..(dq.bpTarget and(
-tostring(dq.bpTarget.label)..' @ '..dq.bpTarget.zone)or
+true for ee,ef in am do if ef.Stat=='Power'then k.drink[ef._id]=true end end if
+aa.merchant then aa.merchant.use=true end local ee=(e:get('AutoGamemodes')or{}).
+Mode or{}for ef,eg in require(ad.AutoGamemodesConfig):GetOrdered(nil)do if(eg.Id
+=='Raid'or eg.Id=='ChristmasRaid'or eg.Id=='Dungeon:1')and(ee[eg.Id]or'')==''and
+dJ(eg.ReferenceZone)then pcall(dr.Fire,dr,'autoGamemodes/setMode',eg.Id,'join')
+end end end local ee function dq.watch()local ef=e:get()local eg={zone=ef.zone,
+rank=ef.Rankup.Level,on={},done={},items={},levels={},team={},potions=0}for eh
+in ef.Missions.OnGoing or{}do eg.on[eh]=true end for eh in ef.Missions.Finished
+or{}do eg.done[eh]=true end for eh,ei in ef.GachaOwned or{}do for ej,ek in ei do
+if ek and dR[eh]then eg.items[eh..'/'..ej]=dR[eh].DisplayName..' : '..((dR[eh].
+Items[ej]or{}).Name or ej)end end end for eh,ei in ef.Progressions.Levels or{}do
+eg.levels[eh]=ei end for eh,ei in ef.Equipped.Champions or{}do local ej=ei and
+ef.Inventory.Champions[eh]if ej then eg.team[ej.Id]=true end end for eh,ei in am
+do if ei.Stat=='Power'then eg.potions+=ef.Inventory.Items[ei._id]or 0 end end
+local eh=ee ee=eg if not eh then return end local function ei(ej)local ek,el=ej:
+match('^(.*)_(%d+)$')local em=ek and dM[ek]and dM[ek].Quests[tonumber(el)]return
+em and em.Name or ej end if eg.zone~=eh.zone then dq.say(dN[eg.zone]and
+'Arriv\u{e9} \u{e0} '..dN[eg.zone].DisplayName or
+'Entr\u{e9} dans un raid ou un donjon')end for ej in eg.done do if not eh.done[
+ej]then dq.say('Qu\u{ea}te finie : '..ei(ej))end end for ej in eg.on do if not
+eh.on[ej]then dq.say('Qu\u{ea}te prise : '..ei(ej))end end for ej,ek in eg.items
+do if not eh.items[ej]then dq.say('Nouveau dans '..ek)end end for ej,ek in eg.
+levels do local el=eh.levels[ej]or 0 if ek//10>el//10 then dq.say(dS.List[ej].
+DisplayName..' niveau '..ek)end end for ej in eg.team do if not eh.team[ej]then
+dq.say('Perso \u{e9}quip\u{e9} : '..((D[ej]or{}).Name or ej))end end if eg.rank>
+eh.rank then dq.say('Rang '..eg.rank..' atteint')end if eg.potions<eh.potions
+then dq.say('Power Potion bue')end end local ef={}function dq.takeQuests()local
+eg,eh,ei=e:get('zone'),e:get('Missions.Finished')or{},e:get('Missions.OnGoing')
+or{}for ej,ek in dM do if ek.ZoneRestriction==eg then for el,em in ek.Quests do
+local en=ej..'_'..el local eo=not ei[en]and(not eh[en]or en=='DailyQuest_1'and
+dq.dailyOpen())and os.clock()-(ef[en]or-99)>10 for ep,eq in em.Requirements or{}
+do eo=eo and eh[eq]~=nil end if eo then ef[en]=os.clock()pcall(dr.Fire,dr,
+'missions/start',ej,tostring(el))end end end end end local function eg(eh)if dq.
+taken(eh._config._id)then return false end local ei=dq.prog and dq.progGoal or
+not dq.prog and dq.huntNow if ei and ei.diffs then return ei.diffs[eh._config.
+Difficulty]==true end if dq.prog then local ej=dq.progGoal return ej~=nil and(
+not ej.diff or eh._config.Difficulty==ej.diff)end if dq.bpq and dq.bpTarget and
+dq.bpTarget.enemy then return eh._config._id==dq.bpTarget.enemy end return next(
+dq.picked)==nil or dq.picked[eh._config._id]end function dq.ground(eh)local ei=
+RaycastParams.new()ei.FilterType=Enum.RaycastFilterType.Exclude ei.
+RespectCanCollide=true local ej={}if b.Character then ej[#ej+1]=b.Character end
+local ek=workspace:FindFirstChild('Enemies')or workspace:FindFirstChild('Mobs')
+if ek then ej[#ej+1]=ek end ei.FilterDescendantsInstances=ej local el=workspace:
+Raycast(eh+Vector3.new(0,6,0),Vector3.new(0,-40,0),ei)or workspace:Raycast(eh+
+Vector3.new(0,60,0),Vector3.new(0,-600,0),ei)if el then local em=b.Character and
+b.Character:FindFirstChildOfClass('Humanoid')local en=em and em.RootPart local
+eo=en and em.RigType==Enum.HumanoidRigType.R15 and em.HipHeight+en.Size.Y/2 or 3
+return Vector3.new(eh.X,el.Position.Y+eo,eh.Z)end if os.clock()-(dq.streamAt or
+0)>3 then dq.streamAt=os.clock()task.spawn(function()pcall(b.
+RequestStreamAroundAsync,b,eh,5)end)end return nil end function dq.land(eh,ei,ej
+)if not dq.pin and(eh.Position-ei).Magnitude>3000 then return false end if ej
+and Vector2.new(ej.X-ei.X,ej.Z-ei.Z).Magnitude<2 then ei=Vector3.new(ej.X,ei.Y,
+ej.Z+4)end local ek=dq.ground(ei)if not ek then return false end local el=ej and
+CFrame.lookAt(ek,Vector3.new(ej.X,ek.Y,ej.Z))or CFrame.new(ek)*eh.CFrame.
+Rotation dq.pin=el return true end local function eh(ei)local ej=dq.sets[ei.key]
+if ej then return ej end ej={}for ek,el in ei.mobs do local em=dt[el.id]or{}
+local en=x(dD,((ek-1)%3)*157,((ek-1)//3)*130,150,'',function()dq.picked[el.id]=
+not dq.picked[el.id]or nil end)en.Size=n(150,122)local eo=j('ViewportFrame',en,{
+Position=n(0,0),Size=n(150,80),BackgroundTransparency=1,Ambient=m('CDD5FF'),
+LightColor=m('FFF1DA'),LightDirection=Vector3.new(-1,-1,-1)})local ep=d.Assets.
+Enemies:FindFirstChild(el.id)local eq,er=pcall(function()return ep and ep:Clone(
+)end)if eq and er then for es,et in er:GetDescendants()do if et:IsA(
+'LuaSourceContainer')or et:IsA('Sound')or et:IsA('ParticleEmitter')or et:IsA(
+'BillboardGui')or et:IsA('Trail')or et:IsA('Beam')then et:Destroy()elseif et:
+IsA('BasePart')then et.Anchored=true end end er:PivotTo(CFrame.new())er.Parent=
+eo local es,et=er:GetBoundingBox()local eu=j('Camera',eo,{FieldOfView=30})eo.
+CurrentCamera=eu eu.CFrame=CFrame.lookAt(es.Position+Vector3.new(0,et.Y*0.08,-et
+.Magnitude*1.9),es.Position)end local es=w(en,8,80,136,20,em.DisplayName or el.
+id,q,12)es.FontFace=l.bold es.TextXAlignment=Enum.TextXAlignment.Center local et
+=w(en,8,99,136,18,'',r,11)et.TextXAlignment=Enum.TextXAlignment.Center table.
+insert(ej,{id=el.id,diff=em.Difficulty or'',card=en,info=et,model=eq and er or
+nil})end dq.sets[ei.key]=ej return ej end function dq.draw(ei)if not dq.zi then
+for ej,ek in dq.zones do if ek.key==ei.zone then dq.zi=ej end end end local ej=
+dq.zones[dq.zi or 1]if not ej then return end dv.Image=ej.icon or''dx.Text=ej.
+name dy.Text=ej.key==ei.zone and'\u{25cf}  TU ES ICI'or
+"Clique sur Aller pour t'y rendre"for ek,el in dB do local em=el.setting and((ei
+.Settings or{})[el.setting]==true)or(not el.setting and dq[el.key]==true)l.flip(
+el.btn,el.title,em)end local ek,el={},{}if ej.key==ei.zone then for em,en in ds.
+GetAllEnemies()do local eo=en._config._id el[eo]=(el[eo]or 0)+1 if en._alive
+then ek[eo]=(ek[eo]or 0)+1 end end end for em,en in dq.sets do for eo,ep in en
+do ep.card.Visible=em==ej.key end end local em,en=eh(ej),0 for eo,ep in em do
+local eq=dq.picked[ep.id]==true if eq then en+=1 end ep.card.Visible=true ep.
+info.Text=(el[ep.id]and((ek[ep.id]or 0)..' / '..el[ep.id]..' en vie  \u{b7}  ')
+or'')..ep.diff a5(ep.card,eq)end dD.CanvasSize=n(0,math.ceil(#em/3)*130)dC.Text=
+dq.bpq and('Qu\u{ea}te BP  \u{b7}  '..(dq.bpTarget and(tostring(dq.bpTarget.
+label)..' @ '..dq.bpTarget.zone)or
 'rien \u{e0} farmer (zone verrouill\u{e9}e, raid/donjon, ou d\u{e9}j\u{e0} fait)'
-))or'Ennemis    \u{b7}    '..(em==0 and'tous cibl\u{e9}s'or em..' choisis')dE.
+))or'Ennemis    \u{b7}    '..(en==0 and'tous cibl\u{e9}s'or en..' choisis')dE.
 Text='DPS '..bR.Text..'    \u{b7}    Pic '..ac(S)..
 '    \u{b7}    Qu\u{ea}tes valid\u{e9}es '..dq.claimed..(dq.target and(
 '    \u{b7}    '..(dq.inCircle or 0)..' dans le cercle  \u{b7}  '..tostring(dq.
 target._config.DisplayName)..((l.dpsNow or 0)>0 and string.format(
 ' \u{2248} %.1f s',(dq.target._health or 0)/l.dpsNow)or''))or'')end _(game:
 GetService('RunService').RenderStepped,function()if not(cD.Visible and dp.
-Visible)then return end local eh=dq.zones[dq.zi or 1]local ei=eh and dq.sets[eh.
-key]if not ei then return end local ej=os.clock()for ek,el in ei do if el.model
-then el.model:PivotTo(CFrame.Angles(0,ej*0.6+ek,0))end end end)do local eh=j(
+Visible)then return end local ei=dq.zones[dq.zi or 1]local ej=ei and dq.sets[ei.
+key]if not ej then return end local ek=os.clock()for el,em in ej do if em.model
+then em.model:PivotTo(CFrame.Angles(0,ek*0.6+el,0))end end end)do local ei=j(
 'Part',nil,{Name='SGHubEye',Anchored=true,CanCollide=false,CanQuery=false,
-CanTouch=false,Transparency=1,Size=Vector3.one})local ei,ej function dq.byHand()
-return os.clock()-(dq.walkedAt or-100)<15 end function dq.eyeOff()local ek=
-workspace.CurrentCamera if ek and ek.CameraSubject==eh then ek.CameraSubject=b.
-Character and b.Character:FindFirstChildOfClass('Humanoid')end eh.Parent=nil end
-_(game:GetService('RunService').Heartbeat,function(ek)local el=workspace.
-CurrentCamera local em=b.Character and b.Character:FindFirstChildOfClass(
-'Humanoid')local en=em and em.RootPart if dq.pin then dq.pinAt=os.clock()end
-local eo=dq.byHand()or os.clock()-(dq.pinAt or-100)>5 if not el or not en or eo
+CanTouch=false,Transparency=1,Size=Vector3.one})local ej,ek function dq.byHand()
+return os.clock()-(dq.walkedAt or-100)<15 end function dq.eyeOff()local el=
+workspace.CurrentCamera if el and el.CameraSubject==ei then el.CameraSubject=b.
+Character and b.Character:FindFirstChildOfClass('Humanoid')end ei.Parent=nil end
+_(game:GetService('RunService').Heartbeat,function(el)local em=workspace.
+CurrentCamera local en=b.Character and b.Character:FindFirstChildOfClass(
+'Humanoid')local eo=en and en.RootPart if dq.pin then dq.pinAt=os.clock()end
+local ep=dq.byHand()or os.clock()-(dq.pinAt or-100)>5 if not em or not eo or ep
 or not(dq.on or dq.bpq or dq.prog or dq.hunter)or not dN[e:get('zone')]or k.cam
-=='normale'then if eh.Parent then dq.eyeOff()end return end local ep,eq=k.cam or
-'fixe',e:get('zone')if eh.Parent and el.CameraSubject~=eh then eh.Parent=nil
-return end if not eh.Parent and el.CameraSubject~=em then return end local er=en
-.Position+Vector3.new(0,1.5,0)if not eh.Parent or ei~=ep or ej~=eq then if ep==
-'fixe'then local es,et=Vector3.zero,{}for eu,ev in ds.GetAllEnemies()do if ev.
-_root and not ev._destroyed and(ev._root.Position-en.Position).Magnitude<3000
-then table.insert(et,ev._root.Position)es+=ev._root.Position end end if#et==0
-then return end table.sort(et,function(eu,ev)return(eu-es/#et).Magnitude<(ev-es/
-#et).Magnitude end)er=et[1]+Vector3.new(0,3,0)end eh.Position=er eh.Parent=
-workspace el.CameraSubject=eh ei=ep ej=eq elseif ep=='douce'then eh.Position=(er
--eh.Position).Magnitude>500 and er or eh.Position:Lerp(er,1-math.exp(-ek/1.5))
-end end)end local eh,ei,ej,ek=0,0,0,0 local el=0 _(game:GetService('RunService')
-.Heartbeat,function(em)eh+=em ei+=em ej+=em local en=e:get('zone')local eo=b.
-Character and b.Character:FindFirstChildOfClass('Humanoid')if eo and eo.
+=='normale'then if ei.Parent then dq.eyeOff()end return end local eq,er=k.cam or
+'fixe',e:get('zone')if ei.Parent and em.CameraSubject~=ei then ei.Parent=nil
+return end if not ei.Parent and em.CameraSubject~=en then return end local es=eo
+.Position+Vector3.new(0,1.5,0)if not ei.Parent or ej~=eq or ek~=er then if eq==
+'fixe'then local et,eu=Vector3.zero,{}for ev,ew in ds.GetAllEnemies()do if ew.
+_root and not ew._destroyed and(ew._root.Position-eo.Position).Magnitude<3000
+then table.insert(eu,ew._root.Position)et+=ew._root.Position end end if#eu==0
+then return end table.sort(eu,function(ev,ew)return(ev-et/#eu).Magnitude<(ew-et/
+#eu).Magnitude end)es=eu[1]+Vector3.new(0,3,0)end ei.Position=es ei.Parent=
+workspace em.CameraSubject=ei ej=eq ek=er elseif eq=='douce'then ei.Position=(es
+-ei.Position).Magnitude>500 and es or ei.Position:Lerp(es,1-math.exp(-el/1.5))
+end end)end local ei,ej,ek,el=0,0,0,0 local em=0 _(game:GetService('RunService')
+.Heartbeat,function(en)ei+=en ej+=en ek+=en local eo=e:get('zone')local ep=b.
+Character and b.Character:FindFirstChildOfClass('Humanoid')if ep and ep.
 MoveDirection.Magnitude>0 then dq.walkedAt=os.clock()end if dq.byHand()then dq.
 pin=nil dq.spot=nil dq.target=nil end if not(dq.on or dq.bpq or dq.prog or dq.
-hunter)or en~=dq.zone or not dN[en]then dq.pin=nil end if not dq.pin then dq.
-held=nil end if dq.pin then local ep=b.Character and b.Character:FindFirstChild(
-'HumanoidRootPart')local eq=ep and ep.Position-dq.pin.Position or Vector3.zero
-local er=math.abs(eq.Y)<6 and Vector2.new(eq.X,eq.Z).Magnitude or eq.Magnitude
-local es=os.clock()if dq.held~=dq.pin then dq.held=dq.pin dq.heldAt=es dq.
-settledAt=nil dq.heldFrom=ep and ep.Position end if ep and er<=1.5 then dq.
-settledAt=dq.settledAt or es end local et=dq.settledAt and es-dq.settledAt>1 if
-ep and er>60 and ep.Position.Y>-300 and(et or es-dq.heldAt>4 or dq.heldFrom and(
-ep.Position-dq.heldFrom).Magnitude>60)then dq.pin=nil dq.spot=nil dq.target=nil
-dq.zoneAt=es+3 elseif ep and er>1.5 then ep.AssemblyLinearVelocity=Vector3.zero
-ep.CFrame=dq.pin end end if dq.bpq and ei>=2 then dq.bpTarget=dL()end local ep=
-not dq.prog and dq.hunter and dq.huntGoal()or nil if ep~=dq.huntNow then if not
-ep or not dq.huntNow or ep.diff~=dq.huntNow.diff then dq.spot=nil dq.target=nil
-end if ep and not dq.huntHome and dN[e:get('zone')]then dq.huntHome=e:get('zone'
-)end dq.huntNow=ep end if dq.prog or not dq.hunter or not ep and dq.huntHome==e:
-get('zone')then dq.huntHome=nil end el+=em if el>=0.5 then el=0 local eq=(dq.
+hunter)or eo~=dq.zone or not dN[eo]then dq.pin=nil end if not dq.pin then dq.
+held=nil end if dq.pin then local eq=b.Character and b.Character:FindFirstChild(
+'HumanoidRootPart')local er=eq and eq.Position-dq.pin.Position or Vector3.zero
+local es=math.abs(er.Y)<6 and Vector2.new(er.X,er.Z).Magnitude or er.Magnitude
+local et=os.clock()if dq.held~=dq.pin then dq.held=dq.pin dq.heldAt=et dq.
+settledAt=nil dq.heldFrom=eq and eq.Position end if eq and es<=1.5 then dq.
+settledAt=dq.settledAt or et end local eu=dq.settledAt and et-dq.settledAt>1 if
+eq and es>60 and eq.Position.Y>-300 and(eu or et-dq.heldAt>4 or dq.heldFrom and(
+eq.Position-dq.heldFrom).Magnitude>60)then dq.pin=nil dq.spot=nil dq.target=nil
+dq.zoneAt=et+3 elseif eq and es>1.5 then eq.AssemblyLinearVelocity=Vector3.zero
+eq.CFrame=dq.pin end end if dq.bpq and ej>=2 then dq.bpTarget=dL()end local eq=
+not dq.prog and dq.hunter and dq.huntGoal()or nil if eq~=dq.huntNow then if not
+eq or not dq.huntNow or eq.diff~=dq.huntNow.diff then dq.spot=nil dq.target=nil
+end if eq and not dq.huntHome and dN[e:get('zone')]then dq.huntHome=e:get('zone'
+)end dq.huntNow=eq end if dq.prog or not dq.hunter or not eq and dq.huntHome==e:
+get('zone')then dq.huntHome=nil end em+=en if em>=0.5 then em=0 local er=(dq.
 prog or dq.summon and(dq.huntTask(3)or{}).Id=='Summon')and not dq.broken.gacha
-and not(dq.noSpend and not dq.summon)if eq or dq.spending then dq.spending=eq
-pcall(dq.spend,eq)end if dq.prog then pcall(dq.watch)if dq.progEquip and dN[e:
-get('zone')]then dq.team()end end end if dq.prog and ei>=2 then if dN[e:get(
-'zone')]then dq.takeQuests()end local eq,er=dq.progGoal,dP()if not eq or not er
-or eq.zone~=er.zone or eq.diff~=er.diff then dq.spot=nil dq.target=nil end dq.
-progGoal=er end if(dq.on or dq.bpq or dq.prog or dq.hunter)and not dq.byHand()
-and not dq.broken.farm and dN[e:get('zone')]and eh>=0.25 then eh=0 local eq=e:
-get('zone')if eq~=dq.zone then dq.zone=eq dq.spot=nil dq.target=nil dq.pin=nil
+and not(dq.noSpend and not dq.summon)if er or dq.spending then dq.spending=er
+pcall(dq.spend,er)end if dq.prog then pcall(dq.watch)if dq.progEquip and dN[e:
+get('zone')]then dq.team()end end end if dq.prog and ej>=2 then if dN[e:get(
+'zone')]then dq.takeQuests()end local er,es=dq.progGoal,dQ()if not er or not es
+or er.zone~=es.zone or er.diff~=es.diff then dq.spot=nil dq.target=nil end dq.
+progGoal=es end if(dq.on or dq.bpq or dq.prog or dq.hunter)and not dq.byHand()
+and not dq.broken.farm and dN[e:get('zone')]and ei>=0.25 then ei=0 local er=e:
+get('zone')if er~=dq.zone then dq.zone=er dq.spot=nil dq.target=nil dq.pin=nil
 dq.zoneAt=os.clock()end if os.clock()-(dq.zoneAt or 0)<2 then return end local
-er=dq.prog and dq.progGoal or not dq.prog and(dq.huntNow or dq.huntHome and{zone
-=dq.huntHome}or dq.bpq and dq.bpTarget)if er and er.zone~=eq then if os.clock()-
-(dq.tpAt or 0)>3 then dq.tpAt=os.clock()pcall(dr.Fire,dr,'zones/teleport',er.
-zone)end return end local es=b.Character and b.Character:FindFirstChild(
-'HumanoidRootPart')if es and not dq.pin and es.Position.Y<workspace.
+es=dq.prog and dq.progGoal or not dq.prog and(dq.huntNow or dq.huntHome and{zone
+=dq.huntHome}or dq.bpq and dq.bpTarget)if es and es.zone~=er then if os.clock()-
+(dq.tpAt or 0)>3 then dq.tpAt=os.clock()pcall(dr.Fire,dr,'zones/teleport',es.
+zone)end return end local et=b.Character and b.Character:FindFirstChild(
+'HumanoidRootPart')if et and not dq.pin and et.Position.Y<workspace.
 FallenPartsDestroyHeight+300 then if os.clock()-(dq.tpAt or 0)>3 then dq.tpAt=os
-.clock()pcall(dr.Fire,dr,'zones/teleport',eq)end return end dq.noBody=es and 0
+.clock()pcall(dr.Fire,dr,'zones/teleport',er)end return end dq.noBody=et and 0
 or(dq.noBody or 0)+0.25 if dq.noBody>25 then dq.noBody=-60 dq.say(
 'Corps perdu : je rejoins le serveur')pcall(function()game:GetService(
 'TeleportService'):TeleportToPlaceInstance(game.PlaceId,game.JobId,b)end)end if
-es then local et=require(ad.Player.AutoAttackConfig)local eu=(et.GetStat(
-'Radius',e:get('AutoAttack.Radius')or 1)or 12)*(et.HasGamepass(e:get())and et.
-GAMEPASS_RADIUS_MULTIPLIER or 1)*0.85 local ev={}for ew,ex in ds.GetAllEnemies()
-do if ex._alive and not ex._destroyed and ex._root and ex._root.Position.Y>-500
-and ef(ex)then table.insert(ev,ex)end end dq.prey=#ev>0 if dq.on and not dq.prog
-and not dq.bpq and not dq.huntNow then local ew={}for ex,ey in ev do if ey.
-_config.Difficulty=='Boss'then ew[#ew+1]=ey end end if#ew>0 then ev=ew end end
-local function ew(ex)local ey,ez=0,nil for eA,eB in ev do local eC=eB._root.
-Position-ex if Vector2.new(eC.X,eC.Z).Magnitude<=eu then ey+=1 if not ez or(eB.
-_health or 0)<(ez._health or 0)then ez=eB end end end return ey,ez end local ex,
-ey=0,nil if dq.spot then ex,ey=ew(dq.spot)end if ex==0 then local ez if dq.
-quests then ez={}for eA,eB in e:get('Missions.OnGoing')or{}do if not eB.
-Completed and type(eB.ObjectiveProgress)=='table'then for eC in eB.
-ObjectiveProgress do ez[eC]=true end end end if next(ez)==nil then ez=nil end
-end local eA for eB,eC in ev do local eD,eE,eF,eG=Vector3.zero,0,0,0 for eH,eI
-in ev do local eJ=eI._root.Position-eC._root.Position if Vector2.new(eJ.X,eJ.Z).
-Magnitude<=eu*1.6 then eG+=1 eD+=eI._root.Position eE+=eI._health or 0 if ez and
-ez[eI._config.Difficulty]then eF+=1 end end end local eH={spot=eD/eG,match=eF,hp
-=eE}eH.n=eG+eF*0.5-(eH.spot-(dq.pin or es).Position).Magnitude/60 if not eA or
-eH.n>eA.n or(eH.n==eA.n and(eH.match>eA.match or(eH.match==eA.match and eH.hp<eA
-.hp)))then eA=eH end end dq.spot=eA and eA.spot or nil if dq.spot then ex,ey=ew(
-dq.spot)if ey and not dq.land(es,dq.spot,ey._root.Position)then dq.spot=nil ey=
-nil end end elseif not dq.pin then if not dq.land(es,dq.spot)then ey=nil end end
-if not dq.spot then dq.pin=nil end dq.target=ey dq.inCircle=ex if ey then ek=ek%
-2+1 pcall(dr.Fire,dr,'combat/m1',ek)end end end if(dq.quests or dq.bpq or dq.
-prog)and ei>=2 then ei=0 for eq,er in e:get('Missions.OnGoing')or{}do local es,
-et=tostring(eq):match('^(.*)_(%d+)$')if er.Completed and es then if pcall(dr.
-Fire,dr,'missions/claim',es,et,true)then dq.claimed+=1 end end end end if dq.ach
-and ej>=10 then ej=0 pcall(dr.Fire,dr,'achievement/claimAll')end end)do local em
-=cH[15]a8(em,'Auto Progress',
+et then local eu=require(ad.Player.AutoAttackConfig)local ev=(eu.GetStat(
+'Radius',e:get('AutoAttack.Radius')or 1)or 12)*(eu.HasGamepass(e:get())and eu.
+GAMEPASS_RADIUS_MULTIPLIER or 1)*0.85 local ew={}for ex,ey in ds.GetAllEnemies()
+do if ey._alive and not ey._destroyed and ey._root and ey._root.Position.Y>-500
+and eg(ey)then table.insert(ew,ey)end end dq.prey=#ew>0 if dq.on and not dq.prog
+and not dq.bpq and not dq.huntNow then local ex={}for ey,ez in ew do if ez.
+_config.Difficulty=='Boss'then ex[#ex+1]=ez end end if#ex>0 then ew=ex end end
+local function ex(ey)local ez,eA=0,nil for eB,eC in ew do local eD=eC._root.
+Position-ey if Vector2.new(eD.X,eD.Z).Magnitude<=ev then ez+=1 if not eA or(eC.
+_health or 0)<(eA._health or 0)then eA=eC end end end return ez,eA end local ey,
+ez=0,nil if dq.spot then ey,ez=ex(dq.spot)end if ey==0 then local eA if dq.
+quests then eA={}for eB,eC in e:get('Missions.OnGoing')or{}do if not eC.
+Completed and type(eC.ObjectiveProgress)=='table'then for eD in eC.
+ObjectiveProgress do eA[eD]=true end end end if next(eA)==nil then eA=nil end
+end local eB for eC,eD in ew do local eE,eF,eG,eH=Vector3.zero,0,0,0 for eI,eJ
+in ew do local eK=eJ._root.Position-eD._root.Position if Vector2.new(eK.X,eK.Z).
+Magnitude<=ev*1.6 then eH+=1 eE+=eJ._root.Position eF+=eJ._health or 0 if eA and
+eA[eJ._config.Difficulty]then eG+=1 end end end local eI={spot=eE/eH,match=eG,hp
+=eF}eI.n=eH+eG*0.5-(eI.spot-(dq.pin or et).Position).Magnitude/60 if not eB or
+eI.n>eB.n or(eI.n==eB.n and(eI.match>eB.match or(eI.match==eB.match and eI.hp<eB
+.hp)))then eB=eI end end dq.spot=eB and eB.spot or nil if dq.spot then ey,ez=ex(
+dq.spot)if ez and not dq.land(et,dq.spot,ez._root.Position)then dq.spot=nil ez=
+nil end end elseif not dq.pin then if not dq.land(et,dq.spot)then ez=nil end end
+if not dq.spot then dq.pin=nil end dq.target=ez dq.inCircle=ey if ez then el=el%
+2+1 pcall(dr.Fire,dr,'combat/m1',el)end end end if(dq.quests or dq.bpq or dq.
+prog)and ej>=2 then ej=0 for er,es in e:get('Missions.OnGoing')or{}do local et,
+eu=tostring(er):match('^(.*)_(%d+)$')if es.Completed and et then if pcall(dr.
+Fire,dr,'missions/claim',et,eu,true)then dq.claimed+=1 end end end end if dq.ach
+and ek>=10 then ek=0 pcall(dr.Fire,dr,'achievement/claimAll')end end)do local en
+=cH[15]a8(en,'Auto Progress',
 "Qu\u{ea}tes, mondes, gachas et progressions, dans l'ordre et tout seul.")local
-en=require(d.Client.UI.ChampionsManager)local eo=t(em,0,58,478,58,'141A2C')az(eo
-,q,0.88)w(eo,16,8,330,22,'Auto Progress',q,16)local ep=w(eo,16,31,350,18,'',r,11
-)local eq=x(eo,366,14,100,'',function()dq.prog=not dq.prog if dq.prog then dq.
+eo=require(d.Client.UI.ChampionsManager)local ep=t(en,0,58,478,58,'141A2C')az(ep
+,q,0.88)w(ep,16,8,330,22,'Auto Progress',q,16)local eq=w(ep,16,31,350,18,'',r,11
+)local er=x(ep,366,14,100,'',function()dq.prog=not dq.prog if dq.prog then dq.
 firstTime()end dq.say(dq.prog and'Auto Progress allum\u{e9}'or
 'Auto Progress \u{e9}teint')dq.spot=nil dq.target=nil dq.progGoal=dq.prog and
-dP()or nil end)local er=t(em,0,124,478,86,'141A2C')aA(er,'352954','141A2C',20)
-az(er,q,0.88)local es=w(er,16,8,330,24,'',q,15)local et=a4(er,346,8,116,24,'',o,
-15)local eu=w(er,16,33,446,18,'',r,12)local ev=t(er,16,58,446,7,'34425A')local
-ew=t(ev,0,0,0,7,o)aA(ew,o,p,0)local ex=w(er,16,67,446,16,'',r,10)local ey={}for
-ez,eA in dq.chain do local eB=t(em,(ez-1)%2*244,218+(ez-1)//2*36,234,34,'141A2C'
-)local eC={}for eD=1,eA.finalStage do eC[eD]=t(eB,12+(eD-1)*35,27,31,4,'34425A')
-end ey[ez]={w=eA,dots=eC,name=w(eB,12,2,140,22,(dN[eA.zone]or{}).DisplayName or
-eA.zone,q,12),state=a4(eB,146,2,76,22,'',r,11)}end local ez=222+math.ceil(#dq.
-chain/2)*36 local eA=x(em,0,ez,90,'',function()pcall(dr.Fire,dr,'settings/set',
-'autoRankup',e:get('Settings.autoRankup')~=true)end)local eB=x(em,97,ez,90,'',
-function()dq.progEquip=not dq.progEquip if dq.progEquip then pcall(en.EquipBest)
-end end)local eC=x(em,194,ez,90,'',function()dq.noSpend=not dq.noSpend end)local
-eD=x(em,291,ez,90,'',function()dq.summon=not dq.summon end)local eE=x(em,388,ez,
-90,'',function()dq.hunter=not dq.hunter dq.spot=nil dq.target=nil end)for eF,eG
-in{eA,eB,eC,eD,eE}do eG.TextSize=10 end local eF=w(em,0,ez+33,478,16,'',r,11)
-local eG=math.clamp((466-ez-54-28)//17,1,5)local eH=t(em,0,ez+54,478,28+eG*17,
-'0E1322')az(eH,q,0.88)w(eH,14,6,300,18,"Ce qu'il fait",o,12)local eI={}for eJ=1,
-eG do eI[eJ]=w(eH,14,8+eJ*17,450,17,'',eJ==1 and q or r,11)end function l.
-drawProg(eJ)local eK=dq.progGoal or dP()l.flip(eq,'',dq.prog)l.flip(eA,'Rangs',(
-eJ.Settings or{}).autoRankup)l.flip(eB,'\u{c9}quiper',dq.progEquip)l.flip(eD,
-'Invoquer',dq.summon)l.flip(eE,'Chasseur',dq.hunter)l.flip(eC,'Gachas',not dq.
-noSpend)local eL={}for eM,eN in dq.collection()do table.insert(eL,eN.name..' '..
-eN.have..'/'..eN.need)end eF.Text=#eL>0 and'Reste :   '..table.concat(eL,
+dQ()or nil end)local es=t(en,0,124,478,86,'141A2C')aA(es,'352954','141A2C',20)
+az(es,q,0.88)local et=w(es,16,8,330,24,'',q,15)local eu=a4(es,346,8,116,24,'',o,
+15)local ev=w(es,16,33,446,18,'',r,12)local ew=t(es,16,58,446,7,'34425A')local
+ex=t(ew,0,0,0,7,o)aA(ex,o,p,0)local ey=w(es,16,67,446,16,'',r,10)local ez={}for
+eA,eB in dq.chain do local eC=t(en,(eA-1)%2*244,218+(eA-1)//2*36,234,34,'141A2C'
+)local eD={}for eE=1,eB.finalStage do eD[eE]=t(eC,12+(eE-1)*35,27,31,4,'34425A')
+end ez[eA]={w=eB,dots=eD,name=w(eC,12,2,140,22,(dN[eB.zone]or{}).DisplayName or
+eB.zone,q,12),state=a4(eC,146,2,76,22,'',r,11)}end local eA=222+math.ceil(#dq.
+chain/2)*36 local eB=x(en,0,eA,90,'',function()pcall(dr.Fire,dr,'settings/set',
+'autoRankup',e:get('Settings.autoRankup')~=true)end)local eC=x(en,97,eA,90,'',
+function()dq.progEquip=not dq.progEquip if dq.progEquip then pcall(eo.EquipBest)
+end end)local eD=x(en,194,eA,90,'',function()dq.noSpend=not dq.noSpend end)local
+eE=x(en,291,eA,90,'',function()dq.summon=not dq.summon end)local eF=x(en,388,eA,
+90,'',function()dq.hunter=not dq.hunter dq.spot=nil dq.target=nil end)for eG,eH
+in{eB,eC,eD,eE,eF}do eH.TextSize=10 end local eG=w(en,0,eA+33,478,16,'',r,11)
+local eH=math.clamp((466-eA-54-28)//17,1,5)local eI=t(en,0,eA+54,478,28+eH*17,
+'0E1322')az(eI,q,0.88)w(eI,14,6,300,18,"Ce qu'il fait",o,12)local eJ={}for eK=1,
+eH do eJ[eK]=w(eI,14,8+eK*17,450,17,'',eK==1 and q or r,11)end function l.
+drawProg(eK)local eL=dq.progGoal or dQ()l.flip(er,'',dq.prog)l.flip(eB,'Rangs',(
+eK.Settings or{}).autoRankup)l.flip(eC,'\u{c9}quiper',dq.progEquip)l.flip(eE,
+'Invoquer',dq.summon)l.flip(eF,'Chasseur',dq.hunter)l.flip(eD,'Gachas',not dq.
+noSpend)local eM={}for eN,eO in dq.collection()do table.insert(eM,eO.name..' '..
+eO.have..'/'..eO.need)end eG.Text=#eM>0 and'Reste :   '..table.concat(eM,
 '   \u{b7}   ')or'Gachas et progressions d\u{e9}bloqu\u{e9}s : tout est complet'
-local eM if not dq.prog then eM="\u{c9}teint : un clic et il s'occupe de tout"
-elseif not dN[eJ.zone]then eM=
+local eN if not dq.prog then eN="\u{c9}teint : un clic et il s'occupe de tout"
+elseif not dN[eK.zone]then eN=
 "Raid ou donjon en cours : le jeu s'en occupe, je reprends apr\u{e8}s"elseif not
-eK then eM='Tout est fini'elseif eK.zone~=eJ.zone then eM='En route vers '..((dN
-[eK.zone]or{}).DisplayName or eK.zone)elseif dq.target then eM="J'attaque "..
-tostring(dq.target._config.DisplayName)else eM=
+eL then eN='Tout est fini'elseif eL.zone~=eK.zone then eN='En route vers '..((dN
+[eL.zone]or{}).DisplayName or eL.zone)elseif dq.target then eN="J'attaque "..
+tostring(dq.target._config.DisplayName)else eN=
 "J'attends que la cible r\u{e9}apparaisse"end if dq.prog and dq.rolling and dN[
-eJ.zone]then eM..='   \u{b7}   Tirages : '..dq.rolling end ep.Text=eM for eN,eO
-in eI do eO.Text=dq.journal[#dq.journal+1-eN]or(eN==1 and"Rien pour l'instant"or
-'')end es.Text=eK and((dN[eK.zone]or{}).DisplayName or eK.zone)..'  \u{b7}  '..(
-eK.of and'Mission '..eK.stage..' / '..eK.of or eK.name)or'Tout est fini'eu.Text=
-eK and'\u{c0} tuer : '..eK.what or'Plus rien \u{e0} faire ici sur ce compte.'et.
-Text=eK and math.min(eK.have,eK.need)..' / '..eK.need or''ew.Size=n(eK and 446*
-math.clamp(eK.have/eK.need,0,1)or 446,7)local eN=dq.prog and eK and tostring(eK.
-line)..tostring(eK.stage)..tostring(eK.diff)..tostring(eK.name)if eN~=dq.paceKey
-then dq.paceKey=eN dq.paceAt=os.clock()dq.paceFrom=eK and eK.have or 0 end local
-eO=eK and eK.have-dq.paceFrom or 0 ex.Text=not eN and''or eO>0 and
-'Encore environ '..ap((os.clock()-dq.paceAt)/eO*(eK.need-eK.have))..
-' \u{e0} ce rythme'or'Je mesure le rythme\u{2026}'local eP=(eJ.Missions or{}).
-Finished or{}for eQ,eR in ey do local eS=0 for eT,eU in eR.dots do local eV=eP[
-eR.w.lineId..'_'..eT]~=nil if eV then eS+=1 end l.bind(eU,'BackgroundColor3',eV
-and o or'34425A')end local eT=dJ(eR.w.zone)eR.state.Text=eS==#eR.dots and
-'Termin\u{e9}'or eT and eS..' / '..#eR.dots or'Verrouill\u{e9}'l.bind(eR.state,
-'TextColor3',eS==#eR.dots and o or r)l.bind(eR.name,'TextColor3',eT and q or r)
-end end end local em=cH[9]a8(em,'Modes de jeu',
-[[Raids et donjons. Classe-les, l'auto rejoint le premier disponible.]])local en
-=require(d.Shared.Packages.Events)local eo=require(ad.AutoGamemodesConfig)local
-ep=a6(em,152,292)do local eq=t(em,0,62,467,46,'141A2C')az(eq,'2B3858',0.5)w(eq,
-16,5,330,22,"Tuer les mobs \u{e0} l'int\u{e9}rieur",q,15)w(eq,16,26,330,18,
-'Va de mob en mob et tape, dans les raids et donjons',r,11)local er=x(eq,349,8,
-104,'',function()dq.modes=not dq.modes end)function l.drawModes()l.flip(er,'',dq
-.modes)end local es=require(ad.Player.AutoAttackConfig)local et,eu,ev,ew,ex=0,0,
-0,nil,nil _(game:GetService('RunService').Heartbeat,function(ey)local ez=e:get(
-'zone')local eA=b.Character and b.Character:FindFirstChild('HumanoidRootPart')if
-not dq.modes or dq.broken.farm or dN[ez]or not eA then ew=nil ex=ez return end
-local eB,eC=os.clock(),eA.Position if ex~=ez or not ew or(eC-ew).Magnitude>40
-then ev=eB+0.5 end ex=ez ew=eC et+=ey if et<0.25 or eB<ev then return end et=0
-local eD=(es.GetStat('Radius',e:get('AutoAttack.Radius')or 1)or 12)*0.85 local
-eE,eF for eG,eH in ds.GetAllEnemies()do if eH._alive and not eH._destroyed and
-eH._root then local eI=(eH._root.Position-eC).Magnitude if not eF or eI<eF then
-eE,eF=eH,eI end end end if not eE or eF>700 then dq.modeWhy=eE and'loin '..math.
-floor(eF)or'aucun mob'return end if eF>eD then local eG=eE._root.Position local
-eH=dq.ground(eG+Vector3.new(0,0,4))if not eH or math.abs(eH.Y-eG.Y)>20 then dq.
-modeWhy=eH and'hauteur '..math.floor(eH.Y-eG.Y)or'sol pas charg\u{e9}'return end
-eA.CFrame=CFrame.lookAt(eH,Vector3.new(eG.X,eH.Y,eG.Z))ew=eH end dq.modeWhy=
-'tape'eu=eu%2+1 pcall(dr.Fire,dr,'combat/m1',eu)end)end function dq.raidClock()
-local eq=e:get('zone')if eq~='Raid'and eq~='ChristmasRaid'then return end local
-er,es,et=pcall(function()local er=c.Main.Hud.GamemodeViewer if not er.Visible
-then return end return tonumber(er.Simple.Wave.Text.Value.Text:match('^(%d+)')),
-tonumber(er.Simple.Timer.Text.Value.Text:match('^(%d+)s$'))end)if er then return
-es,et end end do for eq,er in{{'leaveStuck','Sortir si bloqu\u{e9}'},{
-'bestPlace','Meilleur lieu'},{'lateDrink','Potions \u{e0} la fin'}}do local es=
-x(em,(eq-1)*157,112,150,'',function()k[er[1] ]=not k[er[1] ]end)es.TextSize=12
-local et=l.drawModes function l.drawModes()et()l.flip(es,er[2],k[er[1] ])end end
-local eq,er,es,et=0,0,nil,-100 task.spawn(function()while s.Parent do task.wait(
-1)local eu,ev=dq.raidClock()if eu and ev and k.leaveStuck and not k.hold and not
-dq.broken.raid then local ew=0 for ex,ey in ds.GetAllEnemies()do if ey._alive
-and not ey._destroyed then ew+=ey._health or 0 end end local ex=os.clock()if eu
-~=es then es=eu eq=ex er=ew end if ew>er then er=ew eq=ex end if ev<=30 and ex-
-eq>=15 and ew>0 and ew>(er-ew)/(ex-eq)*ev*1.3 and ex-et>30 and firesignal then
-et=ex dq.say('Vague '..eu..' impossible, je sors du raid')pcall(function()local
-ey=c.Main.Confirmation if ey.Visible then return end firesignal(c.Main.Hud.
-GamemodeViewer.Simple.Leave.Button.Activated)for ez=1,20 do task.wait(0.1)if ey.
-Visible and ey.Popup.Title.Text:match('^Leave')then task.wait(0.3)firesignal(ey.
-Popup.Buttons.Confirm.Button.Activated)return end end end)end else es=nil end
-end end)end ep.AutomaticCanvasSize=Enum.AutomaticSize.Y local eq={}local er={[''
-]=r,join=o,start='78FF9A'}local es={['']='Ignor\u{e9}',join='Auto rejoindre',
-start='Auto lancer'}local function et()return e:get('AutoGamemodes')or{}end
-local function eu()for ev,ew in eq do ew.card:Destroy()end table.clear(eq)local
-ev=e:get('Missions.Finished')or{}for ew,ex in eo:GetOrdered(nil)do local ey=ex.
-ReferenceZone and not require(ad.ZoneProgression):IsUnlocked(ex.ReferenceZone,ev
-)local ez=t(ep,0,0,467,86,'141A2C')az(ez,'2B3858',0.5)local eA=t(ez,12,12,62,62,
-'0E1322','ImageLabel')eA.Image=ex.Icon or''eA:FindFirstChildOfClass('UICorner').
-CornerRadius=UDim.new(0,10)local eB=w(ez,84,10,40,26,'',o,15)eB.FontFace=l.bold
-w(ez,118,10,250,26,ex.Title,q,16)local eC=a4(ez,300,10,155,26,'',r,12)local eD=
-t(ez,118,44,230,6,'232E45')local eE=t(eD,0,0,1,6,o)local eF=x(ez,118,54,124,'',
-function()end)if not ey then l.select(eF,function()local eG={}for eH,eI in ex.
-Modes do table.insert(eG,{es[eI]or eI,eI})end return eG end,function(eG)pcall(en
-.Fire,en,'autoGamemodes/setMode',ex.Id,eG)end)end eF.TextSize=12 local eG if ex.
-MaxProgress then eG=t(ez,250,54,102,30,'0E1322','TextBox')eG.PlaceholderText=
-'Quitter \u{e0} '..tostring(ex.ProgressField)eG.FontFace=l.medium eG.
-TextXAlignment=Enum.TextXAlignment.Left eG.Text=''eG.TextColor3=m(q)eG.
-PlaceholderColor3=m(r)eG.TextSize=12 eG.ClearTextOnFocus=false j('UIPadding',eG,
-{PaddingLeft=UDim.new(0,8)})eG.FocusLost:Connect(function()pcall(en.Fire,en,
-'autoGamemodes/setLeave',ex.Id,tonumber(eG.Text)or 0)end)end local eH=x(ez,398,
-48,30,'\u{25b2}',function()pcall(en.Fire,en,'autoGamemodes/move',ex.Id,-1)end)
-local eI=x(ez,434,48,30,'\u{25bc}',function()pcall(en.Fire,en,
-'autoGamemodes/move',ex.Id,1)end)eH.TextSize=12 eI.TextSize=12 if ey then ez.
-BackgroundTransparency=0.5 eA.ImageTransparency=0.6 eC.Text='Verrouill\u{e9}'end
-eq[ex.Id]={cfg=ex,card=ez,icon=eA,rank=eB,prog=eC,fill=eE,track=eD,modeBtn=eF,
-leave=eG,locked=ey}end end eu()function l.drawGames(ev)l.drawModes()local ew=et(
-)local ex,ey=ew.Order,{}local ez=0 for eA,eB in eo:GetOrdered(ex)do if eq[eB.Id]
-then ez+=1 ey[eB.Id]=ez end end for eA,eB in eq do eB.card.LayoutOrder=ey[eA]or
-99 eB.rank.Text='#'..(ey[eA]or'-')if not eB.locked then local eC=(ew.Mode or{})[
-eB.cfg.Id]or''eB.modeBtn.Text=es[eC]or eC a5(eB.modeBtn,eC~='')eB.modeBtn.
-TextColor3=m(er[eC]or q)local eD=0 if eB.cfg.Id=='Raid'then eD=ev.Gamemodes.Raid
-.BestWave or 0 elseif eB.cfg.Id=='ChristmasRaid'then eD=(ev.Gamemodes.
-ChristmasRaid or{}).BestWave or 0 else eD=(ev.Gamemodes.Dungeon.Phases or{})[eB.
-cfg.Title:match('^(%a+)')]or 0 end local eE=eB.cfg.MaxProgress or 50 eB.prog.
-Text=(eB.cfg.ProgressField or'Record')..'  '..eD..' / '..eE eB.fill.Size=n(math.
-clamp(230*eD/eE,2,230),6)if eB.leave and not eB.leave:IsFocused()then local eF=(
-ew.Leave or{})[eB.cfg.Id]eB.leave.Text=typeof(eF)=='number'and tostring(eF)or''
-end end end end j('UIListLayout',ep,{Padding=UDim.new(0,8),SortOrder=Enum.
-SortOrder.LayoutOrder})j('UIPadding',ep,{PaddingBottom=UDim.new(0,8)})do local
-ev=cH[11]a8(ev,'Automatisation',
+eK.zone]then eN..='   \u{b7}   Tirages : '..dq.rolling end eq.Text=eN for eO,eP
+in eJ do eP.Text=dq.journal[#dq.journal+1-eO]or(eO==1 and"Rien pour l'instant"or
+'')end et.Text=eL and((dN[eL.zone]or{}).DisplayName or eL.zone)..'  \u{b7}  '..(
+eL.of and'Mission '..eL.stage..' / '..eL.of or eL.name)or'Tout est fini'ev.Text=
+eL and'\u{c0} tuer : '..eL.what or'Plus rien \u{e0} faire ici sur ce compte.'eu.
+Text=eL and math.min(eL.have,eL.need)..' / '..eL.need or''ex.Size=n(eL and 446*
+math.clamp(eL.have/eL.need,0,1)or 446,7)local eO=dq.prog and eL and tostring(eL.
+line)..tostring(eL.stage)..tostring(eL.diff)..tostring(eL.name)if eO~=dq.paceKey
+then dq.paceKey=eO dq.paceAt=os.clock()dq.paceFrom=eL and eL.have or 0 end local
+eP=eL and eL.have-dq.paceFrom or 0 ey.Text=not eO and''or eP>0 and
+'Encore environ '..ap((os.clock()-dq.paceAt)/eP*(eL.need-eL.have))..
+' \u{e0} ce rythme'or'Je mesure le rythme\u{2026}'local eQ=(eK.Missions or{}).
+Finished or{}for eR,eS in ez do local eT=0 for eU,eV in eS.dots do local eW=eQ[
+eS.w.lineId..'_'..eU]~=nil if eW then eT+=1 end l.bind(eV,'BackgroundColor3',eW
+and o or'34425A')end local eU=dJ(eS.w.zone)eS.state.Text=eT==#eS.dots and
+'Termin\u{e9}'or eU and eT..' / '..#eS.dots or'Verrouill\u{e9}'l.bind(eS.state,
+'TextColor3',eT==#eS.dots and o or r)l.bind(eS.name,'TextColor3',eU and q or r)
+end end end local en=cH[9]a8(en,'Modes de jeu',
+[[Raids et donjons. Classe-les, l'auto rejoint le premier disponible.]])local eo
+=require(d.Shared.Packages.Events)local ep=require(ad.AutoGamemodesConfig)local
+eq=a6(en,152,292)do local er=t(en,0,62,467,46,'141A2C')az(er,'2B3858',0.5)w(er,
+16,5,330,22,"Tuer les mobs \u{e0} l'int\u{e9}rieur",q,15)w(er,16,26,330,18,
+'Va de mob en mob et tape, dans les raids et donjons',r,11)local es=x(er,349,8,
+104,'',function()dq.modes=not dq.modes end)function l.drawModes()l.flip(es,'',dq
+.modes)end local et=require(ad.Player.AutoAttackConfig)local eu,ev,ew,ex,ey=0,0,
+0,nil,nil _(game:GetService('RunService').Heartbeat,function(ez)local eA=e:get(
+'zone')local eB=b.Character and b.Character:FindFirstChild('HumanoidRootPart')if
+not dq.modes or dq.broken.farm or dN[eA]or not eB then ex=nil ey=eA return end
+local eC,eD=os.clock(),eB.Position if ey~=eA or not ex or(eD-ex).Magnitude>40
+then ew=eC+0.5 end ey=eA ex=eD eu+=ez if eu<0.25 or eC<ew then return end eu=0
+local eE=(et.GetStat('Radius',e:get('AutoAttack.Radius')or 1)or 12)*0.85 local
+eF,eG for eH,eI in ds.GetAllEnemies()do if eI._alive and not eI._destroyed and
+eI._root then local eJ=(eI._root.Position-eD).Magnitude if not eG or eJ<eG then
+eF,eG=eI,eJ end end end if not eF or eG>700 then dq.modeWhy=eF and'loin '..math.
+floor(eG)or'aucun mob'return end if eG>eE then local eH=eF._root.Position local
+eI=dq.ground(eH+Vector3.new(0,0,4))if not eI or math.abs(eI.Y-eH.Y)>20 then dq.
+modeWhy=eI and'hauteur '..math.floor(eI.Y-eH.Y)or'sol pas charg\u{e9}'return end
+eB.CFrame=CFrame.lookAt(eI,Vector3.new(eH.X,eI.Y,eH.Z))ex=eI end dq.modeWhy=
+'tape'ev=ev%2+1 pcall(dr.Fire,dr,'combat/m1',ev)end)end function dq.raidClock()
+local er=e:get('zone')if er~='Raid'and er~='ChristmasRaid'then return end local
+es,et,eu=pcall(function()local es=c.Main.Hud.GamemodeViewer if not es.Visible
+then return end return tonumber(es.Simple.Wave.Text.Value.Text:match('^(%d+)')),
+tonumber(es.Simple.Timer.Text.Value.Text:match('^(%d+)s$'))end)if es then return
+et,eu end end do for er,es in{{'leaveStuck','Sortir si bloqu\u{e9}'},{
+'bestPlace','Meilleur lieu'},{'lateDrink','Potions \u{e0} la fin'}}do local et=
+x(en,(er-1)*157,112,150,'',function()k[es[1] ]=not k[es[1] ]end)et.TextSize=12
+local eu=l.drawModes function l.drawModes()eu()l.flip(et,es[2],k[es[1] ])end end
+local er,es,et,eu=0,0,nil,-100 task.spawn(function()while s.Parent do task.wait(
+1)local ev,ew=dq.raidClock()if ev and ew and k.leaveStuck and not k.hold and not
+dq.broken.raid then local ex=0 for ey,ez in ds.GetAllEnemies()do if ez._alive
+and not ez._destroyed then ex+=ez._health or 0 end end local ey=os.clock()if ev
+~=et then et=ev er=ey es=ex end if ex>es then es=ex er=ey end if ew<=30 and ey-
+er>=15 and ex>0 and ex>(es-ex)/(ey-er)*ew*1.3 and ey-eu>30 and firesignal then
+eu=ey dq.say('Vague '..ev..' impossible, je sors du raid')pcall(function()local
+ez=c.Main.Confirmation if ez.Visible then return end firesignal(c.Main.Hud.
+GamemodeViewer.Simple.Leave.Button.Activated)for eA=1,20 do task.wait(0.1)if ez.
+Visible and ez.Popup.Title.Text:match('^Leave')then task.wait(0.3)firesignal(ez.
+Popup.Buttons.Confirm.Button.Activated)return end end end)end else et=nil end
+end end)end eq.AutomaticCanvasSize=Enum.AutomaticSize.Y local er={}local es={[''
+]=r,join=o,start='78FF9A'}local et={['']='Ignor\u{e9}',join='Auto rejoindre',
+start='Auto lancer'}local function eu()return e:get('AutoGamemodes')or{}end
+local function ev()for ew,ex in er do ex.card:Destroy()end table.clear(er)local
+ew=e:get('Missions.Finished')or{}for ex,ey in ep:GetOrdered(nil)do local ez=ey.
+ReferenceZone and not require(ad.ZoneProgression):IsUnlocked(ey.ReferenceZone,ew
+)local eA=t(eq,0,0,467,86,'141A2C')az(eA,'2B3858',0.5)local eB=t(eA,12,12,62,62,
+'0E1322','ImageLabel')eB.Image=ey.Icon or''eB:FindFirstChildOfClass('UICorner').
+CornerRadius=UDim.new(0,10)local eC=w(eA,84,10,40,26,'',o,15)eC.FontFace=l.bold
+w(eA,118,10,250,26,ey.Title,q,16)local eD=a4(eA,300,10,155,26,'',r,12)local eE=
+t(eA,118,44,230,6,'232E45')local eF=t(eE,0,0,1,6,o)local eG=x(eA,118,54,124,'',
+function()end)if not ez then l.select(eG,function()local eH={}for eI,eJ in ey.
+Modes do table.insert(eH,{et[eJ]or eJ,eJ})end return eH end,function(eH)pcall(eo
+.Fire,eo,'autoGamemodes/setMode',ey.Id,eH)end)end eG.TextSize=12 local eH if ey.
+MaxProgress then eH=t(eA,250,54,102,30,'0E1322','TextBox')eH.PlaceholderText=
+'Quitter \u{e0} '..tostring(ey.ProgressField)eH.FontFace=l.medium eH.
+TextXAlignment=Enum.TextXAlignment.Left eH.Text=''eH.TextColor3=m(q)eH.
+PlaceholderColor3=m(r)eH.TextSize=12 eH.ClearTextOnFocus=false j('UIPadding',eH,
+{PaddingLeft=UDim.new(0,8)})eH.FocusLost:Connect(function()pcall(eo.Fire,eo,
+'autoGamemodes/setLeave',ey.Id,tonumber(eH.Text)or 0)end)end local eI=x(eA,398,
+48,30,'\u{25b2}',function()pcall(eo.Fire,eo,'autoGamemodes/move',ey.Id,-1)end)
+local eJ=x(eA,434,48,30,'\u{25bc}',function()pcall(eo.Fire,eo,
+'autoGamemodes/move',ey.Id,1)end)eI.TextSize=12 eJ.TextSize=12 if ez then eA.
+BackgroundTransparency=0.5 eB.ImageTransparency=0.6 eD.Text='Verrouill\u{e9}'end
+er[ey.Id]={cfg=ey,card=eA,icon=eB,rank=eC,prog=eD,fill=eF,track=eE,modeBtn=eG,
+leave=eH,locked=ez}end end ev()function l.drawGames(ew)l.drawModes()local ex=eu(
+)local ey,ez=ex.Order,{}local eA=0 for eB,eC in ep:GetOrdered(ey)do if er[eC.Id]
+then eA+=1 ez[eC.Id]=eA end end for eB,eC in er do eC.card.LayoutOrder=ez[eB]or
+99 eC.rank.Text='#'..(ez[eB]or'-')if not eC.locked then local eD=(ex.Mode or{})[
+eC.cfg.Id]or''eC.modeBtn.Text=et[eD]or eD a5(eC.modeBtn,eD~='')eC.modeBtn.
+TextColor3=m(es[eD]or q)local eE=0 if eC.cfg.Id=='Raid'then eE=ew.Gamemodes.Raid
+.BestWave or 0 elseif eC.cfg.Id=='ChristmasRaid'then eE=(ew.Gamemodes.
+ChristmasRaid or{}).BestWave or 0 else eE=(ew.Gamemodes.Dungeon.Phases or{})[eC.
+cfg.Title:match('^(%a+)')]or 0 end local eF=eC.cfg.MaxProgress or 50 eC.prog.
+Text=(eC.cfg.ProgressField or'Record')..'  '..eE..' / '..eF eC.fill.Size=n(math.
+clamp(230*eE/eF,2,230),6)if eC.leave and not eC.leave:IsFocused()then local eG=(
+ex.Leave or{})[eC.cfg.Id]eC.leave.Text=typeof(eG)=='number'and tostring(eG)or''
+end end end end j('UIListLayout',eq,{Padding=UDim.new(0,8),SortOrder=Enum.
+SortOrder.LayoutOrder})j('UIPadding',eq,{PaddingBottom=UDim.new(0,8)})do local
+ew=cH[11]a8(ew,'Automatisation',
 'R\u{e9}clame et \u{e9}quipe tout seul. R\u{e9}glages du jeu, partag\u{e9}s avec son menu.'
-)local ew=require(d.Shared.Packages.Events)local ex={}for ey,ez in{{'autoRankup'
+)local ex=require(d.Shared.Packages.Events)local ey={}for ez,eA in{{'autoRankup'
 ,'Mont\u{e9}e de rang','Rang up d\u{e8}s que le Power suffit'},{
 'autoDailyRewards','R\u{e9}compenses quotidiennes',
 'R\u{e9}clame la r\u{e9}compense du jour'},{'autoPlaytimeRewards',
 'R\u{e9}compenses de temps','R\u{e9}clame les paliers de temps de jeu'},{
 'autoAchievements','Succ\u{e8}s','R\u{e9}clame les succ\u{e8}s termin\u{e9}s'},{
 'autoBattlepass','Battlepass','R\u{e9}clame les paliers du battlepass'},{
-'autoClaimChests','Coffres','Ouvre les coffres pr\u{ea}ts'}}do local eA=t(ev,0,
-58+(ey-1)*52,478,46,'141A2C')az(eA,'2B3858',0.5)w(eA,16,5,320,22,ez[2],q,15)w(eA
-,16,26,330,18,ez[3],r,11)local eB=x(eA,360,8,104,'',function()pcall(ew.Fire,ew,
-'settings/set',ez[1],e:get('Settings.'..ez[1])~=true)end)ex[ey]={key=ez[1],btn=
-eB}end local ey=t(ev,0,370,478,46,'141A2C')az(ey,'2B3858',0.5)w(ey,16,5,320,22,
-'Prestige',q,15)local ez=w(ey,16,26,330,18,'',r,11)local eA=x(ey,360,8,104,'',
-function()dq.prestige=not dq.prestige end)local eB=require(ad.Player.LevelConfig
-)function dq.doPrestige()local eC=require(d.Client.UI.InterfaceManager)local eD=
-c.Main.Confirmation if not firesignal or eC:getDisplayingUi()or eD.Visible then
-return false end local function eE()return e:get('LevelUp.Prestige')or 0 end
-local eF=eE()eC:openUi('Prestige')task.wait(1.5)local eG,eH=pcall(function()
-firesignal(c.Main.Container.Prestige.Prestige.Button.Activated)for eG=1,40 do
-task.wait(0.1)if eE()>eF then break end if eD.Visible then task.wait(0.3)local
-eH=false for eI,eJ in eD:GetDescendants()do if eJ:IsA('TextLabel')and eJ.Text:
-lower():find('prestige')then eH=true end end firesignal(eD.Popup.Buttons[eH and
+'autoClaimChests','Coffres','Ouvre les coffres pr\u{ea}ts'}}do local eB=t(ew,0,
+58+(ez-1)*52,478,46,'141A2C')az(eB,'2B3858',0.5)w(eB,16,5,320,22,eA[2],q,15)w(eB
+,16,26,330,18,eA[3],r,11)local eC=x(eB,360,8,104,'',function()pcall(ex.Fire,ex,
+'settings/set',eA[1],e:get('Settings.'..eA[1])~=true)end)ey[ez]={key=eA[1],btn=
+eC}end local ez=t(ew,0,370,478,46,'141A2C')az(ez,'2B3858',0.5)w(ez,16,5,320,22,
+'Prestige',q,15)local eA=w(ez,16,26,330,18,'',r,11)local eB=x(ez,360,8,104,'',
+function()dq.prestige=not dq.prestige end)local eC=require(ad.Player.LevelConfig
+)function dq.doPrestige()local eD=require(d.Client.UI.InterfaceManager)local eE=
+c.Main.Confirmation if not firesignal or eD:getDisplayingUi()or eE.Visible then
+return false end local function eF()return e:get('LevelUp.Prestige')or 0 end
+local eG=eF()eD:openUi('Prestige')task.wait(1.5)local eH,eI=pcall(function()
+firesignal(c.Main.Container.Prestige.Prestige.Button.Activated)for eH=1,40 do
+task.wait(0.1)if eF()>eG then break end if eE.Visible then task.wait(0.3)local
+eI=false for eJ,eK in eE:GetDescendants()do if eK:IsA('TextLabel')and eK.Text:
+lower():find('prestige')then eI=true end end firesignal(eE.Popup.Buttons[eI and
 'Confirm'or'Cancel'].Button.Activated)task.wait(2)break end end end)pcall(
-function()eC:closeUi('Prestige')end)if not eG then error(eH,0)end return eE()>eF
-end task.spawn(function()while s.Parent do task.wait(10)local eC=dq.prestige and
-e:get('LevelUp')if eC and(eC.Prestige or 0)<eB.MAX_PRESTIGE and eC.Level>=eB.
-MAX_LEVEL+(eC.Prestige or 0)*eB.LEVELS_PER_PRESTIGE then local eD,eE=pcall(dq.
-doPrestige)if eD and eE then dq.say('Prestige '..e:get('LevelUp.Prestige')..
+function()eD:closeUi('Prestige')end)if not eH then error(eI,0)end return eF()>eG
+end task.spawn(function()while s.Parent do task.wait(10)local eD=dq.prestige and
+e:get('LevelUp')if eD and(eD.Prestige or 0)<eC.MAX_PRESTIGE and eD.Level>=eC.
+MAX_LEVEL+(eD.Prestige or 0)*eC.LEVELS_PER_PRESTIGE then local eE,eF=pcall(dq.
+doPrestige)if eE and eF then dq.say('Prestige '..e:get('LevelUp.Prestige')..
 ' fait !')l.event(1,'Prestige fait')else l.event(3,
-'Prestige pas pass\u{e9}, je r\u{e9}essaie'..(eD and''or' : '..tostring(eE)))
-task.wait(50)end end end end)x(ev,0,424,234,
-'\u{c9}quiper les meilleures \u{e9}p\u{e9}es',function()pcall(ew.Fire,ew,
-'swords/equipBest')end)x(ev,244,424,234,'Rang up maintenant',function()pcall(ew.
-Fire,ew,'rankup/power')end)function l.drawAuto(eC)local eD=eC.LevelUp or{}local
-eE=eD.Prestige or 0 l.flip(eA,'',dq.prestige)ez.Text=eE>=eB.MAX_PRESTIGE and
-'Prestige maximum atteint'or'D\u{e8}s le niveau '..eB.MAX_LEVEL+eE*eB.
-LEVELS_PER_PRESTIGE..' (tu es '..tostring(eD.Level)..') : repart au niveau 1'for
-eF,eG in ex do local eH=(eC.Settings or{})[eG.key]==true l.flip(eG.btn,'',eH)end
-end end do local ev=cH[12]a8(ev,'Invocation',
-'Invoque et auto-fuse tes champions par zone.')local ew=require(d.Shared.
-Packages.Events)local ex=require(ad.Player.ChampionsGachaConfig)local ey=
-require(d.Client.UI.ChampionsManager)local ez=require(ad.Player.ChampionsConfig)
-local eA=ez.AUTO_FUSE_TARGET_LIMIT or 3 local eB=require(ad.Zones).Directory
-local eC={}for eD,eE in ex.Zones do local eF=eB[eD]table.insert(eC,{key=eD,name=
-eF and eF.DisplayName or eD,order=eF and eF.Order or 50,cost=eE.Cost,champs=eE.
-Champions})end table.sort(eC,function(eD,eE)return eD.order==eE.order and eD.key
-<eE.key or eD.order<eE.order end)local eD={zi=1,cards={},track={},auto=false,
-clock=0}local function eE()local eF=eC[eD.zi]pcall(ew.Fire,ew,'champions/spin',
-'single',eF.key)end local eF=x(ev,0,50,344,'',function()end)l.select(eF,function
-()local eG={}for eH,eI in eC do eG[eH]={eI.name,eH}end return eG end,function(eG
-)eD.zi=eG eD.auto=false end)x(ev,352,50,126,'Menu du jeu',function()local eG=eC[
-eD.zi]local eH=pcall(function()require(d.Client.UI.InterfaceManager):openUi(eG.
+'Prestige pas pass\u{e9}, je r\u{e9}essaie'..(eE and''or' : '..tostring(eF)))
+task.wait(50)end end end end)x(ew,0,424,234,
+'\u{c9}quiper les meilleures \u{e9}p\u{e9}es',function()pcall(ex.Fire,ex,
+'swords/equipBest')end)x(ew,244,424,234,'Rang up maintenant',function()pcall(ex.
+Fire,ex,'rankup/power')end)function l.drawAuto(eD)local eE=eD.LevelUp or{}local
+eF=eE.Prestige or 0 l.flip(eB,'',dq.prestige)eA.Text=eF>=eC.MAX_PRESTIGE and
+'Prestige maximum atteint'or'D\u{e8}s le niveau '..eC.MAX_LEVEL+eF*eC.
+LEVELS_PER_PRESTIGE..' (tu es '..tostring(eE.Level)..') : repart au niveau 1'for
+eG,eH in ey do local eI=(eD.Settings or{})[eH.key]==true l.flip(eH.btn,'',eI)end
+end end do local ew=cH[12]a8(ew,'Invocation',
+'Invoque et auto-fuse tes champions par zone.')local ex=require(d.Shared.
+Packages.Events)local ey=require(ad.Player.ChampionsGachaConfig)local ez=
+require(d.Client.UI.ChampionsManager)local eA=require(ad.Player.ChampionsConfig)
+local eB=eA.AUTO_FUSE_TARGET_LIMIT or 3 local eC=require(ad.Zones).Directory
+local eD={}for eE,eF in ey.Zones do local eG=eC[eE]table.insert(eD,{key=eE,name=
+eG and eG.DisplayName or eE,order=eG and eG.Order or 50,cost=eF.Cost,champs=eF.
+Champions})end table.sort(eD,function(eE,eF)return eE.order==eF.order and eE.key
+<eF.key or eE.order<eF.order end)local eE={zi=1,cards={},track={},auto=false,
+clock=0}local function eF()local eG=eD[eE.zi]pcall(ex.Fire,ex,'champions/spin',
+'single',eG.key)end local eG=x(ew,0,50,344,'',function()end)l.select(eG,function
+()local eH={}for eI,eJ in eD do eH[eI]={eJ.name,eI}end return eH end,function(eH
+)eE.zi=eH eE.auto=false end)x(ew,352,50,126,'Menu du jeu',function()local eH=eD[
+eE.zi]local eI=pcall(function()require(d.Client.UI.InterfaceManager):openUi(eH.
 key=='christmasvillage'and'ChampionsSummonChristmas'or'ChampionsSummon',nil,{
-Zone=eG.key})end)if eH then u.Visible=false end end)local eG=x(ev,0,86,234,
-'Invoquer \u{d7} 1',function()eE()end)l.primary(eG)local eH=x(ev,244,86,234,'',
-function()eD.auto=not eD.auto end)local eI={Mythic=true,Secret=true}local 
-function eJ(eK)local eL=e:get()local eM=eL.ChampionAutoActions or{}local eN for
-eO,eP in eL.Equipped.Champions or{}do local eQ=eP and eL.Inventory.Champions[eO]
-if eQ then eN=math.min(eN or math.huge,ez.GetEffectiveMultiplier(eL,eQ))end end
-local function eO(eP)if not eN then return true end local eQ,eR=pcall(ez.
-GetEffectiveMultiplier,eL,{Id=eP,Level=1,Exp=0})return eQ and eR>eN end for eP,
-eQ in eC do for eR,eS in eQ.champs do local eT=eS.Drop if eT then local eU=(eI[
-eS.Rarity and eS.Rarity.Name]or eO(eT.Id))and'Lock'or'Fuse'if eM[eT.Id]~=eU then
-pcall(ew.Fire,ew,'champions/setAutoAction',eT.Id,eU)end end end end local eP=eK
-and{key=eK}or eC[eD.zi]local eQ={}for eR,eS in eL.Inventory.Champions or{}do if
-ez.CanReceiveAutoFuse(eS,eP.key)then table.insert(eQ,{guid=eR,mult=ez.
-GetEffectiveMultiplier(eL,eS)})end end table.sort(eQ,function(eR,eS)return eR.
-mult>eS.mult end)local eR={}for eS=1,eA do eR[eS]=eQ[eS]and eQ[eS].guid or false
-end pcall(ew.Fire,ew,'champions/setAutoFuseTargets',eR,eP.key)end dq.fuse=eJ
-local eK=x(ev,0,120,234,'',function()eD.autoEquip=not eD.autoEquip if eD.
-autoEquip then pcall(ey.EquipBest)end end)local eL=x(ev,244,120,234,'',function(
-)eD.autoFuse=not eD.autoFuse if eD.autoFuse then pcall(eJ)end end)_(game:
-GetService('RunService').Heartbeat,function(eM)eD.eqClock=(eD.eqClock or 0)+eM
-if eD.eqClock<3 then return end eD.eqClock=0 if eD.autoEquip then pcall(ey.
-EquipBest)end if eD.autoFuse then pcall(eJ)end end)_(game:GetService(
-'RunService').Heartbeat,function(eM)if not(eD.auto and cD.Visible and ev.Visible
-)then return end eD.clock+=eM if eD.clock<0.4 then return end eD.clock=0 local
-eN=eC[eD.zi]local eO=eN.cost and eN.cost.Amount or 0 local eP=eN.cost and eN.
-cost.Type if eP and(e:get(eP)or 0)>=eO then eE()end end)local eM=x(ev,0,154,478,
-'',function()pcall(ew.Fire,ew,'settings/set','showGachaDrops',e:get(
-'Settings.showGachaDrops')==false)end)local eN=w(ev,0,190,478,20,'',cA,12)local
-eO=a6(ev,212,262)local eP={'','Fuse','Lock','Sell'}local eQ={Fuse=o,Lock=
-'7FC4FF',Sell='F4C579'}local eR={Fuse='Fuse',Lock='Garder',Sell='Vendre'}local
-eS function l.drawSummon(eT)local eU=eC[eD.zi]eF.Text=eU.name local eV=eU.cost
-and eU.cost.Amount or 0 local eW=eU.cost and eU.cost.Type local eX=eW and(eT[eW]
-or 0)or 0 local eY=eV>0 and math.floor(eX/eV)or 0 local eZ=os.clock()local e_=eD
-.track[eW]local e0 if e_ and eX>=e_.have then local e1=eZ-e_.t0 if e1>=5 then e0
-=(eX-e_.have)/e1*3600 end else eD.track[eW]={have=eX,t0=eZ}end local e1=eD.auto
-and eV>0 and eX<eV l.flip(eH,e1 and'Auto  \u{b7}  attend la monnaie'or
-'Invocation auto',eD.auto)local e2=(eT.Settings or{}).showGachaDrops==false l.
-flip(eM,"Masquer l'animation d'invocation",e2)l.flip(eK,
-'\u{c9}quiper les meilleurs',eD.autoEquip)l.flip(eL,'Fusion auto',eD.autoFuse)
-local e3=e0 and eV>0 and e0/eV or nil eN.Text=ac(eX)..' '..tostring(eW)..
-'    \u{b7}    '..ac(eV)..' / invocation    \u{b7}    '..eY..' restantes'..(e3
-and('    \u{b7}    '..math.floor(e3)..' / h')or'')if eS~=eU.key then eS=eU.key
-for e4,e5 in eO:GetChildren()do if e5:IsA('GuiObject')then e5:Destroy()end end
-eD.cards={}local e4=0 for e5,e6 in eU.champs do local e7=e6.Drop if e7 then e4+=
-1 local e8='A5ABBE'local e9=e6.Rarity if e9 and typeof(e9.CustomColorSequence)==
-'ColorSequence'then local fa=e9.CustomColorSequence.Keypoints local fb=fa[math.
-ceil(#fa/2)].Value e8=string.format('%02X%02X%02X',fb.R*255,fb.G*255,fb.B*255)
-end local fa=t(eO,2+((e4-1)%3)*156,2+((e4-1)//3)*132,148,124,'141A2C')az(fa,e8,
-0.2).Thickness=1.6 local fb=t(fa,50,22,48,48,e8,'ImageLabel')fb.
-BackgroundTransparency=0.82 fb.Image=e7.Icon or''local fc=w(fa,4,5,140,14,string
-.upper(tostring(e9 and e9.Name or'')),e8,10)fc.TextXAlignment=Enum.
-TextXAlignment.Center fc.FontFace=l.bold local fd=w(fa,4,72,140,18,e7.Name or e7
-.Id,e8,12)fd.TextXAlignment=Enum.TextXAlignment.Center local fe=x(fa,10,92,128,
-'',function()local fe=(e:get('ChampionAutoActions')or{})[e7.Id]or''local ff=
-table.find(eP,fe)or 1 pcall(ew.Fire,ew,'champions/setAutoAction',e7.Id,eP[ff%#eP
-+1])end)fe.TextSize=12 fe.Size=n(128,25)eD.cards[e4]={id=e7.Id,btn=fe}end end eO
-.CanvasSize=n(0,math.ceil(e4/3)*132)end local e4=eT.ChampionAutoActions or{}for
-e5,e6 in eD.cards do local e7=e4[e6.id]or''e6.btn.Text=e7==''and'Toucher : Fuse'
-or eR[e7]e6.btn.BackgroundColor3=m(eQ[e7]or'232E45')e6.btn.
-BackgroundTransparency=e7==''and 0.4 or 0.84 e6.btn.TextColor3=m(eQ[e7]or r)end
-end end do local ev=cH[14]a8(ev,'Marchand',
+Zone=eH.key})end)if eI then u.Visible=false end end)local eH=x(ew,0,86,234,
+'Invoquer \u{d7} 1',function()eF()end)l.primary(eH)local eI=x(ew,244,86,234,'',
+function()eE.auto=not eE.auto end)local eJ={Mythic=true,Secret=true}local 
+function eK(eL)local eM=e:get()local eN=eM.ChampionAutoActions or{}local eO for
+eP,eQ in eM.Equipped.Champions or{}do local eR=eQ and eM.Inventory.Champions[eP]
+if eR then eO=math.min(eO or math.huge,eA.GetEffectiveMultiplier(eM,eR))end end
+local function eP(eQ)if not eO then return true end local eR,eS=pcall(eA.
+GetEffectiveMultiplier,eM,{Id=eQ,Level=1,Exp=0})return eR and eS>eO end for eQ,
+eR in eD do for eS,eT in eR.champs do local eU=eT.Drop if eU then local eV=(eJ[
+eT.Rarity and eT.Rarity.Name]or eP(eU.Id))and'Lock'or'Fuse'if eN[eU.Id]~=eV then
+pcall(ex.Fire,ex,'champions/setAutoAction',eU.Id,eV)end end end end local eQ=eL
+and{key=eL}or eD[eE.zi]local eR={}for eS,eT in eM.Inventory.Champions or{}do if
+eA.CanReceiveAutoFuse(eT,eQ.key)then table.insert(eR,{guid=eS,mult=eA.
+GetEffectiveMultiplier(eM,eT)})end end table.sort(eR,function(eS,eT)return eS.
+mult>eT.mult end)local eS={}for eT=1,eB do eS[eT]=eR[eT]and eR[eT].guid or false
+end pcall(ex.Fire,ex,'champions/setAutoFuseTargets',eS,eQ.key)end dq.fuse=eK
+local eL=x(ew,0,120,234,'',function()eE.autoEquip=not eE.autoEquip if eE.
+autoEquip then pcall(ez.EquipBest)end end)local eM=x(ew,244,120,234,'',function(
+)eE.autoFuse=not eE.autoFuse if eE.autoFuse then pcall(eK)end end)_(game:
+GetService('RunService').Heartbeat,function(eN)eE.eqClock=(eE.eqClock or 0)+eN
+if eE.eqClock<3 then return end eE.eqClock=0 if eE.autoEquip then pcall(ez.
+EquipBest)end if eE.autoFuse then pcall(eK)end end)_(game:GetService(
+'RunService').Heartbeat,function(eN)if not(eE.auto and cD.Visible and ew.Visible
+)then return end eE.clock+=eN if eE.clock<0.4 then return end eE.clock=0 local
+eO=eD[eE.zi]local eP=eO.cost and eO.cost.Amount or 0 local eQ=eO.cost and eO.
+cost.Type if eQ and(e:get(eQ)or 0)>=eP then eF()end end)local eN=x(ew,0,154,478,
+'',function()pcall(ex.Fire,ex,'settings/set','showGachaDrops',e:get(
+'Settings.showGachaDrops')==false)end)local eO=w(ew,0,190,478,20,'',cA,12)local
+eP=a6(ew,212,262)local eQ={'','Fuse','Lock','Sell'}local eR={Fuse=o,Lock=
+'7FC4FF',Sell='F4C579'}local eS={Fuse='Fuse',Lock='Garder',Sell='Vendre'}local
+eT function l.drawSummon(eU)local eV=eD[eE.zi]eG.Text=eV.name local eW=eV.cost
+and eV.cost.Amount or 0 local eX=eV.cost and eV.cost.Type local eY=eX and(eU[eX]
+or 0)or 0 local eZ=eW>0 and math.floor(eY/eW)or 0 local e_=os.clock()local e0=eE
+.track[eX]local e1 if e0 and eY>=e0.have then local e2=e_-e0.t0 if e2>=5 then e1
+=(eY-e0.have)/e2*3600 end else eE.track[eX]={have=eY,t0=e_}end local e2=eE.auto
+and eW>0 and eY<eW l.flip(eI,e2 and'Auto  \u{b7}  attend la monnaie'or
+'Invocation auto',eE.auto)local e3=(eU.Settings or{}).showGachaDrops==false l.
+flip(eN,"Masquer l'animation d'invocation",e3)l.flip(eL,
+'\u{c9}quiper les meilleurs',eE.autoEquip)l.flip(eM,'Fusion auto',eE.autoFuse)
+local e4=e1 and eW>0 and e1/eW or nil eO.Text=ac(eY)..' '..tostring(eX)..
+'    \u{b7}    '..ac(eW)..' / invocation    \u{b7}    '..eZ..' restantes'..(e4
+and('    \u{b7}    '..math.floor(e4)..' / h')or'')if eT~=eV.key then eT=eV.key
+for e5,e6 in eP:GetChildren()do if e6:IsA('GuiObject')then e6:Destroy()end end
+eE.cards={}local e5=0 for e6,e7 in eV.champs do local e8=e7.Drop if e8 then e5+=
+1 local e9='A5ABBE'local fa=e7.Rarity if fa and typeof(fa.CustomColorSequence)==
+'ColorSequence'then local fb=fa.CustomColorSequence.Keypoints local fc=fb[math.
+ceil(#fb/2)].Value e9=string.format('%02X%02X%02X',fc.R*255,fc.G*255,fc.B*255)
+end local fb=t(eP,2+((e5-1)%3)*156,2+((e5-1)//3)*132,148,124,'141A2C')az(fb,e9,
+0.2).Thickness=1.6 local fc=t(fb,50,22,48,48,e9,'ImageLabel')fc.
+BackgroundTransparency=0.82 fc.Image=e8.Icon or''local fd=w(fb,4,5,140,14,string
+.upper(tostring(fa and fa.Name or'')),e9,10)fd.TextXAlignment=Enum.
+TextXAlignment.Center fd.FontFace=l.bold local fe=w(fb,4,72,140,18,e8.Name or e8
+.Id,e9,12)fe.TextXAlignment=Enum.TextXAlignment.Center local ff=x(fb,10,92,128,
+'',function()local ff=(e:get('ChampionAutoActions')or{})[e8.Id]or''local fg=
+table.find(eQ,ff)or 1 pcall(ex.Fire,ex,'champions/setAutoAction',e8.Id,eQ[fg%#eQ
++1])end)ff.TextSize=12 ff.Size=n(128,25)eE.cards[e5]={id=e8.Id,btn=ff}end end eP
+.CanvasSize=n(0,math.ceil(e5/3)*132)end local e5=eU.ChampionAutoActions or{}for
+e6,e7 in eE.cards do local e8=e5[e7.id]or''e7.btn.Text=e8==''and'Toucher : Fuse'
+or eS[e8]e7.btn.BackgroundColor3=m(eR[e8]or'232E45')e7.btn.
+BackgroundTransparency=e8==''and 0.4 or 0.84 e7.btn.TextColor3=m(eR[e8]or r)end
+end end do local ew=cH[14]a8(ew,'Marchand',
 "Coche ce que SGHub ach\u{e8}te \u{e0} chaque stock, et ce qu'il boit pour toi."
-)local ew=require(ad.Player.MerchantConfig)local ex=require(ad.Items).Directory
-local ey=require(d.Client.UI.InterfaceManager)local ez=game:GetService(
-'HttpService')local eA='Pulse-'..b.UserId..'.json'local eB,eC=pcall(function()
-return ez:JSONDecode(readfile(eA))end)if not eB or type(eC)~='table'then eC={}
-end k.merch=type(eC.merch)=='table'and eC.merch or k.merch or{}k.drink=type(eC.
-drink)=='table'and eC.drink or k.drink or{}dq.prog=eC.prog==true dq.progEquip=eC
-.equip==true dq.noSpend=eC.noSpend==true dq.summon=eC.summon==true dq.started=eC
-.started==true dq.modes=eC.modes==true dq.hunter=eC.hunter==true dq.prestige=eC.
-prestige==true if type(eC.farm)=='table'then for eD,eE in{'on','quests','ach',
-'bpq'}do dq[eE]=eC.farm[eE]==true end if type(eC.farm.picked)=='table'then for
-eD,eE in eC.farm.picked do if type(eD)=='string'and eE==true then dq.picked[eD]=
-true end end end end local eD={on=eC.on==true,use=eC.use==true,status='',tried={
-},cells={},drinks={},nextUse=0}aa.merchant=eD local function eE(eF,eG)return(eG.
-CurrencyIsItem and eF.Inventory.Items[eG.Currency]or not eG.CurrencyIsItem and
-eF[eG.Currency])or 0 end local function eF(eG,eH)local eI=ew.GetRestockId(eH,
-workspace:GetServerTimeNow())local eJ=eG.Merchant or{}local eK=(eJ.Restocks or{}
-)[eH]==eI and(eJ.Bought or{})[eH]or{}local eL={}for eM,eN in ew.GetStock(eH,eI)
-do if eN.Stock then eL[eN.Item]={slot=eM,cost=eN.Cost,amount=eN.Amount,left=eN.
-Stock-(eK[eM]or eK[tostring(eM)]or 0)}end end return eL,eI end local function eG
-(eH,eI)local eJ=os.clock()while os.clock()-eJ<eH do if eI()then return true end
-task.wait(0.1)end return false end local function eH(eI)firesignal(eI.Activated)
-end local function eI(eJ)return(eJ:gsub('\u{a0}',' '):gsub('%s+',' '):gsub('^ ',
-''):gsub(' $',''))end local eJ local function eK()local eL=c.Main for eM,eN in{
-'Inventory','Merchant','AmountSelector'}do if not eL.Container:FindFirstChild(eN
-)then return true end end local eM,eN=eL.Container.AmountSelector,eL.
-Confirmation if not eM.Visible and not eN.Visible then eJ=nil return false end
-eJ=eJ or os.clock()if os.clock()-eJ>15 then if eN.Visible then eH(eN.Popup.
-Buttons.Cancel.Button)end if eM.Visible then eH(eM.Buttons.Close.Button)end eJ=
-nil end return true end local function eL(eM)return k.giftTo~=nil and eM.
-GiftingUser.Visible and eM.GiftingUser.Text:lower():find('(@'..k.giftTo:lower()
-..')',1,true)~=nil end local function eM(eN)if eL(eN)then return true end local
-eO=eN.GiftSelection if eN.GiftingUser.Visible then eH(eN.Gift.Button)if not eG(2
-,function()return not eN.GiftingUser.Visible end)then return false end end if
-not eO.Visible then eH(eN.Gift.Button)end local eP if eG(4,function()eP=k.giftTo
-and eO.Gift.List.Scroll:FindFirstChild(k.giftTo:lower())return eO.Visible and eP
-end)then eH(eP.Button)end local eQ=eG(3,function()return eL(eN)end)if eO.Visible
-then eH(eO.Close)end return eQ end local function eN(eO,eP,eQ,eR,eS)local eT=c.
-Main.Container local eU,eV=eT.Merchant,eT.AmountSelector if not eU.Visible then
-ey:openUi('Merchant')if not eG(4,function()return eU.Visible end)then return
-false end task.wait(0.6)end eH(eU.Tabs[eO].Button)local eW if not eG(3,function(
-)eW=eU.Area.List:FindFirstChild(tostring(eQ.slot))return eU.Header.Title.Text==
-ew.Shops[eO].Title and eW and eI(eW.Button.Group.Title.Text)==eI(ex[eP].
-DisplayName)end)then return false end local eX=c.Main.Confirmation local eY=eI(
-ex[eP].DisplayName)local eZ=eE(e:get(),ew.Shops[eO])local function e_()local e0=
-eF(e:get(),eO)[eP]return e0 and e0.left<eQ.left or eS and eE(e:get(),ew.Shops[eO
-])<=eZ-eQ.cost end local function e0()if eS then return eL(eU)end return eD.on
-and not eU.GiftingUser.Visible end if eS and not eM(eU)then eD.status=
+)local ex=require(ad.Player.MerchantConfig)local ey=require(ad.Items).Directory
+local ez=require(d.Client.UI.InterfaceManager)local eA=game:GetService(
+'HttpService')local eB='Pulse-'..b.UserId..'.json'local eC,eD=pcall(function()
+return eA:JSONDecode(readfile(eB))end)if not eC or type(eD)~='table'then eD={}
+end k.merch=type(eD.merch)=='table'and eD.merch or k.merch or{}k.drink=type(eD.
+drink)=='table'and eD.drink or k.drink or{}dq.prog=eD.prog==true dq.progEquip=eD
+.equip==true dq.noSpend=eD.noSpend==true dq.summon=eD.summon==true dq.started=eD
+.started==true dq.modes=eD.modes==true dq.hunter=eD.hunter==true dq.prestige=eD.
+prestige==true if type(eD.farm)=='table'then for eE,eF in{'on','quests','ach',
+'bpq'}do dq[eF]=eD.farm[eF]==true end if type(eD.farm.picked)=='table'then for
+eE,eF in eD.farm.picked do if type(eE)=='string'and eF==true then dq.picked[eE]=
+true end end end end local eE={on=eD.on==true,use=eD.use==true,status='',tried={
+},cells={},drinks={},nextUse=0}aa.merchant=eE local function eF(eG,eH)return(eH.
+CurrencyIsItem and eG.Inventory.Items[eH.Currency]or not eH.CurrencyIsItem and
+eG[eH.Currency])or 0 end local function eG(eH,eI)local eJ=ex.GetRestockId(eI,
+workspace:GetServerTimeNow())local eK=eH.Merchant or{}local eL=(eK.Restocks or{}
+)[eI]==eJ and(eK.Bought or{})[eI]or{}local eM={}for eN,eO in ex.GetStock(eI,eJ)
+do if eO.Stock then eM[eO.Item]={slot=eN,cost=eO.Cost,amount=eO.Amount,left=eO.
+Stock-(eL[eN]or eL[tostring(eN)]or 0)}end end return eM,eJ end local function eH
+(eI,eJ)local eK=os.clock()while os.clock()-eK<eI do if eJ()then return true end
+task.wait(0.1)end return false end local function eI(eJ)firesignal(eJ.Activated)
+end local function eJ(eK)return(eK:gsub('\u{a0}',' '):gsub('%s+',' '):gsub('^ ',
+''):gsub(' $',''))end local eK local function eL()local eM=c.Main for eN,eO in{
+'Inventory','Merchant','AmountSelector'}do if not eM.Container:FindFirstChild(eO
+)then return true end end local eN,eO=eM.Container.AmountSelector,eM.
+Confirmation if not eN.Visible and not eO.Visible then eK=nil return false end
+eK=eK or os.clock()if os.clock()-eK>15 then if eO.Visible then eI(eO.Popup.
+Buttons.Cancel.Button)end if eN.Visible then eI(eN.Buttons.Close.Button)end eK=
+nil end return true end local function eM(eN)return k.giftTo~=nil and eN.
+GiftingUser.Visible and eN.GiftingUser.Text:lower():find('(@'..k.giftTo:lower()
+..')',1,true)~=nil end local function eN(eO)if eM(eO)then return true end local
+eP=eO.GiftSelection if eO.GiftingUser.Visible then eI(eO.Gift.Button)if not eH(2
+,function()return not eO.GiftingUser.Visible end)then return false end end if
+not eP.Visible then eI(eO.Gift.Button)end local eQ if eH(4,function()eQ=k.giftTo
+and eP.Gift.List.Scroll:FindFirstChild(k.giftTo:lower())return eP.Visible and eQ
+end)then eI(eQ.Button)end local eR=eH(3,function()return eM(eO)end)if eP.Visible
+then eI(eP.Close)end return eR end local function eO(eP,eQ,eR,eS,eT)local eU=c.
+Main.Container local eV,eW=eU.Merchant,eU.AmountSelector if not eV.Visible then
+ez:openUi('Merchant')if not eH(4,function()return eV.Visible end)then return
+false end task.wait(0.6)end eI(eV.Tabs[eP].Button)local eX if not eH(3,function(
+)eX=eV.Area.List:FindFirstChild(tostring(eR.slot))return eV.Header.Title.Text==
+ex.Shops[eP].Title and eX and eJ(eX.Button.Group.Title.Text)==eJ(ey[eQ].
+DisplayName)end)then return false end local eY=c.Main.Confirmation local eZ=eJ(
+ey[eQ].DisplayName)local e_=eF(e:get(),ex.Shops[eP])local function e0()local e1=
+eG(e:get(),eP)[eQ]return e1 and e1.left<eR.left or eT and eF(e:get(),ex.Shops[eP
+])<=e_-eR.cost end local function e1()if eT then return eM(eV)end return eE.on
+and not eV.GiftingUser.Visible end if eT and not eN(eV)then eE.status=
 'Cadeau : '..tostring(k.giftTo)..' introuvable dans la liste'return false end if
-not e0()then return false end eH(eW.Button)if not eG(3,function()return eV.
-Visible or eX.Visible or e_()end)then return false end if eV.Visible then task.
-wait(0.3)eH(eV.Quick.Max.Button)task.wait(0.3)local e1=eI(eV.Title.Text)local e2
-=e1==eY or e1==eY..' x'..eQ.amount if not e0()or not e2 or ew.GetRestockId(eO,
-workspace:GetServerTimeNow())~=eR then eH(eV.Buttons.Close.Button)return false
-end eH(eV.Buttons.Confirm.Button)end if ew.Shops[eO].ConfirmPurchase and not e_(
-)then if not eG(3,function()return eX.Visible end)then return false end task.
-wait(0.3)local e1=eX:FindFirstChild('Description',true)e1=e1 and{Text=eI(e1.Text
-)}if eS then l.event(3,'Cadeau : '..(e1 and e1.Text or'?'))end local e2=eS and a
-:FindFirstChild(k.giftTo)local e3=e1 and(eS and e1.Text:match('^Gift ')and e1.
-Text:find(eY,1,true)and e2 and(e1.Text:find(' to '..eI(e2.DisplayName)..' for ',
-1,true)or e1.Text:find(' to '..e2.Name..' for ',1,true))or e1.Text:match('^Buy '
-)and(e1.Text:find(' '..eY..' for ',1,true)or e1.Text:find(' '..eY..' x'..eQ.
-amount..' for ',1,true)))if not e0()or not e3 then eH(eX.Popup.Buttons.Cancel.
-Button)return false end eH(eX.Popup.Buttons.Confirm.Button)end return eG(5,e_)
-end local function eO()local eP=c.Main.Container.Merchant local eQ,eR,eS=eP.
-Visible,false,false for eT,eU in eD.on and ew.ORDER or{}do if eU=='BlackMarket'
-and k.giftTo then continue end local eV=ew.IsUnlocked(eU,e:get(
-'Missions.Finished')or{})if not eV and next(k.merch[eU])then eS=true end for eW
-in eV and k.merch[eU]or{}do local eX=e:get()local eY,eZ=eF(eX,eU)local e_=eY[eW]
-local e0=eU..eW..eZ if eD.on and e_ and e_.left>0 and not eD.tried[e0]then if
-eE(eX,ew.Shops[eU])<e_.cost then eR=true else local e1=ex[eW].DisplayName eD.
-status='Achat : '..e1 local e2,e3=pcall(eN,eU,eW,e_,eZ)if e2 and e3 then local
-e4=eF(e:get(),eU)[eW]eD.status='Achet\u{e9} : '..e1..' \u{d7} '..(e_.left-(e4
-and e4.left or 0))*e_.amount l.event(3,eD.status)else eD.tried[e0]=true eD.
-status='Achat rat\u{e9} : '..e1..', je r\u{e9}essaie au prochain stock'l.event(3
-,eD.status)local e4=c.Main.Container.AmountSelector if e4.Visible then eH(e4.
-Buttons.Close.Button)end local e5=c.Main.Confirmation if e5.Visible then eH(e5.
-Popup.Buttons.Cancel.Button)end end task.wait(0.5)end end end end local eT,eU=
-'BlackMarket','PotionPower2'if k.giftTo and not ew.IsUnlocked(eT,e:get(
-'Missions.Finished')or{})then eS=true elseif k.giftTo then local eV,eW=eF(e:get(
-),eT)local eX,eY=eV[eU],'gift'..eW if eX and eX.left>0 and(eD.tried[eY]or 0)<3
-then if not a:FindFirstChild(k.giftTo)then eD.status=k.giftTo..
-" n'est pas dans ce serveur"elseif eE(e:get(),ew.Shops[eT])<eX.cost then eR=true
-else local eZ,e_=ex[eU].DisplayName,eX.left eD.status='Cadeau pour '..k.giftTo..
-'\u{2026}'local e0,e1=pcall(eN,eT,eU,eX,eW,true)if e0 and e1 then local e2=eF(e:
-get(),eT)[eU]eD.status='Offert \u{e0} '..k.giftTo..' : '..eZ..' \u{d7} '..math.
-max(1,e_-(e2 and e2.left or 0))dq.say(eD.status)else eD.tried[eY]=(eD.tried[eY]
-or 0)+1 if not e0 then eD.lastError=os.date('%H:%M:%S ')..'cadeau : '..tostring(
-e1)end if not eD.status:find('introuvable')then eD.status=
-'Cadeau rat\u{e9}, je r\u{e9}essaie'end local e2,e3=c.Main.Container.
-AmountSelector,c.Main.Confirmation if e3.Visible then eH(e3.Popup.Buttons.Cancel
-.Button)end if e2.Visible then eH(e2.Buttons.Close.Button)end end l.event(3,eD.
-status)task.wait(0.5)if eP.GiftingUser.Visible then eH(eP.Gift.Button)end end
-end end if not eQ and eP.Visible then eH(eP.Close)end if eR and not eD.status:
-find('adeau')and not eD.status:find('Offert')then eD.status=
-"Pas assez de monnaie, j'attends"elseif eS and eD.status==''then eD.status=
-'Black Market verrouill\u{e9} (mission \u{e0} finir)'end end local function eP(
-eQ)local eR,eS=c.Main.Container.Inventory,c.Main.Container.AmountSelector local
-eT=c.Popups.ItemPopup local eU=eI(ex[eQ].DisplayName)local eV=e:get().Inventory.
-Items[eQ]or 0 if not eR.Visible then ey:openUi('Inventory')if not eG(4,function(
-)return eR.Visible end)then return false end task.wait(0.6)end eH(eR.Tabs.Scroll
-.Consumables.Button)local eW if not eG(3,function()eW=eR.List.Scroll:
-FindFirstChild(eQ)return eW~=nil end)then return false end task.wait(0.3)eH(eW.
-Button)if not eG(3,function()if not eT.Visible then return false end for eX,eY
-in eT:GetDescendants()do if eY:IsA('TextLabel')and eY.Name=='Title'and eI(eY.
-Text)==eU then return true end end return false end)then return false end eH(eT.
-Action.Button)local function eX()return(e:get().Inventory.Items[eQ]or 0)<eV end
-if not eG(3,function()return eS.Visible or eX()end)then return false end if eS.
-Visible then task.wait(0.3)if not eD.use or eI(eS.Title.Text)~=eU or eS.Amount.
-Text~='1x'then eH(eS.Buttons.Close.Button)return false end eH(eS.Buttons.Confirm
-.Button)end return eG(5,eX)end local function eQ()if os.clock()<eD.nextUse then
-return end local eR,eS=dq.raidClock()local eT=eS and eS<=40 local eU,eV={},{}for
-eW,eX in am do if(al:GetRemaining(eX._id)or 0)>3 or al:IsWaiting(eX._id)then eV[
-eX.Stat]=true end local eY=k.lateDrink and(eX.Stat=='Damage'or eX.Stat=='Divine'
-)and not eT if not eY and k.drink[eX._id]and(e:get().Inventory.Items[eX._id]or 0
-)>0 and(not eU[eX.Stat]or eX.Tier>eU[eX.Stat].Tier)then eU[eX.Stat]=eX end end
-local eW=c.Main.Container.Inventory local eX=eW.Visible for eY,eZ in eU do if eD
-.use and not eV[eY]then local e_,e0=pcall(eP,eZ._id)local e1=e_ and e0 eD.status
-=(e1 and'Bue : 'or'Pas pu boire : ')..eZ.DisplayName l.event(3,eD.status)if not
-e1 then eD.nextUse=os.clock()+60 local e2,e3=c.Main.Container.AmountSelector,c.
-Popups.ItemPopup if e2.Visible then eH(e2.Buttons.Close.Button)end if e3.Visible
-then eH(e3.Close.Button)end end task.wait(0.5)end end if not eX and eW.Visible
-then eH(eW.Close)end end local function eR(eS)if not firesignal then eD.status=
-"Ton ex\u{e9}cuteur n'a pas firesignal, impossible"return end eD[eS]=not eD[eS]
-eD.status=''eD.nextUse=0 table.clear(eD.tried)end local eS=x(ev,0,58,150,'',
-function()eR('on')end)local eT=x(ev,158,58,150,'',function()eR('use')end)local 
-function eU(eV)table.clear(k.drink)for eW,eX in eD.pools do table.clear(k.merch[
-eW])for eY in eX do if eV and ex[eY].Stat==eV then k.merch[eW][eY]=true k.drink[
-eY]=true end end end end x(ev,316,58,86,'Que Power',function()eU('Power')end)x(
-ev,410,58,68,'Aucune',function()eU()end)local eV=w(ev,0,94,478,22,'',cA,12)eD.
-pools={}local eW={}for eX,eY in ew.Shops do k.merch[eX]=k.merch[eX]or{}local eZ=
-{}local function e_(e0)for e1,e2 in e0 do if type(e2)=='table'then e_(e2)end for
-e3,e4 in{e1,e2}do if type(e4)=='string'and e4:match('^Potion')and ex[e4]and ex[
-e4].Stat then eZ[e4]=true eW[e4]=true end end end end e_(eY.Pools)eD.pools[eX]=
-eZ end local eX={}for eY in eW do table.insert(eX,eY)end table.sort(eX,function(
-eY,eZ)local e_,e0=ex[eY].Stat=='Power',ex[eZ].Stat=='Power'if e_~=e0 then return
-e_ end return eY<eZ end)local eY=x(ev,0,116,152,'',function()end)eY.Size=n(152,
-24)eY.TextSize=11 l.select(eY,function()local eZ={{'Offrir \u{e0} : personne',
-nil}}for e_,e0 in a:GetPlayers()do if e0~=b then table.insert(eZ,{
-'Offrir \u{e0} : '..e0.Name,e0.Name})end end return eZ end,function(eZ)k.giftTo=
-eZ table.clear(eD.tried)end)local eZ={}for e_,e0 in ew.ORDER do eZ[e0]=w(ev,160+
-(e_-1)*102,118,100,22,'',r,11)end w(ev,364,118,100,22,'Boire',r,11)local e_=a6(
-ev,144,298)e_.CanvasSize=n(0,#eX*48)for e0,e1 in eX do local e2=t(e_,0,(e0-1)*48
-,468,42,'141A2C')az(e2,'2B3858',0.5)w(e2,12,3,144,20,ex[e1].DisplayName,q,14)w(
-e2,12,22,144,17,ex[e1].Short or'',r,11)for e3,e4 in ew.ORDER do if eD.pools[e4][
-e1]then local e5=x(e2,160+(e3-1)*102,6,98,'',function()k.merch[e4][e1]=not k.
-merch[e4][e1]or nil end)e5.TextSize=11 table.insert(eD.cells,{b=e5,shop=e4,id=e1
-})end end local e3=x(e2,364,6,98,'',function()k.drink[e1]=not k.drink[e1]or nil
-end)e3.TextSize=11 table.insert(eD.drinks,{b=e3,id=e1})end function l.
-drawMerchant(e0)l.flip(eS,'Achat auto',eD.on)l.flip(eT,'Boire auto',eD.use)eY.
-Text='Offrir \u{e0} : '..(k.giftTo or'personne')for e1,e2 in eD.drinks do local
-e3=al:GetRemaining(e2.id)or 0 e2.b.Text=(k.drink[e2.id]and'\u{2713} 'or'')..(e3>
-0 and ap(e3)or ac(e0.Inventory.Items[e2.id]or 0)..' en sac')a5(e2.b,k.drink[e2.
-id]==true)end local e1=workspace:GetServerTimeNow()eV.Text=
-'Nouveau stock : Gold '..ap(math.ceil(ew.GetTimeLeft('Merchant',e1)))..
-' \u{b7} Diamants '..ap(math.ceil(ew.GetTimeLeft('BlackMarket',e1)))..(eD.status
-~=''and'   \u{b7}   '..eD.status or'')local e2={}for e3,e4 in ew.ORDER do e2[e4]
-=eF(e0,e4)local e5=ew.Shops[e4]eZ[e4].Text=ac(eE(e0,e5))..' '..(e5.CurrencyName
-=='Gold Bars'and'Gold'or'Diamants')end for e3,e4 in eD.cells do local e5=k.merch
-[e4.shop][e4.id]==true local e6=e2[e4.shop][e4.id]e4.b.Text=(e5 and'\u{2713} 'or
-'')..(e6 and(e6.left>0 and e6.left..' \u{e0} '..ac(e6.cost)or'\u{c9}puis\u{e9}')
-or'Pas en stock')a5(e4.b,e5)end end local e0 task.spawn(function()while s.Parent
-do local e1=ez:JSONEncode({ui={style=k.style,tint=k.tint,fade=k.fade,curve=k.
+not e1()then return false end eI(eX.Button)if not eH(3,function()return eW.
+Visible or eY.Visible or e0()end)then return false end if eW.Visible then task.
+wait(0.3)eI(eW.Quick.Max.Button)task.wait(0.3)local e2=eJ(eW.Title.Text)local e3
+=e2==eZ or e2==eZ..' x'..eR.amount if not e1()or not e3 or ex.GetRestockId(eP,
+workspace:GetServerTimeNow())~=eS then eI(eW.Buttons.Close.Button)return false
+end eI(eW.Buttons.Confirm.Button)end if ex.Shops[eP].ConfirmPurchase and not e0(
+)then if not eH(3,function()return eY.Visible end)then return false end task.
+wait(0.3)local e2=eY:FindFirstChild('Description',true)e2=e2 and{Text=eJ(e2.Text
+)}if eT then l.event(3,'Cadeau : '..(e2 and e2.Text or'?'))end local e3=eT and a
+:FindFirstChild(k.giftTo)local e4=e2 and(eT and e2.Text:match('^Gift ')and e2.
+Text:find(eZ,1,true)and e3 and(e2.Text:find(' to '..eJ(e3.DisplayName)..' for ',
+1,true)or e2.Text:find(' to '..e3.Name..' for ',1,true))or e2.Text:match('^Buy '
+)and(e2.Text:find(' '..eZ..' for ',1,true)or e2.Text:find(' '..eZ..' x'..eR.
+amount..' for ',1,true)))if not e1()or not e4 then eI(eY.Popup.Buttons.Cancel.
+Button)return false end eI(eY.Popup.Buttons.Confirm.Button)end return eH(5,e0)
+end local function eP()local eQ=c.Main.Container.Merchant local eR,eS,eT=eQ.
+Visible,false,false for eU,eV in eE.on and ex.ORDER or{}do if eV=='BlackMarket'
+and k.giftTo then continue end local eW=ex.IsUnlocked(eV,e:get(
+'Missions.Finished')or{})if not eW and next(k.merch[eV])then eT=true end for eX
+in eW and k.merch[eV]or{}do local eY=e:get()local eZ,e_=eG(eY,eV)local e0=eZ[eX]
+local e1=eV..eX..e_ if eE.on and e0 and e0.left>0 and not eE.tried[e1]then if
+eF(eY,ex.Shops[eV])<e0.cost then eS=true else local e2=ey[eX].DisplayName eE.
+status='Achat : '..e2 local e3,e4=pcall(eO,eV,eX,e0,e_)if e3 and e4 then local
+e5=eG(e:get(),eV)[eX]eE.status='Achet\u{e9} : '..e2..' \u{d7} '..(e0.left-(e5
+and e5.left or 0))*e0.amount l.event(3,eE.status)else eE.tried[e1]=true eE.
+status='Achat rat\u{e9} : '..e2..', je r\u{e9}essaie au prochain stock'l.event(3
+,eE.status)local e5=c.Main.Container.AmountSelector if e5.Visible then eI(e5.
+Buttons.Close.Button)end local e6=c.Main.Confirmation if e6.Visible then eI(e6.
+Popup.Buttons.Cancel.Button)end end task.wait(0.5)end end end end local eU,eV=
+'BlackMarket','PotionPower2'if k.giftTo and not ex.IsUnlocked(eU,e:get(
+'Missions.Finished')or{})then eT=true elseif k.giftTo then local eW,eX=eG(e:get(
+),eU)local eY,eZ=eW[eV],'gift'..eX if eY and eY.left>0 and(eE.tried[eZ]or 0)<3
+then if not a:FindFirstChild(k.giftTo)then eE.status=k.giftTo..
+" n'est pas dans ce serveur"elseif eF(e:get(),ex.Shops[eU])<eY.cost then eS=true
+else local e_,e0=ey[eV].DisplayName,eY.left eE.status='Cadeau pour '..k.giftTo..
+'\u{2026}'local e1,e2=pcall(eO,eU,eV,eY,eX,true)if e1 and e2 then local e3=eG(e:
+get(),eU)[eV]eE.status='Offert \u{e0} '..k.giftTo..' : '..e_..' \u{d7} '..math.
+max(1,e0-(e3 and e3.left or 0))dq.say(eE.status)else eE.tried[eZ]=(eE.tried[eZ]
+or 0)+1 if not e1 then eE.lastError=os.date('%H:%M:%S ')..'cadeau : '..tostring(
+e2)end if not eE.status:find('introuvable')then eE.status=
+'Cadeau rat\u{e9}, je r\u{e9}essaie'end local e3,e4=c.Main.Container.
+AmountSelector,c.Main.Confirmation if e4.Visible then eI(e4.Popup.Buttons.Cancel
+.Button)end if e3.Visible then eI(e3.Buttons.Close.Button)end end l.event(3,eE.
+status)task.wait(0.5)if eQ.GiftingUser.Visible then eI(eQ.Gift.Button)end end
+end end if not eR and eQ.Visible then eI(eQ.Close)end if eS and not eE.status:
+find('adeau')and not eE.status:find('Offert')then eE.status=
+"Pas assez de monnaie, j'attends"elseif eT and eE.status==''then eE.status=
+'Black Market verrouill\u{e9} (mission \u{e0} finir)'end end local function eQ(
+eR)local eS,eT=c.Main.Container.Inventory,c.Main.Container.AmountSelector local
+eU=c.Popups.ItemPopup local eV=eJ(ey[eR].DisplayName)local eW=e:get().Inventory.
+Items[eR]or 0 if not eS.Visible then ez:openUi('Inventory')if not eH(4,function(
+)return eS.Visible end)then return false end task.wait(0.6)end eI(eS.Tabs.Scroll
+.Consumables.Button)local eX if not eH(3,function()eX=eS.List.Scroll:
+FindFirstChild(eR)return eX~=nil end)then return false end task.wait(0.3)eI(eX.
+Button)if not eH(3,function()if not eU.Visible then return false end for eY,eZ
+in eU:GetDescendants()do if eZ:IsA('TextLabel')and eZ.Name=='Title'and eJ(eZ.
+Text)==eV then return true end end return false end)then return false end eI(eU.
+Action.Button)local function eY()return(e:get().Inventory.Items[eR]or 0)<eW end
+if not eH(3,function()return eT.Visible or eY()end)then return false end if eT.
+Visible then task.wait(0.3)if not eE.use or eJ(eT.Title.Text)~=eV or eT.Amount.
+Text~='1x'then eI(eT.Buttons.Close.Button)return false end eI(eT.Buttons.Confirm
+.Button)end return eH(5,eY)end local function eR()if os.clock()<eE.nextUse then
+return end local eS,eT=dq.raidClock()local eU=eT and eT<=40 local eV,eW={},{}for
+eX,eY in am do if(al:GetRemaining(eY._id)or 0)>3 or al:IsWaiting(eY._id)then eW[
+eY.Stat]=true end local eZ=k.lateDrink and(eY.Stat=='Damage'or eY.Stat=='Divine'
+)and not eU if not eZ and k.drink[eY._id]and(e:get().Inventory.Items[eY._id]or 0
+)>0 and(not eV[eY.Stat]or eY.Tier>eV[eY.Stat].Tier)then eV[eY.Stat]=eY end end
+local eX=c.Main.Container.Inventory local eY=eX.Visible for eZ,e_ in eV do if eE
+.use and not eW[eZ]then local e0,e1=pcall(eQ,e_._id)local e2=e0 and e1 eE.status
+=(e2 and'Bue : 'or'Pas pu boire : ')..e_.DisplayName l.event(3,eE.status)if not
+e2 then eE.nextUse=os.clock()+60 local e3,e4=c.Main.Container.AmountSelector,c.
+Popups.ItemPopup if e3.Visible then eI(e3.Buttons.Close.Button)end if e4.Visible
+then eI(e4.Close.Button)end end task.wait(0.5)end end if not eY and eX.Visible
+then eI(eX.Close)end end local function eS(eT)if not firesignal then eE.status=
+"Ton ex\u{e9}cuteur n'a pas firesignal, impossible"return end eE[eT]=not eE[eT]
+eE.status=''eE.nextUse=0 table.clear(eE.tried)end local eT=x(ew,0,58,150,'',
+function()eS('on')end)local eU=x(ew,158,58,150,'',function()eS('use')end)local 
+function eV(eW)table.clear(k.drink)for eX,eY in eE.pools do table.clear(k.merch[
+eX])for eZ in eY do if eW and ey[eZ].Stat==eW then k.merch[eX][eZ]=true k.drink[
+eZ]=true end end end end x(ew,316,58,86,'Que Power',function()eV('Power')end)x(
+ew,410,58,68,'Aucune',function()eV()end)local eW=w(ew,0,94,478,22,'',cA,12)eE.
+pools={}local eX={}for eY,eZ in ex.Shops do k.merch[eY]=k.merch[eY]or{}local e_=
+{}local function e0(e1)for e2,e3 in e1 do if type(e3)=='table'then e0(e3)end for
+e4,e5 in{e2,e3}do if type(e5)=='string'and e5:match('^Potion')and ey[e5]and ey[
+e5].Stat then e_[e5]=true eX[e5]=true end end end end e0(eZ.Pools)eE.pools[eY]=
+e_ end local eY={}for eZ in eX do table.insert(eY,eZ)end table.sort(eY,function(
+eZ,e_)local e0,e1=ey[eZ].Stat=='Power',ey[e_].Stat=='Power'if e0~=e1 then return
+e0 end return eZ<e_ end)local eZ=x(ew,0,116,152,'',function()end)eZ.Size=n(152,
+24)eZ.TextSize=11 l.select(eZ,function()local e_={{'Offrir \u{e0} : personne',
+nil}}for e0,e1 in a:GetPlayers()do if e1~=b then table.insert(e_,{
+'Offrir \u{e0} : '..e1.Name,e1.Name})end end return e_ end,function(e_)k.giftTo=
+e_ table.clear(eE.tried)end)local e_={}for e0,e1 in ex.ORDER do e_[e1]=w(ew,160+
+(e0-1)*102,118,100,22,'',r,11)end w(ew,364,118,100,22,'Boire',r,11)local e0=a6(
+ew,144,298)e0.CanvasSize=n(0,#eY*48)for e1,e2 in eY do local e3=t(e0,0,(e1-1)*48
+,468,42,'141A2C')az(e3,'2B3858',0.5)w(e3,12,3,144,20,ey[e2].DisplayName,q,14)w(
+e3,12,22,144,17,ey[e2].Short or'',r,11)for e4,e5 in ex.ORDER do if eE.pools[e5][
+e2]then local e6=x(e3,160+(e4-1)*102,6,98,'',function()k.merch[e5][e2]=not k.
+merch[e5][e2]or nil end)e6.TextSize=11 table.insert(eE.cells,{b=e6,shop=e5,id=e2
+})end end local e4=x(e3,364,6,98,'',function()k.drink[e2]=not k.drink[e2]or nil
+end)e4.TextSize=11 table.insert(eE.drinks,{b=e4,id=e2})end function l.
+drawMerchant(e1)l.flip(eT,'Achat auto',eE.on)l.flip(eU,'Boire auto',eE.use)eZ.
+Text='Offrir \u{e0} : '..(k.giftTo or'personne')for e2,e3 in eE.drinks do local
+e4=al:GetRemaining(e3.id)or 0 e3.b.Text=(k.drink[e3.id]and'\u{2713} 'or'')..(e4>
+0 and ap(e4)or ac(e1.Inventory.Items[e3.id]or 0)..' en sac')a5(e3.b,k.drink[e3.
+id]==true)end local e2=workspace:GetServerTimeNow()eW.Text=
+'Nouveau stock : Gold '..ap(math.ceil(ex.GetTimeLeft('Merchant',e2)))..
+' \u{b7} Diamants '..ap(math.ceil(ex.GetTimeLeft('BlackMarket',e2)))..(eE.status
+~=''and'   \u{b7}   '..eE.status or'')local e3={}for e4,e5 in ex.ORDER do e3[e5]
+=eG(e1,e5)local e6=ex.Shops[e5]e_[e5].Text=ac(eF(e1,e6))..' '..(e6.CurrencyName
+=='Gold Bars'and'Gold'or'Diamants')end for e4,e5 in eE.cells do local e6=k.merch
+[e5.shop][e5.id]==true local e7=e3[e5.shop][e5.id]e5.b.Text=(e6 and'\u{2713} 'or
+'')..(e7 and(e7.left>0 and e7.left..' \u{e0} '..ac(e7.cost)or'\u{c9}puis\u{e9}')
+or'Pas en stock')a5(e5.b,e6)end end local e1 task.spawn(function()while s.Parent
+do local e2=eA:JSONEncode({ui={style=k.style,tint=k.tint,fade=k.fade,curve=k.
 curve,plain=k.plain,hud=k.hud,zoom=k.zoom,orb=k.orb,chip=k.chip,cam=k.cam,hook=k
 .hook,hookFor=k.hookFor,eco=k.eco,profile=k.profile,rateBy=k.rateBy,hold=k.hold,
 leaveStuck=k.leaveStuck,bestPlace=k.bestPlace,skipped=k.skipped,lateDrink=k.
@@ -1894,682 +1913,682 @@ k.rushModes,basics=k.basics,xmasAt=k.xmasAt,key=k.key.Name},farm={on=dq.on==true
 ,quests=dq.quests==true,ach=dq.ach==true,bpq=dq.bpq==true,picked=dq.picked},
 modes=dq.modes==true,hunter=dq.hunter==true,prestige=dq.prestige==true,prog=dq.
 prog==true,equip=dq.progEquip==true,noSpend=dq.noSpend==true,summon=dq.summon==
-true,started=dq.started==true,on=eD.on,use=eD.use,merch=k.merch,drink=k.drink})
-if e1~=e0 then e0=e1 pcall(writefile,eA,e1)end local e2=k.giftTo and not k.hold
-and firesignal if(eD.on or eD.use or e2)and not dq.broken.shop and not eK()then
-local e3,e4=pcall(function()if eD.on or e2 then eO()end if eD.use then eQ()end
-end)if not e3 then eD.status='Erreur, je r\u{e9}essaie'eD.lastError=os.date(
-'%H:%M:%S ')..tostring(e4)l.event(3,'Marchand : '..tostring(e4))end end task.
-wait(5)end end)end do local ev=game:GetService('HttpService')local ew=require(ad
-.Gamemodes.Dungeon)local ex={'facile','moyen','difficile'}local ey=request or
+true,started=dq.started==true,on=eE.on,use=eE.use,merch=k.merch,drink=k.drink})
+if e2~=e1 then e1=e2 pcall(writefile,eB,e2)end local e3=k.giftTo and not k.hold
+and firesignal if(eE.on or eE.use or e3)and not dq.broken.shop and not eL()then
+local e4,e5=pcall(function()if eE.on or e3 then eP()end if eE.use then eR()end
+end)if not e4 then eE.status='Erreur, je r\u{e9}essaie'eE.lastError=os.date(
+'%H:%M:%S ')..tostring(e5)l.event(3,'Marchand : '..tostring(e5))end end task.
+wait(5)end end)end do local ew=game:GetService('HttpService')local ex=require(ad
+.Gamemodes.Dungeon)local ey={'facile','moyen','difficile'}local ez=request or
 http_request dq.alert=nil k.hookFor=type(k.hookFor)=='table'and k.hookFor or{
-stuck=true,rare=true,world=true}local ez={}function dq.tell(eA,eB)if k.hook and
-ey and(eA=='test'or k.hookFor[eA])and#ez<10 then table.insert(ez,(k.anon and''or
-'**'..b.Name..'** : ')..eB)end end local eA=''task.spawn(function()while s.
-Parent do local eB=ez[1]if eB and k.hook then table.remove(ez,1)local eC,eD=
-pcall(ey,{Url=k.hook,Method='POST',Headers={['Content-Type']='application/json'}
-,Body=ev:JSONEncode({username='SGHub',content=eB,allowed_mentions={parse={}}})})
-local eE=eC and type(eD)=='table'and eD.StatusCode or 0 eA=eE>=200 and eE<300
+stuck=true,rare=true,world=true}local eA={}function dq.tell(eB,eC)if k.hook and
+ez and(eB=='test'or k.hookFor[eB])and#eA<10 then table.insert(eA,(k.anon and''or
+'**'..b.Name..'** : ')..eC)end end local eB=''task.spawn(function()while s.
+Parent do local eC=eA[1]if eC and k.hook then table.remove(eA,1)local eD,eE=
+pcall(ez,{Url=k.hook,Method='POST',Headers={['Content-Type']='application/json'}
+,Body=ew:JSONEncode({username='SGHub',content=eC,allowed_mentions={parse={}}})})
+local eF=eD and type(eE)=='table'and eE.StatusCode or 0 eB=eF>=200 and eF<300
 and'Dernier message envoy\u{e9} \u{e0} '..os.date('%H:%M')or
-'Discord a refus\u{e9} le message ('..tostring(eE)..'), v\u{e9}rifie le lien'end
-task.wait(3)end end)local eB=w(l.chip,14,92,204,16,'',r,11)l.chip.Size=n(232,114
-)local function eC()local eD=math.floor(workspace:GetServerTimeNow())%3600 local
-eE,eF for eG,eH in ew.PHASES do for eI,eJ in eH.START_TIMES do local eK=(eJ*60-
-eD)%3600 if 3600-eK<ew.JOIN_TIME then return'Donjon '..(ex[eG]or eH.Name)..
-' ouvert'end if not eE or eK<eE then eE,eF=eK,ex[eG]or eH.Name end end end
-return eE and string.format('Donjon %s dans %02d:%02d',eF,eE//60,eE%60)or''end
-local eD=x(l.chip,14,112,204,'',function()dq.pause(not k.hold)end)eD.Size=n(204,
-24)eD.TextSize=12 l.chip.Size=n(232,144)local eE={'on','prog','bpq','quests',
-'ach','modes','hunter'}function dq.pause(eF)if eF==(k.hold~=nil)then return end
-local eG=aa.merchant if eF then local eH={farm={},gm={},buy=eG.on,use=eG.use}for
-eI,eJ in eE do eH.farm[eJ]=dq[eJ]==true dq[eJ]=false end for eI,eJ in(e:get(
-'AutoGamemodes')or{}).Mode or{}do if eJ~=''then eH.gm[eI]=eJ end end eG.on=false
-eG.use=false k.hold=eH dq.pin=nil dq.spot=nil dq.target=nil dq.eyeOff()else
-local eH=k.hold k.hold=nil for eI,eJ in eE do if eH.farm[eJ]then dq[eJ]=true end
-end eG.on=eG.on or eH.buy eG.use=eG.use or eH.use dq.progGoal=dq.prog and dP()or
-nil end local eH=eF and k.hold.gm or nil dq.gmQueue=dq.gmQueue or{}if eF then
-for eI in eH do dq.gmQueue[eI]=''end else for eI,eJ in dq.heldModes or{}do dq.
-gmQueue[eI]=eJ end end dq.heldModes=eH dq.fresh=true dq.say(eF and
+'Discord a refus\u{e9} le message ('..tostring(eF)..'), v\u{e9}rifie le lien'end
+task.wait(3)end end)local eC=w(l.chip,14,92,204,16,'',r,11)l.chip.Size=n(232,114
+)local function eD()local eE=math.floor(workspace:GetServerTimeNow())%3600 local
+eF,eG for eH,eI in ex.PHASES do for eJ,eK in eI.START_TIMES do local eL=(eK*60-
+eE)%3600 if 3600-eL<ex.JOIN_TIME then return'Donjon '..(ey[eH]or eI.Name)..
+' ouvert'end if not eF or eL<eF then eF,eG=eL,ey[eH]or eI.Name end end end
+return eF and string.format('Donjon %s dans %02d:%02d',eG,eF//60,eF%60)or''end
+local eE=x(l.chip,14,112,204,'',function()dq.pause(not k.hold)end)eE.Size=n(204,
+24)eE.TextSize=12 l.chip.Size=n(232,144)local eF={'on','prog','bpq','quests',
+'ach','modes','hunter'}function dq.pause(eG)if eG==(k.hold~=nil)then return end
+local eH=aa.merchant if eG then local eI={farm={},gm={},buy=eH.on,use=eH.use}for
+eJ,eK in eF do eI.farm[eK]=dq[eK]==true dq[eK]=false end for eJ,eK in(e:get(
+'AutoGamemodes')or{}).Mode or{}do if eK~=''then eI.gm[eJ]=eK end end eH.on=false
+eH.use=false k.hold=eI dq.pin=nil dq.spot=nil dq.target=nil dq.eyeOff()else
+local eI=k.hold k.hold=nil for eJ,eK in eF do if eI.farm[eK]then dq[eK]=true end
+end eH.on=eH.on or eI.buy eH.use=eH.use or eI.use dq.progGoal=dq.prog and dQ()or
+nil end local eI=eG and k.hold.gm or nil dq.gmQueue=dq.gmQueue or{}if eG then
+for eJ in eI do dq.gmQueue[eJ]=''end else for eJ,eK in dq.heldModes or{}do dq.
+gmQueue[eJ]=eK end end dq.heldModes=eI dq.fresh=true dq.say(eG and
 'Pause : tout est arr\u{ea}t\u{e9}'or'Reprise')end dq.heldModes=k.hold and k.
-hold.gm task.spawn(function()local eF while s.Parent do task.wait(2)if dq.prog
-and not eF then u.Visible=false end eF=dq.prog end end)local eF={'autoRankup',
+hold.gm task.spawn(function()local eG while s.Parent do task.wait(2)if dq.prog
+and not eG then u.Visible=false end eG=dq.prog end end)local eG={'autoRankup',
 'autoAttack','autoClick','autoAbilities','autoStatsOnEquipBest',
 'autoEquipAccessory','autoEquipAvatar','autoAchievements','autoDailyRewards',
 'autoPlaytimeRewards','autoBattlepass','autoClaimChests','autoDailyQuest'}
-function dq.basics()if not dq.prog or k.basics then return end for eG=1,3 do
-local eH=0 for eI,eJ in eF do if(e:get('Settings')or{})[eJ]==false then eH+=1
-pcall(dr.Fire,dr,'settings/set',eJ,true)task.wait(0.4)end end if eH==0 then
-break end task.wait(1)end local eG=require(d.Client.UI.InterfaceManager)if
-firesignal and next(e:get('LevelUp.Auto')or{})==nil then if eG:getDisplayingUi()
-then return end local eH=c.Main.Container.Stats eG:openUi('Stats')task.wait(1.2)
-local eI=eH.List:FindFirstChild('Power')if eI then firesignal(eI.Controls.Auto.
-Button.Activated)task.wait(1)end pcall(function()eG:closeUi('Stats')end)end dq.
+function dq.basics()if not dq.prog or k.basics then return end for eH=1,3 do
+local eI=0 for eJ,eK in eG do if(e:get('Settings')or{})[eK]==false then eI+=1
+pcall(dr.Fire,dr,'settings/set',eK,true)task.wait(0.4)end end if eI==0 then
+break end task.wait(1)end local eH=require(d.Client.UI.InterfaceManager)if
+firesignal and next(e:get('LevelUp.Auto')or{})==nil then if eH:getDisplayingUi()
+then return end local eI=c.Main.Container.Stats eH:openUi('Stats')task.wait(1.2)
+local eJ=eI.List:FindFirstChild('Power')if eJ then firesignal(eJ.Controls.Auto.
+Button.Activated)task.wait(1)end pcall(function()eH:closeUi('Stats')end)end dq.
 say('R\u{e9}glages auto du jeu allum\u{e9}s')k.basics=true end task.spawn(
-function()while s.Parent do task.wait(5)local eG,eH=pcall(dq.basics)if not eG
-then l.event(3,'R\u{e9}glages auto : '..tostring(eH))end end end)function dq.
-inbox()local eG=require(d.Client.UI.InterfaceManager)if not firesignal or eG:
-getDisplayingUi()then return false end local eH=c.Main.Container.Inbox local 
-function eI()local eJ=0 for eK,eL in eH.box.List.Scroll:GetChildren()do local eM
-=eL:FindFirstChild('Button')if eM and eL.Visible and eM:FindFirstChild('Status')
-and eM.Status.Text~='Claimed'then eJ+=1 end end return eJ end local eJ=e:get(
-'Diamond')or 0 eG:openUi('Inbox')task.wait(1.5)local eK,eL=pcall(function()local
-eK=eI()if eK==0 then return end firesignal(eH.box.Buttons.Claim.Button.Activated
-)task.wait(3)if eI()<eK then dq.say(
+function()while s.Parent do task.wait(5)local eH,eI=pcall(dq.basics)if not eH
+then l.event(3,'R\u{e9}glages auto : '..tostring(eI))end end end)function dq.
+inbox()local eH=require(d.Client.UI.InterfaceManager)if not firesignal or eH:
+getDisplayingUi()then return false end local eI=c.Main.Container.Inbox local 
+function eJ()local eK=0 for eL,eM in eI.box.List.Scroll:GetChildren()do local eN
+=eM:FindFirstChild('Button')if eN and eM.Visible and eN:FindFirstChild('Status')
+and eN.Status.Text~='Claimed'then eK+=1 end end return eK end local eK=e:get(
+'Diamond')or 0 eH:openUi('Inbox')task.wait(1.5)local eL,eM=pcall(function()local
+eL=eJ()if eL==0 then return end firesignal(eI.box.Buttons.Claim.Button.Activated
+)task.wait(3)if eJ()<eL then dq.say(
 'Bo\u{ee}te de r\u{e9}ception r\u{e9}cup\u{e9}r\u{e9}e : +'..math.max(0,(e:get(
-'Diamond')or 0)-eJ)..' diamants')end end)pcall(function()eG:closeUi('Inbox')end)
-if not eK then error(eL,0)end return true end task.spawn(function()local eG
-while s.Parent do if not eG or dq.prog and os.clock()-eG>1800 then local eH,eI=
-pcall(dq.inbox)if not eH then l.event(3,'Bo\u{ee}te de r\u{e9}ception : '..
-tostring(eI))end if not eH or eI then eG=os.clock()end end task.wait(5)end end)
-function dq.rush()local eG=(e:get('Missions.Finished')or{}).
+'Diamond')or 0)-eK)..' diamants')end end)pcall(function()eH:closeUi('Inbox')end)
+if not eL then error(eM,0)end return true end task.spawn(function()local eH
+while s.Parent do if not eH or dq.prog and os.clock()-eH>1800 then local eI,eJ=
+pcall(dq.inbox)if not eI then l.event(3,'Bo\u{ee}te de r\u{e9}ception : '..
+tostring(eJ))end if not eI or eJ then eH=os.clock()end end task.wait(5)end end)
+function dq.rush()local eH=(e:get('Missions.Finished')or{}).
 BlackMarketSorceryAcademy_1 dq.gmQueue=dq.gmQueue or{}if dq.prog and k.giftTo
-and not eG then local eH=(e:get('AutoGamemodes')or{}).Mode or{}if not k.
-rushModes then k.rushModes={}for eI,eJ in require(ad.AutoGamemodesConfig):
-GetOrdered(nil)do k.rushModes[eJ.Id]=eH[eJ.Id]or''end dq.say(
-'Direction la qu\u{ea}te du marchand : raids en pause')end local eI=(e:get(
-'Missions.OnGoing')or{}).BlackMarketSorceryAcademy_1 for eJ,eK in require(ad.
-AutoGamemodesConfig):GetOrdered(nil)do local eL=eI and eK.Id:match('^Dungeon')
-and dJ(eK.ReferenceZone)and'join'or eK.Id=='ChristmasRaid'and dq.needTeam()and
-'join'or''if(eH[eK.Id]or'')~=eL then dq.gmQueue[eK.Id]=eL end end elseif k.
-rushModes and not k.hold then for eH,eI in k.rushModes do dq.gmQueue[eH]=eI end
-k.rushModes=nil dq.say(eG and'Black Market ouvert : raids remis'or'Raids remis')
-end end task.spawn(function()while s.Parent do task.wait(5)local eG,eH=pcall(dq.
-rush)if not eG then l.event(3,'Qu\u{ea}te du marchand : '..tostring(eH))end end
-end)task.spawn(function()while s.Parent do task.wait(0.4)for eG,eH in dq.gmQueue
-or{}do if(((e:get('AutoGamemodes')or{}).Mode or{})[eG]or'')==eH then dq.gmQueue[
-eG]=nil else pcall(dr.Fire,dr,'autoGamemodes/setMode',eG,eH)task.wait(0.6)end
-end end end)_(h.InputBegan,function(eG,eH)if not eH and eG.KeyCode==Enum.KeyCode
-.F6 and not h:GetFocusedTextBox()then dq.pause(not k.hold)end end)local eG,eH=-
-100,nil local function eI()local eJ=dq.raidClock()if not eJ then eH=nil eG=-100
-return end if os.clock()-eG>5 then eG=os.clock()local eK,eL,eM=pcall(function()
-return l.raidReach(ao(),1)end)eH=eK and(eM>1 and'seul max \u{2248} '..eL..
-' \u{b7} '..eM..' j'or'max \u{2248} '..eL)or nil end return'Vague '..eJ..(eH and
-' \u{b7} '..eH or'')end local eJ local function eK(eL)local eM=s:FindFirstChild(
-'AskMobs')local eN for eO,eP in dq.zones do if eP.key==eL then eN=eP.mobs end
-end local eO=eN and#eN>0 and dq.on and not dq.prog and not dq.bpq and next(dq.
-picked)~=nil if eO then for eP,eQ in eN do if dq.picked[eQ.id]then eO=false end
-end end if not eO then eJ=nil if eM then eM:Destroy()end return end if eJ==eL or
-os.clock()-(dq.zoneAt or 0)<5 then return end eJ=eL if eM then eM:Destroy()end
-local eP=t(s,0,0,330,92,'0C1020')eP.Name='AskMobs'eP.ZIndex=50 eP.AnchorPoint=
-Vector2.new(0.5,0)eP.Position=UDim2.new(0.5,0,0,70)az(eP,o,0.4)w(eP,16,10,260,22
-,'Aucun mob coch\u{e9} dans ce monde',q,14)x(eP,290,8,30,'\u{d7}',function()eP:
-Destroy()end)l.primary(x(eP,16,48,298,"Cocher tous ceux d'ici",function()for eQ,
-eR in eN do dq.picked[eR.id]=true end dq.spot=nil eP:Destroy()end))end local eL=
-{coins=0,power=0,since=os.clock()}local eM,eN,eO,eP,eQ={},os.clock(),nil,0,nil
-local eR=os.clock()local function eS(eT)local eU={}for eV,eW in eT.GachaOwned or
-{}do for eX,eY in eW do if eY and dQ[eV]then eU[eV..'/'..eX]=dQ[eV].DisplayName
-..' : '..((dQ[eV].Items[eX]or{}).Name or eX)end end end return eU end local 
-function eT(eU)local eV=0 for eW in eU or{}do eV+=1 end return eV end local 
-function eU()local eV,eW=0,nil for eX,eY in dq.chain do if dJ(eY.zone)then eV+=1
-eW=(dN[eY.zone]or{}).DisplayName or eY.zone end end return eV,eW end local 
-function eV(eW)local eX={'Power gagn\u{e9} : +'..ac(eL.power-eQ.power),
-'Coins gagn\u{e9}s : +'..ac(eL.coins-eQ.coins),'Qu\u{ea}tes finies : '..math.
-max(0,eT(eW.Missions.Finished)-eQ.quests),'Rang : '..eQ.rank..' \u{2192} '..eW.
-Rankup.Level}local eY={}for eZ,e_ in eS(eW)do if not eQ.items[eZ]then table.
-insert(eY,e_)end end table.insert(eX,#eY>0 and'Nouveaux objets : '..table.
-concat(eY,', ')or'Aucun nouvel objet de gacha')if eQ.alerts>0 then table.insert(
-eX,'Blocages vus : '..eQ.alerts)end local eZ=s:FindFirstChild('Welcome')if eZ
-then eZ:Destroy()end local e_=t(s,0,0,330,196,'0C1020')e_.Name='Welcome'e_.
-ZIndex=50 e_.AnchorPoint=Vector2.new(0.5,0)e_.Position=UDim2.new(0.5,0,0,70)az(
-e_,o,0.4)local e0=os.clock()-eQ.at w(e_,16,10,260,24,string.format(
-'Bilan AFK \u{b7} %d h %02d',e0//3600,e0//60%60),q,16).FontFace=l.bold local e1=
-w(e_,16,40,298,146,table.concat(eX,'\n'),r,13)e1.TextWrapped=true e1.
-TextYAlignment=Enum.TextYAlignment.Top x(e_,290,8,30,'\u{d7}',function()e_:
-Destroy()end)end local function eW()local eX=os.clock()if eQ then local eY,eZ=
-pcall(eV,e:get())if not eY then l.event(3,'Bilan AFK : '..tostring(eZ))end eQ=
-nil end eR=eX end _(h.InputBegan,eW)_(h.InputChanged,function(eX)if eX.
-UserInputType==Enum.UserInputType.MouseMovement and eX.Delta.Magnitude>0 then
-eW()end end)local eX,eY local function eZ(e_)if e_ and not eY then eY={}eX=
-getfpscap and getfpscap()or 60 if setfpscap then setfpscap(15)end for e0,e1 in
-workspace:GetDescendants()do if(e1:IsA('ParticleEmitter')or e1:IsA('Trail')or e1
-:IsA('Beam'))and e1.Enabled then e1.Enabled=false table.insert(eY,e1)end end
-elseif not e_ and eY then if setfpscap then setfpscap(eX)end for e0,e1 in eY do
-pcall(function()e1.Enabled=true end)end eY=nil end end dq.eco=eZ _(h.
-WindowFocusReleased,function()if k.eco then eZ(true)end end)_(h.WindowFocused,
-function()eZ(false)eW()end)local function e_()local e0,e1=e:get(),os.clock()
-local e2=tostring(e0.zone)local e3=dN[e2]~=nil local e4=dq.on or dq.bpq or dq.
-prog or dq.hunter local e5=e0.Stats.PowerGained or 0 if eM.coins then eL.coins+=
-math.max(0,(e0.Coins or 0)-eM.coins)eL.power+=math.max(0,e5-eM.gained)end local
-e6=dq.byHand()or dq.prey==false and not dq.prog and not dq.bpq if e6 or not e4
-or not e3 or e2~=eM.zone or e0.Stats.DamageDealt~=eM.damage or e0.Stats.
-EnemiesDefeated~=eM.kills then eN=e1 end local e7=b.Character and b.Character:
-FindFirstChild('HumanoidRootPart')eP=e7 and 0 or eP+1 local e8=dq.alert dq.alert
-=eP>8 and'Corps perdu'or e1-eN>120 and'Bloqu\u{e9} : aucun d\u{e9}g\u{e2}t'or
-nil if dq.alert and not e8 then if eQ then eQ.alerts+=1 end eO=nil l.event(3,dq.
-alert)dq.say(dq.alert)dq.tell('stuck',dq.alert..' ('..((dN[e2]or{}).DisplayName
-or e2)..')')end if dq.alert and e7 and e1-(eO or 0)>60 then eO=e1 dq.pin=nil dq.
-spot=nil dq.target=nil pcall(dr.Fire,dr,'zones/teleport',e2)elseif eP==45 and
-not e3 and(e4 or dq.modes)then pcall(function()game:GetService('TeleportService'
-):TeleportToPlaceInstance(game.PlaceId,game.JobId,b)end)end local e9,fa,fb=eS(e0
-),eU()if eM.items then for fc,fd in e9 do if not eM.items[fc]then dq.tell('rare'
-,'nouvel objet, '..fd)end end if fa>eM.worlds then dq.tell('world',
-'nouveau monde d\u{e9}bloqu\u{e9}, '..tostring(fb))end end eM={coins=e0.Coins or
-0,gained=e5,zone=e2,damage=e0.Stats.DamageDealt,kills=e0.Stats.EnemiesDefeated,
-items=e9,worlds=fa}if not eQ and e1-eR>600 then eQ={at=eR,power=eL.power,coins=
-eL.coins,quests=eT(e0.Missions.Finished),rank=e0.Rankup.Level,items=e9,alerts=0}
-end local fc,fd=pcall(eI)eB.Text=dq.alert or fc and fd or dq.gone or eC()eD.Text
-=k.hold and'Reprendre  (F6)'or'Pause  (F6)'a5(eD,k.hold~=nil)pcall(eK,e2)l.bind(
-eB,'TextColor3',(dq.alert or dq.gone)and'FF7A90'or r)local fe=math.max(1,e1-eL.
-since)eL.powerH=eL.power*3600/fe local ff=eL.coinLog or{}eL.coinLog=ff table.
-insert(ff,{e1,eL.coins})while#ff>2 and e1-ff[2][1]>=60 do table.remove(ff,1)end
-eL.coinsH=e1-ff[1][1]>=5 and(eL.coins-ff[1][2])*3600/(e1-ff[1][1])or nil aR[4].
-Text=eL.coinsH and ac(eL.coinsH)or'Mesure\u{2026}'end task.spawn(function()local
-e0,e1=0,nil while s.Parent do local e2,e3=pcall(e_)if not e2 and e3~=e1 then e1=
-e3 l.event(3,'Suivi : '..tostring(e3))end if e0%10==0 or dq.fresh then dq.fresh=
-nil pcall(function()local e4=e:get()writefile('SGHub-live-'..b.UserId..'.json',
-ev:JSONEncode({id=tostring(b.UserId),name=b.Name,at=os.time(),done=dq.
-worldsDone(),zone=(dN[e4.zone]or{}).DisplayName or tostring(e4.zone),rank=e4.
-Rankup.Level,power=e4.Power,powerH=eL.powerH,coinsH=eL.coinsH,alert=dq.alert,
+and not eH then local eI=(e:get('AutoGamemodes')or{}).Mode or{}if not k.
+rushModes then k.rushModes={}for eJ,eK in require(ad.AutoGamemodesConfig):
+GetOrdered(nil)do k.rushModes[eK.Id]=eI[eK.Id]or''end dq.say(
+'Direction la qu\u{ea}te du marchand : raids en pause')end local eJ=(e:get(
+'Missions.OnGoing')or{}).BlackMarketSorceryAcademy_1 for eK,eL in require(ad.
+AutoGamemodesConfig):GetOrdered(nil)do local eM=eJ and eL.Id:match('^Dungeon')
+and dJ(eL.ReferenceZone)and'join'or eL.Id=='ChristmasRaid'and dq.needTeam()and
+'join'or''if(eI[eL.Id]or'')~=eM then dq.gmQueue[eL.Id]=eM end end elseif k.
+rushModes and not k.hold then for eI,eJ in k.rushModes do dq.gmQueue[eI]=eJ end
+k.rushModes=nil dq.say(eH and'Black Market ouvert : raids remis'or'Raids remis')
+end end task.spawn(function()while s.Parent do task.wait(5)local eH,eI=pcall(dq.
+rush)if not eH then l.event(3,'Qu\u{ea}te du marchand : '..tostring(eI))end end
+end)task.spawn(function()while s.Parent do task.wait(0.4)for eH,eI in dq.gmQueue
+or{}do if(((e:get('AutoGamemodes')or{}).Mode or{})[eH]or'')==eI then dq.gmQueue[
+eH]=nil else pcall(dr.Fire,dr,'autoGamemodes/setMode',eH,eI)task.wait(0.6)end
+end end end)_(h.InputBegan,function(eH,eI)if not eI and eH.KeyCode==Enum.KeyCode
+.F6 and not h:GetFocusedTextBox()then dq.pause(not k.hold)end end)local eH,eI=-
+100,nil local function eJ()local eK=dq.raidClock()if not eK then eI=nil eH=-100
+return end if os.clock()-eH>5 then eH=os.clock()local eL,eM,eN=pcall(function()
+return l.raidReach(ao(),1)end)eI=eL and(eN>1 and'seul max \u{2248} '..eM..
+' \u{b7} '..eN..' j'or'max \u{2248} '..eM)or nil end return'Vague '..eK..(eI and
+' \u{b7} '..eI or'')end local eK local function eL(eM)local eN=s:FindFirstChild(
+'AskMobs')local eO for eP,eQ in dq.zones do if eQ.key==eM then eO=eQ.mobs end
+end local eP=eO and#eO>0 and dq.on and not dq.prog and not dq.bpq and next(dq.
+picked)~=nil if eP then for eQ,eR in eO do if dq.picked[eR.id]then eP=false end
+end end if not eP then eK=nil if eN then eN:Destroy()end return end if eK==eM or
+os.clock()-(dq.zoneAt or 0)<5 then return end eK=eM if eN then eN:Destroy()end
+local eQ=t(s,0,0,330,92,'0C1020')eQ.Name='AskMobs'eQ.ZIndex=50 eQ.AnchorPoint=
+Vector2.new(0.5,0)eQ.Position=UDim2.new(0.5,0,0,70)az(eQ,o,0.4)w(eQ,16,10,260,22
+,'Aucun mob coch\u{e9} dans ce monde',q,14)x(eQ,290,8,30,'\u{d7}',function()eQ:
+Destroy()end)l.primary(x(eQ,16,48,298,"Cocher tous ceux d'ici",function()for eR,
+eS in eO do dq.picked[eS.id]=true end dq.spot=nil eQ:Destroy()end))end local eM=
+{coins=0,power=0,since=os.clock()}local eN,eO,eP,eQ,eR={},os.clock(),nil,0,nil
+local eS=os.clock()local function eT(eU)local eV={}for eW,eX in eU.GachaOwned or
+{}do for eY,eZ in eX do if eZ and dR[eW]then eV[eW..'/'..eY]=dR[eW].DisplayName
+..' : '..((dR[eW].Items[eY]or{}).Name or eY)end end end return eV end local 
+function eU(eV)local eW=0 for eX in eV or{}do eW+=1 end return eW end local 
+function eV()local eW,eX=0,nil for eY,eZ in dq.chain do if dJ(eZ.zone)then eW+=1
+eX=(dN[eZ.zone]or{}).DisplayName or eZ.zone end end return eW,eX end local 
+function eW(eX)local eY={'Power gagn\u{e9} : +'..ac(eM.power-eR.power),
+'Coins gagn\u{e9}s : +'..ac(eM.coins-eR.coins),'Qu\u{ea}tes finies : '..math.
+max(0,eU(eX.Missions.Finished)-eR.quests),'Rang : '..eR.rank..' \u{2192} '..eX.
+Rankup.Level}local eZ={}for e_,e0 in eT(eX)do if not eR.items[e_]then table.
+insert(eZ,e0)end end table.insert(eY,#eZ>0 and'Nouveaux objets : '..table.
+concat(eZ,', ')or'Aucun nouvel objet de gacha')if eR.alerts>0 then table.insert(
+eY,'Blocages vus : '..eR.alerts)end local e_=s:FindFirstChild('Welcome')if e_
+then e_:Destroy()end local e0=t(s,0,0,330,196,'0C1020')e0.Name='Welcome'e0.
+ZIndex=50 e0.AnchorPoint=Vector2.new(0.5,0)e0.Position=UDim2.new(0.5,0,0,70)az(
+e0,o,0.4)local e1=os.clock()-eR.at w(e0,16,10,260,24,string.format(
+'Bilan AFK \u{b7} %d h %02d',e1//3600,e1//60%60),q,16).FontFace=l.bold local e2=
+w(e0,16,40,298,146,table.concat(eY,'\n'),r,13)e2.TextWrapped=true e2.
+TextYAlignment=Enum.TextYAlignment.Top x(e0,290,8,30,'\u{d7}',function()e0:
+Destroy()end)end local function eX()local eY=os.clock()if eR then local eZ,e_=
+pcall(eW,e:get())if not eZ then l.event(3,'Bilan AFK : '..tostring(e_))end eR=
+nil end eS=eY end _(h.InputBegan,eX)_(h.InputChanged,function(eY)if eY.
+UserInputType==Enum.UserInputType.MouseMovement and eY.Delta.Magnitude>0 then
+eX()end end)local eY,eZ local function e_(e0)if e0 and not eZ then eZ={}eY=
+getfpscap and getfpscap()or 60 if setfpscap then setfpscap(15)end for e1,e2 in
+workspace:GetDescendants()do if(e2:IsA('ParticleEmitter')or e2:IsA('Trail')or e2
+:IsA('Beam'))and e2.Enabled then e2.Enabled=false table.insert(eZ,e2)end end
+elseif not e0 and eZ then if setfpscap then setfpscap(eY)end for e1,e2 in eZ do
+pcall(function()e2.Enabled=true end)end eZ=nil end end dq.eco=e_ _(h.
+WindowFocusReleased,function()if k.eco then e_(true)end end)_(h.WindowFocused,
+function()e_(false)eX()end)local function e0()local e1,e2=e:get(),os.clock()
+local e3=tostring(e1.zone)local e4=dN[e3]~=nil local e5=dq.on or dq.bpq or dq.
+prog or dq.hunter local e6=e1.Stats.PowerGained or 0 if eN.coins then eM.coins+=
+math.max(0,(e1.Coins or 0)-eN.coins)eM.power+=math.max(0,e6-eN.gained)end local
+e7=dq.byHand()or dq.prey==false and not dq.prog and not dq.bpq if e7 or not e5
+or not e4 or e3~=eN.zone or e1.Stats.DamageDealt~=eN.damage or e1.Stats.
+EnemiesDefeated~=eN.kills then eO=e2 end local e8=b.Character and b.Character:
+FindFirstChild('HumanoidRootPart')eQ=e8 and 0 or eQ+1 local e9=dq.alert dq.alert
+=eQ>8 and'Corps perdu'or e2-eO>120 and'Bloqu\u{e9} : aucun d\u{e9}g\u{e2}t'or
+nil if dq.alert and not e9 then if eR then eR.alerts+=1 end eP=nil l.event(3,dq.
+alert)dq.say(dq.alert)dq.tell('stuck',dq.alert..' ('..((dN[e3]or{}).DisplayName
+or e3)..')')end if dq.alert and e8 and e2-(eP or 0)>60 then eP=e2 dq.pin=nil dq.
+spot=nil dq.target=nil pcall(dr.Fire,dr,'zones/teleport',e3)elseif eQ==45 and
+not e4 and(e5 or dq.modes)then pcall(function()game:GetService('TeleportService'
+):TeleportToPlaceInstance(game.PlaceId,game.JobId,b)end)end local fa,fb,fc=eT(e1
+),eV()if eN.items then for fd,fe in fa do if not eN.items[fd]then dq.tell('rare'
+,'nouvel objet, '..fe)end end if fb>eN.worlds then dq.tell('world',
+'nouveau monde d\u{e9}bloqu\u{e9}, '..tostring(fc))end end eN={coins=e1.Coins or
+0,gained=e6,zone=e3,damage=e1.Stats.DamageDealt,kills=e1.Stats.EnemiesDefeated,
+items=fa,worlds=fb}if not eR and e2-eS>600 then eR={at=eS,power=eM.power,coins=
+eM.coins,quests=eU(e1.Missions.Finished),rank=e1.Rankup.Level,items=fa,alerts=0}
+end local fd,fe=pcall(eJ)eC.Text=dq.alert or fd and fe or dq.gone or eD()eE.Text
+=k.hold and'Reprendre  (F6)'or'Pause  (F6)'a5(eE,k.hold~=nil)pcall(eL,e3)l.bind(
+eC,'TextColor3',(dq.alert or dq.gone)and'FF7A90'or r)local ff=math.max(1,e2-eM.
+since)eM.powerH=eM.power*3600/ff local fg=eM.coinLog or{}eM.coinLog=fg table.
+insert(fg,{e2,eM.coins})while#fg>2 and e2-fg[2][1]>=60 do table.remove(fg,1)end
+eM.coinsH=e2-fg[1][1]>=5 and(eM.coins-fg[1][2])*3600/(e2-fg[1][1])or nil aR[4].
+Text=eM.coinsH and ac(eM.coinsH)or'Mesure\u{2026}'end task.spawn(function()local
+e1,e2=0,nil while s.Parent do local e3,e4=pcall(e0)if not e3 and e4~=e2 then e2=
+e4 l.event(3,'Suivi : '..tostring(e4))end if e1%10==0 or dq.fresh then dq.fresh=
+nil pcall(function()local e5=e:get()writefile('SGHub-live-'..b.UserId..'.json',
+ew:JSONEncode({id=tostring(b.UserId),name=b.Name,at=os.time(),done=dq.
+worldsDone(),zone=(dN[e5.zone]or{}).DisplayName or tostring(e5.zone),rank=e5.
+Rankup.Level,power=e5.Power,powerH=eM.powerH,coinsH=eM.coinsH,alert=dq.alert,
 mode=dq.prog and'Auto Progress'or(dq.on or dq.bpq)and'Combat'or k.hold and
-'En pause'or'Farm \u{e9}teint'}))end)end e0+=1 task.wait(1)end eZ(false)end)do k
+'En pause'or'Farm \u{e9}teint'}))end)end e1+=1 task.wait(1)end e_(false)end)do k
 .hudShow=type(k.hudShow)=='table'and k.hudShow or{dps=true,info=true,foot=true,
-pause=true}local e0=l.hud if k.hudShow.coins==nil then k.hudShow.coins=true end
-local e1=w(l.chip,14,92,204,16,'',r,11)local e2=w(l.chip,14,92,204,32,'',q,11)
-function l.hudLayout()local e3,e4=k.hudShow,74 e0.dps.Visible=e3.dps==true e0.
-dpsTitle.Visible=e3.dps==true e0.gain.Visible=e3.info==true e0.time.Visible=e3.
-info==true if e3.info then e4+=18 end e2.Visible=e3.coins==true e2.Position=n(14
-,e4)if e3.coins then e4+=34 end eB.Visible=e3.foot==true eB.Position=n(14,e4)if
-e3.foot then e4+=18 end e1.Visible=e3.roll==true e1.Position=n(14,e4)if e3.roll
-then e4+=18 end eD.Visible=e3.pause==true eD.Position=n(14,e4+2)if e3.pause then
-e4+=28 end l.chip.Size=n(232,e4+6)end l.hudLayout()local e3=cH[24]a8(e3,'HUD',
-'Coche ce que tu veux voir dans la petite carte du jeu.')local e4={}for e5,e6 in
+pause=true}local e1=l.hud if k.hudShow.coins==nil then k.hudShow.coins=true end
+local e2=w(l.chip,14,92,204,16,'',r,11)local e3=w(l.chip,14,92,204,32,'',q,11)
+function l.hudLayout()local e4,e5=k.hudShow,74 e1.dps.Visible=e4.dps==true e1.
+dpsTitle.Visible=e4.dps==true e1.gain.Visible=e4.info==true e1.time.Visible=e4.
+info==true if e4.info then e5+=18 end e3.Visible=e4.coins==true e3.Position=n(14
+,e5)if e4.coins then e5+=34 end eC.Visible=e4.foot==true eC.Position=n(14,e5)if
+e4.foot then e5+=18 end e2.Visible=e4.roll==true e2.Position=n(14,e5)if e4.roll
+then e5+=18 end eE.Visible=e4.pause==true eE.Position=n(14,e5+2)if e4.pause then
+e5+=28 end l.chip.Size=n(232,e5+6)end l.hudLayout()local e4=cH[24]a8(e4,'HUD',
+'Coche ce que tu veux voir dans la petite carte du jeu.')local e5={}for e6,e7 in
 {{'dps','DPS','Tes d\u{e9}g\u{e2}ts par seconde'},{'info','Gain et temps',
 'Power gagn\u{e9} et dur\u{e9}e de la session'},{'coins','Coins',
 'Coins par heure, par seconde et total gagn\u{e9}'},{'foot','Raid et donjon',
 [[La vague et ton max en raid, sinon le prochain donjon. Les alertes aussi]]},{
 'roll','Gacha','Le gacha en cours'},{'pause','Bouton Pause',
-'La touche F6 marche m\u{ea}me sans le bouton'}}do local e7=t(e3,0,62+(e5-1)*56,
-478,50,'141A2C')az(e7,'2B3858',0.5)w(e7,16,5,330,22,e6[2],q,14)w(e7,16,27,345,18
-,e6[3],r,11)e4[e6[1] ]=x(e7,364,10,98,'',function()k.hudShow[e6[1] ]=not k.
-hudShow[e6[1] ]l.hudLayout()end)end function l.drawHud()for e5,e6 in e4 do l.
-flip(e6,'',k.hudShow[e5]==true)end end function l.hudRoll()e2.Text=eL.coinsH and
-'Coins  '..ac(eL.coinsH)..' / h  \u{b7}  +'..ac(eL.coinsH/3600)..' / s\n+'..ac(
-eL.coins)..' gagn\u{e9}'or'Coins  Mesure...'e1.Text=dq.rolling and'Tirages : '..
-dq.rolling or'Aucun tirage en cours'end end do local function e0(e1)local e2=c
-for e3 in e1:gmatch('[^%.]+')do e2=e2 and e2:FindFirstChild(e3)end return
-assert(e2,e1:match('[^%.]+$')..' introuvable')end local function e1(e2,e3)
-assert(type(e2)=='table'and type(e2[e3])=='function',e3..' introuvable')end
-local e2={{'farm','Auto farm','Mobs, attaque, t\u{e9}l\u{e9}portation',function(
-)e1(ds,'GetAllEnemies')e1(dr,'Fire')e1(require(ad.Player.AutoAttackConfig),
-'GetStat')for e2,e3 in ds.GetAllEnemies()do assert(e3._config and e3._config._id
-and e3._config.Difficulty,'fiche des mobs chang\u{e9}e')assert(e3._health~=nil
-or not e3._alive,'vie des mobs chang\u{e9}e')break end end},{'quest',
+'La touche F6 marche m\u{ea}me sans le bouton'}}do local e8=t(e4,0,62+(e6-1)*56,
+478,50,'141A2C')az(e8,'2B3858',0.5)w(e8,16,5,330,22,e7[2],q,14)w(e8,16,27,345,18
+,e7[3],r,11)e5[e7[1] ]=x(e8,364,10,98,'',function()k.hudShow[e7[1] ]=not k.
+hudShow[e7[1] ]l.hudLayout()end)end function l.drawHud()for e6,e7 in e5 do l.
+flip(e7,'',k.hudShow[e6]==true)end end function l.hudRoll()e3.Text=eM.coinsH and
+'Coins  '..ac(eM.coinsH)..' / h  \u{b7}  +'..ac(eM.coinsH/3600)..' / s\n+'..ac(
+eM.coins)..' gagn\u{e9}'or'Coins  Mesure...'e2.Text=dq.rolling and'Tirages : '..
+dq.rolling or'Aucun tirage en cours'end end do local function e1(e2)local e3=c
+for e4 in e2:gmatch('[^%.]+')do e3=e3 and e3:FindFirstChild(e4)end return
+assert(e3,e2:match('[^%.]+$')..' introuvable')end local function e2(e3,e4)
+assert(type(e3)=='table'and type(e3[e4])=='function',e4..' introuvable')end
+local e3={{'farm','Auto farm','Mobs, attaque, t\u{e9}l\u{e9}portation',function(
+)e2(ds,'GetAllEnemies')e2(dr,'Fire')e2(require(ad.Player.AutoAttackConfig),
+'GetStat')for e3,e4 in ds.GetAllEnemies()do assert(e4._config and e4._config._id
+and e4._config.Difficulty,'fiche des mobs chang\u{e9}e')assert(e4._health~=nil
+or not e4._alive,'vie des mobs chang\u{e9}e')break end end},{'quest',
 'Qu\u{ea}tes et mondes','Auto Progress',function()assert(#dq.chain>0,
-'liste des mondes vide')dP()end},{'gacha','Gachas','Tirages automatiques',
-function()assert(next(dQ),'liste des gachas vide')for e2,e3 in dQ do assert(e3.
-Items and e3.Cost and e3.Cost.SubType and e3.Cost.Amount,
+'liste des mondes vide')dQ()end},{'gacha','Gachas','Tirages automatiques',
+function()assert(next(dR),'liste des gachas vide')for e3,e4 in dR do assert(e4.
+Items and e4.Cost and e4.Cost.SubType and e4.Cost.Amount,
 'prix des gachas chang\u{e9}')end dq.collection()end},{'swords',
-'Fusion des \u{e9}p\u{e9}es',"Boutons de l'inventaire",function()e0(
-'Main.Container.Inventory.Tabs.Scroll.Swords.Button')e0(
+'Fusion des \u{e9}p\u{e9}es',"Boutons de l'inventaire",function()e1(
+'Main.Container.Inventory.Tabs.Scroll.Swords.Button')e1(
 'Main.Container.Inventory.Swords.Toolbar.FuseAll.Button')end},{'shop',
-'Marchand et potions','Achats et potions bues',function()e1(require(ad.Player.
-MerchantConfig),'IsUnlocked')for e2,e3 in{'Main.Container.Merchant.Close',
+'Marchand et potions','Achats et potions bues',function()e2(require(ad.Player.
+MerchantConfig),'IsUnlocked')for e3,e4 in{'Main.Container.Merchant.Close',
 'Main.Container.Inventory.Tabs.Scroll.Consumables.Button',
 'Main.Container.Inventory.List.Scroll',
 'Main.Container.AmountSelector.Buttons.Confirm.Button',
 'Main.Confirmation.Popup.Buttons.Confirm.Button',
-'Popups.ItemPopup.Action.Button'}do e0(e3)end end},{'raid','Raids',
-'Vague, temps, bouton Leave',function()for e2,e3 in{'Wave.Text.Value',
-'Timer.Text.Value','Leave.Button'}do e0('Main.Hud.GamemodeViewer.Simple.'..e3)
+'Popups.ItemPopup.Action.Button'}do e1(e4)end end},{'raid','Raids',
+'Vague, temps, bouton Leave',function()for e3,e4 in{'Wave.Text.Value',
+'Timer.Text.Value','Leave.Button'}do e1('Main.Hud.GamemodeViewer.Simple.'..e4)
 end assert(l.waveHealth(require(ad.Gamemodes.Raid),1,1)>0,
 'vie des vagues chang\u{e9}e')end},{'auto','Auto raids et donjons',
 'Ordre et choix des modes',function()assert(#require(ad.AutoGamemodesConfig):
 GetOrdered(nil)>0,'liste des modes vide')end},{'calc',
 'Calculs de d\u{e9}g\u{e2}ts','Pages Raid et Et si ?',function()assert(as(ao(),1
-).hit>0,'calcul vide')end}}local e3,e4={},nil local function e5()for e6,e7 in e2
-do local e8,e9=pcall(e7[4])if not e8 then task.wait(3)e8,e9=pcall(e7[4])end
-local fa=not e8 if fa and not dq.broken[e7[1] ]then dq.say(
-'Cass\u{e9} par le jeu : '..e7[2])dq.tell('stuck',
-'ne marche plus depuis la mise \u{e0} jour du jeu : '..e7[2])elseif not fa and
-dq.broken[e7[1] ]then dq.say('Remarche : '..e7[2])end dq.broken[e7[1] ]=fa or
-nil e3[e7[1] ]=fa and tostring(e9):gsub('^.-:%d+: ','')or nil end e4=os.clock()
-local e6={}for e7,e8 in e2 do if e3[e8[1] ]then table.insert(e6,e8[2]..' ('..e3[
-e8[1] ]..')')end end pcall(writefile,'SGHub-health-'..b.UserId..'.txt','v'..game
-.PlaceVersion..' '..(#e6==0 and'tout marche'or'cass\u{e9} : '..table.concat(e6,
-', ')))end dq.checkGame=e5 dq.tests=e2 local e6=cH[21]a8(e6,'\u{c9}tat du jeu',
+).hit>0,'calcul vide')end}}local e4,e5={},nil local function e6()for e7,e8 in e3
+do local e9,fa=pcall(e8[4])if not e9 then task.wait(3)e9,fa=pcall(e8[4])end
+local fb=not e9 if fb and not dq.broken[e8[1] ]then dq.say(
+'Cass\u{e9} par le jeu : '..e8[2])dq.tell('stuck',
+'ne marche plus depuis la mise \u{e0} jour du jeu : '..e8[2])elseif not fb and
+dq.broken[e8[1] ]then dq.say('Remarche : '..e8[2])end dq.broken[e8[1] ]=fb or
+nil e4[e8[1] ]=fb and tostring(fa):gsub('^.-:%d+: ','')or nil end e5=os.clock()
+local e7={}for e8,e9 in e3 do if e4[e9[1] ]then table.insert(e7,e9[2]..' ('..e4[
+e9[1] ]..')')end end pcall(writefile,'SGHub-health-'..b.UserId..'.txt','v'..game
+.PlaceVersion..' '..(#e7==0 and'tout marche'or'cass\u{e9} : '..table.concat(e7,
+', ')))end dq.checkGame=e6 dq.tests=e3 local e7=cH[21]a8(e7,'\u{c9}tat du jeu',
 "Apr\u{e8}s une mise \u{e0} jour, ce qui est cass\u{e9} s'\u{e9}teint tout seul."
-)local e7={}for e8,e9 in e2 do local fa=t(e6,0,62+(e8-1)*40,478,36,'141A2C')az(
-fa,'2B3858',0.5)w(fa,14,7,170,22,e9[2],q,13)e7[e8]={info=w(fa,186,7,205,22,'',r,
-11),ok=a4(fa,392,7,72,22,'',o,13)}end local e8=w(e6,0,390,340,40,'',r,11)e8.
-TextWrapped=true local e9=false x(e6,350,394,128,'Rev\u{e9}rifier',function()if
-e9 then return end e9=true task.spawn(function()pcall(e5)e9=false end)end)
-function l.drawHealth()for fa,fb in e2 do local fc=e3[fb[1] ]e7[fa].info.Text=fc
-or fb[3]e7[fa].ok.Text=not e4 and'...'or fc and'Cass\u{e9}'or'OK'l.bind(e7[fa].
-ok,'TextColor3',fc and'FF7A90'or'6CE5AF')end e8.Text='Version du jeu : '..game.
-PlaceVersion..(e4 and'  \u{b7}  v\u{e9}rifi\u{e9} il y a '..math.floor((os.
-clock()-e4)/60)..' min'or'')..
+)local e8={}for e9,fa in e3 do local fb=t(e7,0,62+(e9-1)*40,478,36,'141A2C')az(
+fb,'2B3858',0.5)w(fb,14,7,170,22,fa[2],q,13)e8[e9]={info=w(fb,186,7,205,22,'',r,
+11),ok=a4(fb,392,7,72,22,'',o,13)}end local e9=w(e7,0,390,340,40,'',r,11)e9.
+TextWrapped=true local fa=false x(e7,350,394,128,'Rev\u{e9}rifier',function()if
+fa then return end fa=true task.spawn(function()pcall(e6)fa=false end)end)
+function l.drawHealth()for fb,fc in e3 do local fd=e4[fc[1] ]e8[fb].info.Text=fd
+or fc[3]e8[fb].ok.Text=not e5 and'...'or fd and'Cass\u{e9}'or'OK'l.bind(e8[fb].
+ok,'TextColor3',fd and'FF7A90'or'6CE5AF')end e9.Text='Version du jeu : '..game.
+PlaceVersion..(e5 and'  \u{b7}  v\u{e9}rifi\u{e9} il y a '..math.floor((os.
+clock()-e5)/60)..' min'or'')..
 '\nCe test v\u{e9}rifie que les pi\u{e8}ces existent, pas chaque effet en jeu.'
-end task.spawn(function()task.wait(12)local fa=k.gameVersion if fa and fa~=game.
+end task.spawn(function()task.wait(12)local fb=k.gameVersion if fb and fb~=game.
 PlaceVersion then dq.say('Le jeu a \u{e9}t\u{e9} mis \u{e0} jour (version '..
 game.PlaceVersion..')')end k.gameVersion=game.PlaceVersion while s.Parent do
-pcall(e5)task.wait(600)end end)end do local e0=cH[22]a8(e0,'Et si ?',
-[[Choisis, et vois ce que tu gagnerais. Rien ne change dans le jeu.]])local e1={
-}local e2,e3=require(ad.ArtifactsConfig),require(ad.Titles).Directory local e4=
-require(ad.Player.LevelConfig)local function e5(e6,e7)local e8=table.clone(e6[e7
-]or{})e6[e7]=e8 return e8 end local function e6(e7,e8)local e9=table.clone(e7)if
-e8.potion then local fa,fb=e5(e5(e9,'Potions'),'Active'),e5(e9.Potions,'Paused')
-for fc,fd in am do if fd.Stat==e8.potion.Stat then fa[fd._id]=nil fb[fd._id]=nil
-end end fa[e8.potion._id]=3600 end if e8.title then e5(e5(e9,'Titles'),'Owned')[
-e8.title]=true e5(e9,'Equipped').Title=e8.title end if e8.artifact then local fa
-=e5(e9,'Artifacts')e5(fa,'Owned')[e8.artifact.id]=e8.artifact.level fa.Equipped=
-{[e8.artifact.id]=true}end if e8.points then e5(e9,'LevelUp').Points=e8.points
-end return e9 end local function e7(e8)local e9=1 for fa,fb in A:GetChildren()do
-if fb:IsA('ModuleScript')then local fc,fd=pcall(function()return E(require(fb),
-e8)end)if fc then e9*=fd end end end return e9 end local function e8()local e9=e
-:get('zone')if e9=='Raid'or e9=='ChristmasRaid'then return e9,l.raidCrew()end
-return'Raid',1 end function l.whatIf(e9,fa)local fb,fc=e8()local fd=e6(e9,fa)
-local fe,ff=l.raidWave(e9,fb,fc)local fg,fh=l.raidWave(fd,fb,fc)return e7(fd)/
-e7(e9),ff>0 and fh/ff or 1,fe,fg end local function e9(fa)return(fa>=1 and'+'or
-'\u{2212}')..string.format('%.0f %%',math.abs(fa-1)*100)end local fa={}local 
-function fb(fc,fd,fe,ff)fa[fd]=x(e0,(fc-1)*161,62,156,fe,function()end)fa[fd].
-TextSize=12 fa[fd].TextTruncate=Enum.TextTruncate.AtEnd l.select(fa[fd],function
-()local fg=ff()table.insert(fg,1,{fe})return fg end,function(fg)e1[fd]=fg and fg
-.value or nil fa[fd].Text=fg and fg.name or fe l.whatAt=nil end)end fb(1,
-'potion','Potion',function()local fc={}for fd,fe in am do if fe.Stat=='Power'or
-fe.Stat=='Damage'or fe.Stat=='Divine'then table.insert(fc,{fe.DisplayName,{name=
-fe.DisplayName,value=fe}})end end return fc end)fb(2,'title','Titre',function()
-local fc,fd={},e:get('Titles.Owned')or{}for fe,ff in e3 do local fg=ff.
-DisplayName or fe table.insert(fc,{(fd[fe]and'\u{2713} 'or'')..fg,{name=fg,value
-=fe}})end table.sort(fc,function(fe,ff)return fe[1]>ff[1]end)return fc end)fb(3,
-'artifact','Artefact',function()local fc,fd={},e:get('Artifacts.Owned')or{}for
-fe,ff in e2.Artifacts do local fg=math.max(1,fd[fe]or 0)for fh,fi in fg<e2.
-MAX_LEVEL and{fg,e2.MAX_LEVEL}or{fg}do local fj=(ff.DisplayName or fe):gsub(
-' Artifact','')..' niv. '..fi table.insert(fc,{fj,{name=fj,value={id=fe,level=fi
-}}})end end table.sort(fc,function(fe,ff)return fe[1]<ff[1]end)return fc end)
-local fc=t(e0,0,104,478,76,'141A2C')az(fc,o,0.6)local fd={}for fe,ff in{
-'Power / h','D\u{e9}g\u{e2}ts','Vague max'}do w(fc,16+(fe-1)*154,9,140,18,ff,r,
-12)fd[fe]=w(fc,16+(fe-1)*154,30,146,32,'\u{2014}',o,fe==3 and 17 or 22)end local
-fe=w(e0,0,192,478,24,'',q,14)local ff={}for fg,fh in{'Tout en Power',
+pcall(e6)task.wait(600)end end)end do local e1=cH[22]a8(e1,'Et si ?',
+[[Choisis, et vois ce que tu gagnerais. Rien ne change dans le jeu.]])local e2={
+}local e3,e4=require(ad.ArtifactsConfig),require(ad.Titles).Directory local e5=
+require(ad.Player.LevelConfig)local function e6(e7,e8)local e9=table.clone(e7[e8
+]or{})e7[e8]=e9 return e9 end local function e7(e8,e9)local fa=table.clone(e8)if
+e9.potion then local fb,fc=e6(e6(fa,'Potions'),'Active'),e6(fa.Potions,'Paused')
+for fd,fe in am do if fe.Stat==e9.potion.Stat then fb[fe._id]=nil fc[fe._id]=nil
+end end fb[e9.potion._id]=3600 end if e9.title then e6(e6(fa,'Titles'),'Owned')[
+e9.title]=true e6(fa,'Equipped').Title=e9.title end if e9.artifact then local fb
+=e6(fa,'Artifacts')e6(fb,'Owned')[e9.artifact.id]=e9.artifact.level fb.Equipped=
+{[e9.artifact.id]=true}end if e9.points then e6(fa,'LevelUp').Points=e9.points
+end return fa end local function e8(e9)local fa=1 for fb,fc in A:GetChildren()do
+if fc:IsA('ModuleScript')then local fd,fe=pcall(function()return E(require(fc),
+e9)end)if fd then fa*=fe end end end return fa end local function e9()local fa=e
+:get('zone')if fa=='Raid'or fa=='ChristmasRaid'then return fa,l.raidCrew()end
+return'Raid',1 end function l.whatIf(fa,fb)local fc,fd=e9()local fe=e7(fa,fb)
+local ff,fg=l.raidWave(fa,fc,fd)local fh,fi=l.raidWave(fe,fc,fd)return e8(fe)/
+e8(fa),fg>0 and fi/fg or 1,ff,fh end local function fa(fb)return(fb>=1 and'+'or
+'\u{2212}')..string.format('%.0f %%',math.abs(fb-1)*100)end local fb={}local 
+function fc(fd,fe,ff,fg)fb[fe]=x(e1,(fd-1)*161,62,156,ff,function()end)fb[fe].
+TextSize=12 fb[fe].TextTruncate=Enum.TextTruncate.AtEnd l.select(fb[fe],function
+()local fh=fg()table.insert(fh,1,{ff})return fh end,function(fh)e2[fe]=fh and fh
+.value or nil fb[fe].Text=fh and fh.name or ff l.whatAt=nil end)end fc(1,
+'potion','Potion',function()local fd={}for fe,ff in am do if ff.Stat=='Power'or
+ff.Stat=='Damage'or ff.Stat=='Divine'then table.insert(fd,{ff.DisplayName,{name=
+ff.DisplayName,value=ff}})end end return fd end)fc(2,'title','Titre',function()
+local fd,fe={},e:get('Titles.Owned')or{}for ff,fg in e4 do local fh=fg.
+DisplayName or ff table.insert(fd,{(fe[ff]and'\u{2713} 'or'')..fh,{name=fh,value
+=ff}})end table.sort(fd,function(ff,fg)return ff[1]>fg[1]end)return fd end)fc(3,
+'artifact','Artefact',function()local fd,fe={},e:get('Artifacts.Owned')or{}for
+ff,fg in e3.Artifacts do local fh=math.max(1,fe[ff]or 0)for fi,fj in fh<e3.
+MAX_LEVEL and{fh,e3.MAX_LEVEL}or{fh}do local fk=(fg.DisplayName or ff):gsub(
+' Artifact','')..' niv. '..fj table.insert(fd,{fk,{name=fk,value={id=ff,level=fj
+}}})end end table.sort(fd,function(ff,fg)return ff[1]<fg[1]end)return fd end)
+local fd=t(e1,0,104,478,76,'141A2C')az(fd,o,0.6)local fe={}for ff,fg in{
+'Power / h','D\u{e9}g\u{e2}ts','Vague max'}do w(fd,16+(ff-1)*154,9,140,18,fg,r,
+12)fe[ff]=w(fd,16+(ff-1)*154,30,146,32,'\u{2014}',o,ff==3 and 17 or 22)end local
+ff=w(e1,0,192,478,24,'',q,14)local fg={}for fh,fi in{'Tout en Power',
 'Moiti\u{e9} Power, moiti\u{e9} D\u{e9}g\u{e2}ts','Tout en D\u{e9}g\u{e2}ts'}do
-local fi=t(e0,0,222+(fg-1)*48,478,42,'141A2C')az(fi,'2B3858',0.5)w(fi,14,10,190,
-22,fh,q,13)ff[fg]=a4(fi,206,10,258,22,'',o,12)end local fg=w(e0,0,372,478,60,'',
-r,11)fg.TextWrapped=true function l.drawWhat()if l.whatAt and os.clock()-l.
-whatAt<4 then return end l.whatAt=os.clock()local fh=ao()local fi,fj,fk,fl=l.
-whatIf(fh,e1)local fm=next(e1)~=nil fd[1].Text=fm and e9(fi)or'\u{2014}'fd[2].
-Text=fm and e9(fj)or'\u{2014}'fd[3].Text=fm and fk..' \u{2192} '..fl or
-'\u{2248} '..fk local fn=fh.LevelUp local fo=e4.GetSpentPoints(fn)+e4.
-GetAvailablePoints(fn)local fp=fn.Points or{}fe.Text='Tes '..fo..
-' points de stats   \u{b7}   Power '..(fp.Power or 0)..', D\u{e9}g\u{e2}ts '..(
-fp.Damage or 0)for fq,fr in{{Power=fo},{Power=fo-fo//2,Damage=fo//2},{Damage=fo}
-}do local fs,ft,fu,fv=l.whatIf(fh,{points=fr})ff[fq].Text='Power '..e9(fs)..
-'  \u{b7}  D\u{e9}g\u{e2}ts '..e9(ft)..'  \u{b7}  vague '..fv end local fq,fr=
-e8()fg.Text='Vague max '..(fq=='Raid'and'dans Frooze'or'au raid de No\u{eb}l')..
-', '..(fr>1 and fr..' joueurs dedans, si tu tapes seul'or'seul')..
+local fj=t(e1,0,222+(fh-1)*48,478,42,'141A2C')az(fj,'2B3858',0.5)w(fj,14,10,190,
+22,fi,q,13)fg[fh]=a4(fj,206,10,258,22,'',o,12)end local fh=w(e1,0,372,478,60,'',
+r,11)fh.TextWrapped=true function l.drawWhat()if l.whatAt and os.clock()-l.
+whatAt<4 then return end l.whatAt=os.clock()local fi=ao()local fj,fk,fl,fm=l.
+whatIf(fi,e2)local fn=next(e2)~=nil fe[1].Text=fn and fa(fj)or'\u{2014}'fe[2].
+Text=fn and fa(fk)or'\u{2014}'fe[3].Text=fn and fl..' \u{2192} '..fm or
+'\u{2248} '..fl local fo=fi.LevelUp local fp=e5.GetSpentPoints(fo)+e5.
+GetAvailablePoints(fo)local fq=fo.Points or{}ff.Text='Tes '..fp..
+' points de stats   \u{b7}   Power '..(fq.Power or 0)..', D\u{e9}g\u{e2}ts '..(
+fq.Damage or 0)for fr,fs in{{Power=fp},{Power=fp-fp//2,Damage=fp//2},{Damage=fp}
+}do local ft,fu,fv,fw=l.whatIf(fi,{points=fs})fg[fr].Text='Power '..fa(ft)..
+'  \u{b7}  D\u{e9}g\u{e2}ts '..fa(fu)..'  \u{b7}  vague '..fw end local fr,fs=
+e9()fh.Text='Vague max '..(fr=='Raid'and'dans Frooze'or'au raid de No\u{eb}l')..
+', '..(fs>1 and fs..' joueurs dedans, si tu tapes seul'or'seul')..
 [[. C'est une estimation.
 Pour changer tes points, il faut Reset dans le menu Stats du jeu (]]
-..(fn.ResetsUsed or 0)..' d\u{e9}j\u{e0} faits). Regarde le prix avant.'end end
-do local e0='SGHub-raids-'..b.UserId..'.json'local e1={}pcall(function()local e2
-=ev:JSONDecode(readfile(e0))if type(e2)=='table'then e1=e2 end end)local e2
-function l.trackRaid()local e3=e:get('zone')local e4=dq.raidClock()if e2 and e3
-~=e2.z then if e2.w>e2.from or os.time()-e2.at>20 then table.insert(e1,1,{z=e2.z
-,w=e2.w,s=os.time()-e2.at,p=math.max(0,eL.power-e2.p),c=math.max(0,eL.coins-e2.c
-),n=e2.n,at=e2.at})while#e1>40 do table.remove(e1)end pcall(writefile,e0,ev:
-JSONEncode(e1))end e2=nil l.raidsDrawn=nil end if e4 then e2=e2 or{z=e3,w=e4,
-from=e4,at=os.time(),p=eL.power,c=eL.coins,n=1}e2.w=math.max(e2.w,e4)e2.n=math.
-max(e2.n,l.raidCrew())end end local e3=cH[23]a8(e3,'Raids pass\u{e9}s',
-'Les 40 derniers raids de ce compte, le plus r\u{e9}cent en haut.')local e4=w(e3
-,0,62,478,24,'',q,13)local e5=a6(e3,94,350)function l.drawRaids(e6)local e7=e6.
-Gamemodes or{}e4.Text='Record   \u{b7}   Frooze '..((e7.Raid or{}).BestWave or 0
-)..'   \u{b7}   No\u{eb}l '..((e7.ChristmasRaid or{}).BestWave or 0)if l.
-raidsDrawn then return end l.raidsDrawn=true e5:ClearAllChildren()if#e1==0 then
-w(e5,0,8,460,40,[[Rien pour l'instant : le prochain raid fini s'affichera ici.]]
-,r,13)end for e8,e9 in e1 do local fa=t(e5,0,(e8-1)*50,467,45,'141A2C')w(fa,14,3
-,250,22,(e9.z=='Raid'and'Frooze'or'No\u{eb}l')..'   \u{b7}   vague '..e9.w,q,14)
-w(fa,14,23,300,18,os.date('%d/%m %H:%M',e9.at)..'   \u{b7}   '..math.floor(e9.s/
-60)..' min '..e9.s%60 ..' s   \u{b7}   '..e9.n..(e9.n>1 and' joueurs'or' joueur'
-),r,11)a4(fa,270,3,184,22,'+'..ac(e9.p)..' Power',o,13)a4(fa,300,23,154,18,'+'..
-ac(e9.c)..' Coins',r,11)end e5.CanvasSize=n(0,#e1*50)end end task.spawn(function
-()while s.Parent do task.wait(1)local e0,e1=pcall(function()l.trackRaid()l.
+..(fo.ResetsUsed or 0)..' d\u{e9}j\u{e0} faits). Regarde le prix avant.'end end
+do local e1='SGHub-raids-'..b.UserId..'.json'local e2={}pcall(function()local e3
+=ew:JSONDecode(readfile(e1))if type(e3)=='table'then e2=e3 end end)local e3
+function l.trackRaid()local e4=e:get('zone')local e5=dq.raidClock()if e3 and e4
+~=e3.z then if e3.w>e3.from or os.time()-e3.at>20 then table.insert(e2,1,{z=e3.z
+,w=e3.w,s=os.time()-e3.at,p=math.max(0,eM.power-e3.p),c=math.max(0,eM.coins-e3.c
+),n=e3.n,at=e3.at})while#e2>40 do table.remove(e2)end pcall(writefile,e1,ew:
+JSONEncode(e2))end e3=nil l.raidsDrawn=nil end if e5 then e3=e3 or{z=e4,w=e5,
+from=e5,at=os.time(),p=eM.power,c=eM.coins,n=1}e3.w=math.max(e3.w,e5)e3.n=math.
+max(e3.n,l.raidCrew())end end local e4=cH[23]a8(e4,'Raids pass\u{e9}s',
+'Les 40 derniers raids de ce compte, le plus r\u{e9}cent en haut.')local e5=w(e4
+,0,62,478,24,'',q,13)local e6=a6(e4,94,350)function l.drawRaids(e7)local e8=e7.
+Gamemodes or{}e5.Text='Record   \u{b7}   Frooze '..((e8.Raid or{}).BestWave or 0
+)..'   \u{b7}   No\u{eb}l '..((e8.ChristmasRaid or{}).BestWave or 0)if l.
+raidsDrawn then return end l.raidsDrawn=true e6:ClearAllChildren()if#e2==0 then
+w(e6,0,8,460,40,[[Rien pour l'instant : le prochain raid fini s'affichera ici.]]
+,r,13)end for e9,fa in e2 do local fb=t(e6,0,(e9-1)*50,467,45,'141A2C')w(fb,14,3
+,250,22,(fa.z=='Raid'and'Frooze'or'No\u{eb}l')..'   \u{b7}   vague '..fa.w,q,14)
+w(fb,14,23,300,18,os.date('%d/%m %H:%M',fa.at)..'   \u{b7}   '..math.floor(fa.s/
+60)..' min '..fa.s%60 ..' s   \u{b7}   '..fa.n..(fa.n>1 and' joueurs'or' joueur'
+),r,11)a4(fb,270,3,184,22,'+'..ac(fa.p)..' Power',o,13)a4(fb,300,23,154,18,'+'..
+ac(fa.c)..' Coins',r,11)end e6.CanvasSize=n(0,#e2*50)end end task.spawn(function
+()while s.Parent do task.wait(1)local e1,e2=pcall(function()l.trackRaid()l.
 hudRoll()if not cD.Visible or not u.Visible then return end if a3==21 then l.
 drawHealth()elseif a3==22 then l.drawWhat()elseif a3==23 then l.drawRaids(e:get(
-))elseif a3==24 then l.drawHud()end end)if not e0 and e1~=l.pageErr then l.
-pageErr=e1 l.event(3,'Page : '..tostring(e1))end end end)local e0=cH[16]a8(e0,
-'Comptes','Tous tes comptes ouverts avec SGHub sur ce PC.')local e1=a6(e0,100,
-344)local e2={}local function e3()local e4={}for e5,e6 in listfiles('')do if e6:
-find('SGHub%-live%-%d+%.json$')then local e7,e8=pcall(function()return ev:
-JSONDecode(readfile(e6))end)if e7 and type(e8)=='table'and e8.name and os.time()
--(e8.at or 0)<86400 then table.insert(e4,e8)end end end table.sort(e4,function(
-e5,e6)return e5.name<e6.name end)return e4 end local e4={}function dq.siblings()
-local e5,e6={},nil local e7=e3()for e8,e9 in e7 do if e9.id and os.time()-e9.at
-<=45 and(not e6 or e9.id<e6)then e6=e9.id end end for e8,e9 in e7 do if e9.id
-and e9.id~=tostring(b.UserId)then local fa=os.time()-e9.at if fa<=45 then e4[e9.
-id]='open'elseif e4[e9.id]then if e4[e9.id]=='open'then e4[e9.id]='closed'l.
-event(3,'Compte ferm\u{e9} : '..e9.name)if e6==tostring(b.UserId)then dq.tell(
-'stuck',(k.anon and'un autre compte'or e9.name)..
-' est ferm\u{e9} ou a plant\u{e9}')end end if fa<1800 then table.insert(e5,k.
-anon and'Un compte'or e9.name)end end end end dq.gone=#e5>0 and table.concat(e5,
-', ')..' : ferm\u{e9}'or nil end for e5,e6 in{{'combat','Tous : Combat'},{'prog'
-,'Tous : Auto Progress'},{'stop','Tout couper'}}do x(e0,(e5-1)*161,58,156,e6[2],
-function()for e7,e8 in e3()do if e8.id and os.time()-e8.at<40 then dq.order(e8.
-id,e6[1])end end for e7,e8 in e2 do e8.sent=os.clock()e8.from=os.time()e8.want=(
-{combat='Combat',prog='Auto Progress',stop='Farm \u{e9}teint'})[e6[1] ]end end).
-TextSize=12 end local function e5()local e6=e3()for e7,e8 in e6 do local e9=e2[
-e7]if not e9 then local fa=t(e1,0,(e7-1)*130,467,122,'141A2C')az(fa,'2B3858',0.5
-)e9={card=fa,name=w(fa,16,8,240,24,'',q,16),state=a4(fa,240,8,211,24,'',r,12),
-where=w(fa,16,32,435,20,'',r,12),power=w(fa,16,56,220,22,'',o,14),coins=a4(fa,
-230,56,221,22,'',q,13)}e9.name.FontFace=l.bold e9.btns={}for fb,fc in{{'combat',
+))elseif a3==24 then l.drawHud()end end)if not e1 and e2~=l.pageErr then l.
+pageErr=e2 l.event(3,'Page : '..tostring(e2))end end end)local e1=cH[16]a8(e1,
+'Comptes','Tous tes comptes ouverts avec SGHub sur ce PC.')local e2=a6(e1,100,
+344)local e3={}local function e4()local e5={}for e6,e7 in listfiles('')do if e7:
+find('SGHub%-live%-%d+%.json$')then local e8,e9=pcall(function()return ew:
+JSONDecode(readfile(e7))end)if e8 and type(e9)=='table'and e9.name and os.time()
+-(e9.at or 0)<86400 then table.insert(e5,e9)end end end table.sort(e5,function(
+e6,e7)return e6.name<e7.name end)return e5 end local e5={}function dq.siblings()
+local e6,e7={},nil local e8=e4()for e9,fa in e8 do if fa.id and os.time()-fa.at
+<=45 and(not e7 or fa.id<e7)then e7=fa.id end end for e9,fa in e8 do if fa.id
+and fa.id~=tostring(b.UserId)then local fb=os.time()-fa.at if fb<=45 then e5[fa.
+id]='open'elseif e5[fa.id]then if e5[fa.id]=='open'then e5[fa.id]='closed'l.
+event(3,'Compte ferm\u{e9} : '..fa.name)if e7==tostring(b.UserId)then dq.tell(
+'stuck',(k.anon and'un autre compte'or fa.name)..
+' est ferm\u{e9} ou a plant\u{e9}')end end if fb<1800 then table.insert(e6,k.
+anon and'Un compte'or fa.name)end end end end dq.gone=#e6>0 and table.concat(e6,
+', ')..' : ferm\u{e9}'or nil end for e6,e7 in{{'combat','Tous : Combat'},{'prog'
+,'Tous : Auto Progress'},{'stop','Tout couper'}}do x(e1,(e6-1)*161,58,156,e7[2],
+function()for e8,e9 in e4()do if e9.id and os.time()-e9.at<40 then dq.order(e9.
+id,e7[1])end end for e8,e9 in e3 do e9.sent=os.clock()e9.from=os.time()e9.want=(
+{combat='Combat',prog='Auto Progress',stop='Farm \u{e9}teint'})[e7[1] ]end end).
+TextSize=12 end local function e6()local e7=e4()for e8,e9 in e7 do local fa=e3[
+e8]if not fa then local fb=t(e2,0,(e8-1)*130,467,122,'141A2C')az(fb,'2B3858',0.5
+)fa={card=fb,name=w(fb,16,8,240,24,'',q,16),state=a4(fb,240,8,211,24,'',r,12),
+where=w(fb,16,32,435,20,'',r,12),power=w(fb,16,56,220,22,'',o,14),coins=a4(fb,
+230,56,221,22,'',q,13)}fa.name.FontFace=l.bold fa.btns={}for fc,fd in{{'combat',
 'Combat','Combat'},{'prog','Auto Progress','Auto Progress'},{'stop','Couper',
-'Farm \u{e9}teint'}}do e9.btns[fb]=x(fa,16+(fb-1)*147,84,141,fc[2],function()if
-e9.id then e9.sent=os.clock()e9.want=fc[3]e9.from=os.time()dq.order(e9.id,fc[1])
-end end)e9.btns[fb].TextSize=12 end e2[e7]=e9 end local fa=os.time()-e8.at<40 e9
-.card.Visible=true e9.id=fa and e8.id or nil for fb,fc in e9.btns do fc.Visible=
-fa and e8.id~=nil end e9.name.Text=k.anon and'Compte '..e7 or'@'..e8.name e9.
-state.Text=not fa and'Ferm\u{e9}'or e9.sent and os.clock()-e9.sent<15 and(e8.
-mode==e9.want and e8.at>=e9.from and'Fait  \u{b7}  '..e8.mode or os.clock()-e9.
-sent<8 and'Ordre envoy\u{e9}'or'Pas de r\u{e9}ponse')or e8.alert or e8.mode for
-fb,fc in{'Combat','Auto Progress','Farm \u{e9}teint'}do a5(e9.btns[fb],fa and e8
-.mode==fc)end l.bind(e9.state,'TextColor3',not fa and r or e8.alert and'FF7A90'
-or'6CE5AF')e9.where.Text=e8.zone..'   \u{b7}   Rang '..e8.rank e9.power.Text=ac(
-e8.power)..' Power  \u{b7}  '..ac(e8.powerH or 0)..' / h'e9.coins.Text=ac(e8.
-coinsH or 0)..' Coins / h'end for e7=#e6+1,#e2 do e2[e7].card.Visible=false end
-e1.CanvasSize=n(0,#e6*130)end local e6=cH[17]a8(e6,'Alertes',
-'Messages Discord et mode \u{e9}conomie.')local e7=t(e6,0,62,478,104,'141A2C')
-az(e7,'2B3858',0.5)w(e7,16,8,300,22,'Webhook Discord',q,15)local e8=w(e7,16,78,
-446,18,'',r,11)local e9=t(e7,16,36,270,34,'0E1322','TextBox')e9.PlaceholderText=
-'Colle ton lien ici'e9.Text=''e9.ClearTextOnFocus=true e9.TextSize=12 e9.
-FontFace=l.medium e9.TextColor3=m(q)e9.PlaceholderColor3=m(r)e9.TextXAlignment=
-Enum.TextXAlignment.Left e9.ClipsDescendants=true j('UIPadding',e9,{PaddingLeft=
-UDim.new(0,10)})e9.FocusLost:Connect(function()local fa=e9.Text:gsub('%s','')e9.
-Text=''if fa==''then return end if fa:match(
-'^https://discord%.com/api/webhooks/%d+/[%w_%-]+$')or fa:match(
-'^https://discordapp%.com/api/webhooks/%d+/[%w_%-]+$')then k.hook=fa eA=
-'Lien enregistr\u{e9}. Appuie sur Tester.'else eA=
-"Ce n'est pas un lien de webhook Discord"end end)x(e7,294,37,80,'Tester',
-function()if k.hook then eA='Envoi...'dq.tell('test',
-'SGHub est bien reli\u{e9}.')else eA="Colle d'abord ton lien"end end)x(e7,382,37
-,80,'Retirer',function()k.hook=nil table.clear(ez)eA='Lien retir\u{e9}'end)local
-fa={}for fb,fc in{{'stuck','Blocage ou corps perdu',
+'Farm \u{e9}teint'}}do fa.btns[fc]=x(fb,16+(fc-1)*147,84,141,fd[2],function()if
+fa.id then fa.sent=os.clock()fa.want=fd[3]fa.from=os.time()dq.order(fa.id,fd[1])
+end end)fa.btns[fc].TextSize=12 end e3[e8]=fa end local fb=os.time()-e9.at<40 fa
+.card.Visible=true fa.id=fb and e9.id or nil for fc,fd in fa.btns do fd.Visible=
+fb and e9.id~=nil end fa.name.Text=k.anon and'Compte '..e8 or'@'..e9.name fa.
+state.Text=not fb and'Ferm\u{e9}'or fa.sent and os.clock()-fa.sent<15 and(e9.
+mode==fa.want and e9.at>=fa.from and'Fait  \u{b7}  '..e9.mode or os.clock()-fa.
+sent<8 and'Ordre envoy\u{e9}'or'Pas de r\u{e9}ponse')or e9.alert or e9.mode for
+fc,fd in{'Combat','Auto Progress','Farm \u{e9}teint'}do a5(fa.btns[fc],fb and e9
+.mode==fd)end l.bind(fa.state,'TextColor3',not fb and r or e9.alert and'FF7A90'
+or'6CE5AF')fa.where.Text=e9.zone..'   \u{b7}   Rang '..e9.rank fa.power.Text=ac(
+e9.power)..' Power  \u{b7}  '..ac(e9.powerH or 0)..' / h'fa.coins.Text=ac(e9.
+coinsH or 0)..' Coins / h'end for e8=#e7+1,#e3 do e3[e8].card.Visible=false end
+e2.CanvasSize=n(0,#e7*130)end local e7=cH[17]a8(e7,'Alertes',
+'Messages Discord et mode \u{e9}conomie.')local e8=t(e7,0,62,478,104,'141A2C')
+az(e8,'2B3858',0.5)w(e8,16,8,300,22,'Webhook Discord',q,15)local e9=w(e8,16,78,
+446,18,'',r,11)local fa=t(e8,16,36,270,34,'0E1322','TextBox')fa.PlaceholderText=
+'Colle ton lien ici'fa.Text=''fa.ClearTextOnFocus=true fa.TextSize=12 fa.
+FontFace=l.medium fa.TextColor3=m(q)fa.PlaceholderColor3=m(r)fa.TextXAlignment=
+Enum.TextXAlignment.Left fa.ClipsDescendants=true j('UIPadding',fa,{PaddingLeft=
+UDim.new(0,10)})fa.FocusLost:Connect(function()local fb=fa.Text:gsub('%s','')fa.
+Text=''if fb==''then return end if fb:match(
+'^https://discord%.com/api/webhooks/%d+/[%w_%-]+$')or fb:match(
+'^https://discordapp%.com/api/webhooks/%d+/[%w_%-]+$')then k.hook=fb eB=
+'Lien enregistr\u{e9}. Appuie sur Tester.'else eB=
+"Ce n'est pas un lien de webhook Discord"end end)x(e8,294,37,80,'Tester',
+function()if k.hook then eB='Envoi...'dq.tell('test',
+'SGHub est bien reli\u{e9}.')else eB="Colle d'abord ton lien"end end)x(e8,382,37
+,80,'Retirer',function()k.hook=nil table.clear(eA)eB='Lien retir\u{e9}'end)local
+fb={}for fc,fd in{{'stuck','Blocage ou corps perdu',
 'Pr\u{e9}vient si le compte ne fait plus de d\u{e9}g\u{e2}ts'},{'rare',
 'Nouvel objet de gacha','Pr\u{e9}vient quand un objet manquant tombe'},{'world',
 'Nouveau monde','Pr\u{e9}vient quand un monde se d\u{e9}bloque'},{'eco',
 'Mode \u{e9}conomie',
 '15 images/s et sans particules quand la fen\u{ea}tre est derri\u{e8}re'}}do
-local fd=t(e6,0,176+(fb-1)*56,478,50,'141A2C')az(fd,'2B3858',0.5)w(fd,16,6,330,
-22,fc[2],q,15)w(fd,16,27,340,18,fc[3],r,11)fa[fc[1] ]=x(fd,360,10,104,'',
-function()if fc[1]=='eco'then k.eco=not k.eco if not k.eco then eZ(false)end
-else k.hookFor[fc[1] ]=not k.hookFor[fc[1] ]end end)end local fb=cH[18]a8(fb,
+local fe=t(e7,0,176+(fc-1)*56,478,50,'141A2C')az(fe,'2B3858',0.5)w(fe,16,6,330,
+22,fd[2],q,15)w(fe,16,27,340,18,fd[3],r,11)fb[fd[1] ]=x(fe,360,10,104,'',
+function()if fd[1]=='eco'then k.eco=not k.eco if not k.eco then e_(false)end
+else k.hookFor[fd[1] ]=not k.hookFor[fd[1] ]end end)end local fc=cH[18]a8(fc,
 'Coins',
 "Ce qui te rapporte le plus de Coins, et ce qu'il reste \u{e0} r\u{e9}gler.")
-local fc=t(fb,0,62,478,74,'141A2C')az(fc,'2B3858',0.5)w(fc,16,10,200,18,
-'Coins par heure, derni\u{e8}re minute',r,12)local fd=w(fc,16,30,300,34,'',o,24)
-local fe=a4(fc,250,10,212,24,'',q,16)local ff=a4(fc,250,38,212,20,'',r,11)local
-fg={}for fh,fi in am do if fi.Stat=='Coins'then table.insert(fg,fi)end end local
-fh={}for fi=1,4 do local fj=t(fb,0,146+(fi-1)*62,478,56,'141A2C')az(fj,'2B3858',
-0.5)fh[fi]={title=w(fj,16,7,320,22,'',q,14),info=w(fj,16,29,330,20,'',r,11),ok=
-a4(fj,350,17,112,22,'',r,13),card=fj}end local fi=x(fh[4].card,360,13,104,'',
-function()local fi=not dq.coinPots dq.coinPots=fi for fj,fk in fg do k.drink[fk.
-_id]=fi or nil end if fi and aa.merchant then aa.merchant.use=true end end)local
-fj='SGHub-days-'..b.UserId..'.json'local fk={days={},places={}}pcall(function()
-local fl=ev:JSONDecode(readfile(fj))if type(fl.days)=='table'and type(fl.places)
-=='table'then fk=fl end end)local fl={world='Monde (farm)',Raid='Raid de Frooze'
+local fd=t(fc,0,62,478,74,'141A2C')az(fd,'2B3858',0.5)w(fd,16,10,200,18,
+'Coins par heure, derni\u{e8}re minute',r,12)local fe=w(fd,16,30,300,34,'',o,24)
+local ff=a4(fd,250,10,212,24,'',q,16)local fg=a4(fd,250,38,212,20,'',r,11)local
+fh={}for fi,fj in am do if fj.Stat=='Coins'then table.insert(fh,fj)end end local
+fi={}for fj=1,4 do local fk=t(fc,0,146+(fj-1)*62,478,56,'141A2C')az(fk,'2B3858',
+0.5)fi[fj]={title=w(fk,16,7,320,22,'',q,14),info=w(fk,16,29,330,20,'',r,11),ok=
+a4(fk,350,17,112,22,'',r,13),card=fk}end local fj=x(fi[4].card,360,13,104,'',
+function()local fj=not dq.coinPots dq.coinPots=fj for fk,fl in fh do k.drink[fl.
+_id]=fj or nil end if fj and aa.merchant then aa.merchant.use=true end end)local
+fk='SGHub-days-'..b.UserId..'.json'local fl={days={},places={}}pcall(function()
+local fm=ew:JSONDecode(readfile(fk))if type(fm.days)=='table'and type(fm.places)
+=='table'then fl=fm end end)local fm={world='Monde (farm)',Raid='Raid de Frooze'
 ,ChristmasRaid='Raid de No\u{eb}l',['Dungeon:1']='Donjon facile',['Dungeon:2']=
-'Donjon moyen',['Dungeon:3']='Donjon difficile'}local fm={}local fn={at=os.
-clock(),from=(e:get('GachaStats')or{}).TotalSpins or 0}local fo={power=0,coins=0
-,at=os.clock()}local function fp(fq)local fr=os.clock()local fs,ft,fu=fr-fo.at,
-eL.power-fo.power,eL.coins-fo.coins fo={power=eL.power,coins=eL.coins,at=fr}
-local fv=tostring(fq.zone)local fw=fl[fv]and fv or dN[fv]and(dq.on or dq.bpq or
-dq.prog or dq.hunter)and'world'or nil if fw then local fx=fk.places[fw]or{s=0,p=
-0,c=0}fx.s+=fs fx.p+=ft fx.c+=fu if fx.s>7200 then fx.s/=2 fx.p/=2 fx.c/=2 end
-fk.places[fw]=fx end local fx=os.date('%Y-%m-%d')local fy=fk.days[fx]or{p=0,c=0}
-fy.p+=ft fy.c+=fu fk.days[fx]=fy for fz in fk.days do if fz<os.date('%Y-%m-%d',
-os.time()-6*86400)then fk.days[fz]=nil end end end local function fq()if k.hold
+'Donjon moyen',['Dungeon:3']='Donjon difficile'}local fn={}local fo={at=os.
+clock(),from=(e:get('GachaStats')or{}).TotalSpins or 0}local fp={power=0,coins=0
+,at=os.clock()}local function fq(fr)local fs=os.clock()local ft,fu,fv=fs-fp.at,
+eM.power-fp.power,eM.coins-fp.coins fp={power=eM.power,coins=eM.coins,at=fs}
+local fw=tostring(fr.zone)local fx=fm[fw]and fw or dN[fw]and(dq.on or dq.bpq or
+dq.prog or dq.hunter)and'world'or nil if fx then local fy=fl.places[fx]or{s=0,p=
+0,c=0}fy.s+=ft fy.p+=fu fy.c+=fv if fy.s>7200 then fy.s/=2 fy.p/=2 fy.c/=2 end
+fl.places[fx]=fy end local fy=os.date('%Y-%m-%d')local fz=fl.days[fy]or{p=0,c=0}
+fz.p+=fu fz.c+=fv fl.days[fy]=fz for fA in fl.days do if fA<os.date('%Y-%m-%d',
+os.time()-6*86400)then fl.days[fA]=nil end end end local function fr()if k.hold
 or dq.broken.auto then return end k.skipped=type(k.skipped)=='table'and k.
-skipped or{}dq.gmQueue=dq.gmQueue or{}for fr,fs in k.skipped do if not k.
-bestPlace or os.time()-fs.at>7200 then k.skipped[fr]=nil dq.gmQueue[fr]=fs.mode
-if k.bestPlace then fk.places[fr]=nil end end end local fr,fs=fk.places.world,k.
-rateBy or'p'if not k.bestPlace or not fr or fr.s<600 then return end local ft=(e
-:get('AutoGamemodes')or{}).Mode or{}for fu,fv in fk.places do local fw=ft[fu]or
-''if fu~='world'and fl[fu]and not k.skipped[fu]and not dq.gmQueue[fu]and fw~=''
-and fv.s>=300 and fv[fs]/fv.s<0.8*fr[fs]/fr.s then k.skipped[fu]={mode=fw,at=os.
-time()}dq.gmQueue[fu]=''dq.say(fl[fu]..
-' rapporte moins que le monde : saut\u{e9} 2 h')end end end local fr=
-'SGHub-cmd-'..b.UserId..'.json'local function fs(ft)dq.pause(false)dq.on=ft==
-'combat'dq.prog=ft=='prog'if ft=='stop'then dq.bpq=false dq.hunter=false end if
+skipped or{}dq.gmQueue=dq.gmQueue or{}for fs,ft in k.skipped do if not k.
+bestPlace or os.time()-ft.at>7200 then k.skipped[fs]=nil dq.gmQueue[fs]=ft.mode
+if k.bestPlace then fl.places[fs]=nil end end end local fs,ft=fl.places.world,k.
+rateBy or'p'if not k.bestPlace or not fs or fs.s<600 then return end local fu=(e
+:get('AutoGamemodes')or{}).Mode or{}for fv,fw in fl.places do local fx=fu[fv]or
+''if fv~='world'and fm[fv]and not k.skipped[fv]and not dq.gmQueue[fv]and fx~=''
+and fw.s>=300 and fw[ft]/fw.s<0.8*fs[ft]/fs.s then k.skipped[fv]={mode=fx,at=os.
+time()}dq.gmQueue[fv]=''dq.say(fm[fv]..
+' rapporte moins que le monde : saut\u{e9} 2 h')end end end local fs=
+'SGHub-cmd-'..b.UserId..'.json'local function ft(fu)dq.pause(false)dq.on=fu==
+'combat'dq.prog=fu=='prog'if fu=='stop'then dq.bpq=false dq.hunter=false end if
 dq.prog then dq.firstTime()end dq.spot=nil dq.target=nil dq.pin=nil dq.progGoal=
-dq.prog and dP()or nil dq.fresh=true local fu=dN[e:get('zone')]if ft=='combat'
-and fu and next(fu.Spawners or{})==nil then local fv for fw,fx in dq.chain do if
-dJ(fx.zone)then fv=fx.zone end end if fv then pcall(dr.Fire,dr,'zones/teleport',
-fv)end end dq.say(ft=='stop'and'Farm coup\u{e9}'or ft=='prog'and
-'Auto Progress allum\u{e9}'or'Combat allum\u{e9}')end local function ft()if not
-isfile(fr)then return end local fu,fv=pcall(function()return ev:JSONDecode(
-readfile(fr))end)pcall(delfile,fr)if fu and type(fv)=='table'and os.time()-(
-tonumber(fv.at)or 0)<60 and(fv.mode=='combat'or fv.mode=='prog'or fv.mode==
-'stop')then fs(fv.mode)end end function dq.order(fu,fv)if tostring(fu)==
-tostring(b.UserId)then fs(fv)else pcall(writefile,'SGHub-cmd-'..fu..'.json',ev:
-JSONEncode({mode=fv,at=os.time()}))end end task.spawn(function()local fu=0 while
-s.Parent do task.wait(1)fu+=1 local fv,fw=pcall(function()fp(e:get())ft()end)if
-not fv and fu%60==1 then l.event(3,'Mesures : '..tostring(fw))end if fu%10==5
-then pcall(dq.siblings)end if fu%10==3 then pcall(fq)end if fu%30==0 then pcall(
-function()writefile(fj,ev:JSONEncode(fk))end)end end end)local fu=cH[19]a8(fu,
+dq.prog and dQ()or nil dq.fresh=true local fv=dN[e:get('zone')]if fu=='combat'
+and fv and next(fv.Spawners or{})==nil then local fw for fx,fy in dq.chain do if
+dJ(fy.zone)then fw=fy.zone end end if fw then pcall(dr.Fire,dr,'zones/teleport',
+fw)end end dq.say(fu=='stop'and'Farm coup\u{e9}'or fu=='prog'and
+'Auto Progress allum\u{e9}'or'Combat allum\u{e9}')end local function fu()if not
+isfile(fs)then return end local fv,fw=pcall(function()return ew:JSONDecode(
+readfile(fs))end)pcall(delfile,fs)if fv and type(fw)=='table'and os.time()-(
+tonumber(fw.at)or 0)<60 and(fw.mode=='combat'or fw.mode=='prog'or fw.mode==
+'stop')then ft(fw.mode)end end function dq.order(fv,fw)if tostring(fv)==
+tostring(b.UserId)then ft(fw)else pcall(writefile,'SGHub-cmd-'..fv..'.json',ew:
+JSONEncode({mode=fw,at=os.time()}))end end task.spawn(function()local fv=0 while
+s.Parent do task.wait(1)fv+=1 local fw,fx=pcall(function()fq(e:get())fu()end)if
+not fw and fv%60==1 then l.event(3,'Mesures : '..tostring(fx))end if fv%10==5
+then pcall(dq.siblings)end if fv%10==3 then pcall(fr)end if fv%30==0 then pcall(
+function()writefile(fk,ew:JSONEncode(fl))end)end end end)local fv=cH[19]a8(fv,
 'Profils','Un clic r\u{e8}gle tout. En dessous, ce qui te rapporte le plus.')
-local function fv(fw,fx)for fy,fz in am do if fz.Stat==fw then k.drink[fz._id]=
-fx or nil end end end local fw={{'power','Power','Farm et potions Power',
-function()fv('Power',true)fv('Coins',false)k.eco=false eZ(false)end},{'coins',
-'Coins','Meilleur monde, potions Coins',function()fv('Coins',true)fv('Power',
-false)k.eco=false eZ(false)dq.prog=false dq.on=true dq.bpq=false table.clear(dq.
-picked)local fw for fx,fy in dq.chain do if dJ(fy.zone)then fw=fy.zone end end
-local fx=e:get('zone')if fw and fx~=fw and dN[fx]then dq.pin=nil pcall(dr.Fire,
-dr,'zones/teleport',fw)end end},{'night','AFK nuit',
-'Power, raids, \u{e9}conomie',function()fv('Power',true)fv('Coins',false)dq.
-modes=true k.eco=true end}}local fx={}for fy,fz in fw do local fA=x(fu,(fy-1)*
-161,62,156,'',function()dq.pause(false)fz[4]()if not dq.prog then dq.on=true end
-if aa.merchant then aa.merchant.use=true end k.profile=fz[1]dq.say('Profil '..fz
-[2])end)fA.Size=n(156,56)w(fA,14,8,130,22,fz[2],q,15).FontFace=l.bold w(fA,14,30
-,138,18,fz[3],r,10)fx[fz[1] ]=fA end w(fu,0,132,260,26,
-'Gain par heure, mesur\u{e9} sur ce compte',q,14)local fy=x(fu,350,130,128,'',
-function()end)l.select(fy,function()return{{'Power','p'},{'Coins','c'}}end,
-function(fz)k.rateBy=fz end)local fz={}for fA=1,6 do local fB=t(fu,0,166+(fA-1)*
-39,478,35,'141A2C')az(fB,'2B3858',0.5)fz[fA]={card=fB,name=w(fB,14,6,230,23,'',q
-,13),rate=a4(fB,236,6,228,23,'',o,13)}end local function fA()local fB,fC=k.
-rateBy or'p',{}for fD,fE in fk.places do if fl[fD]and fE.s>=60 then table.
-insert(fC,{id=fD,rate=fE[fB]*3600/fE.s,s=fE.s})end end table.sort(fC,function(fD
-,fE)return fD.rate>fE.rate end)return fC end local fB=w(fu,0,408,290,30,'',r,11)
-fB.TextWrapped=true local fC=false x(fu,300,408,178,'Appliquer cet ordre',
-function()if fC then return end fC=true task.spawn(function()for fD=1,20 do
-local fE,fF={},{}for fG,fH in fA()do fF[fH.id]=fG end local fG={}for fH,fI in
+local function fw(fx,fy)for fz,fA in am do if fA.Stat==fx then k.drink[fA._id]=
+fy or nil end end end local fx={{'power','Power','Farm et potions Power',
+function()fw('Power',true)fw('Coins',false)k.eco=false e_(false)end},{'coins',
+'Coins','Meilleur monde, potions Coins',function()fw('Coins',true)fw('Power',
+false)k.eco=false e_(false)dq.prog=false dq.on=true dq.bpq=false table.clear(dq.
+picked)local fx for fy,fz in dq.chain do if dJ(fz.zone)then fx=fz.zone end end
+local fy=e:get('zone')if fx and fy~=fx and dN[fy]then dq.pin=nil pcall(dr.Fire,
+dr,'zones/teleport',fx)end end},{'night','AFK nuit',
+'Power, raids, \u{e9}conomie',function()fw('Power',true)fw('Coins',false)dq.
+modes=true k.eco=true end}}local fy={}for fz,fA in fx do local fB=x(fv,(fz-1)*
+161,62,156,'',function()dq.pause(false)fA[4]()if not dq.prog then dq.on=true end
+if aa.merchant then aa.merchant.use=true end k.profile=fA[1]dq.say('Profil '..fA
+[2])end)fB.Size=n(156,56)w(fB,14,8,130,22,fA[2],q,15).FontFace=l.bold w(fB,14,30
+,138,18,fA[3],r,10)fy[fA[1] ]=fB end w(fv,0,132,260,26,
+'Gain par heure, mesur\u{e9} sur ce compte',q,14)local fz=x(fv,350,130,128,'',
+function()end)l.select(fz,function()return{{'Power','p'},{'Coins','c'}}end,
+function(fA)k.rateBy=fA end)local fA={}for fB=1,6 do local fC=t(fv,0,166+(fB-1)*
+39,478,35,'141A2C')az(fC,'2B3858',0.5)fA[fB]={card=fC,name=w(fC,14,6,230,23,'',q
+,13),rate=a4(fC,236,6,228,23,'',o,13)}end local function fB()local fC,fD=k.
+rateBy or'p',{}for fE,fF in fl.places do if fm[fE]and fF.s>=60 then table.
+insert(fD,{id=fE,rate=fF[fC]*3600/fF.s,s=fF.s})end end table.sort(fD,function(fE
+,fF)return fE.rate>fF.rate end)return fD end local fC=w(fv,0,408,290,30,'',r,11)
+fC.TextWrapped=true local fD=false x(fv,300,408,178,'Appliquer cet ordre',
+function()if fD then return end fD=true task.spawn(function()for fE=1,20 do
+local fF,fG={},{}for fH,fI in fB()do fG[fI.id]=fH end local fH={}for fI,fJ in
 require(ad.AutoGamemodesConfig):GetOrdered((e:get('AutoGamemodes')or{}).Order)do
-table.insert(fG,fI.Id)end local fH for fI=2,#fG do if fF[fG[fI] ]and(not fF[fG[
-fI-1] ]or fF[fG[fI] ]<fF[fG[fI-1] ])then fH=fG[fI]break end end if not fH or not
-s.Parent then break end pcall(dr.Fire,dr,'autoGamemodes/move',fH,-1)task.wait(
-0.7)end fC=false end)end)local fD=cH[20]a8(fD,'Objectifs',
-'Combien de temps il reste, \u{e0} ta vitesse actuelle.')local fE={}for fF=1,2
-do local fG=t(fD,0,62+(fF-1)*56,478,50,'141A2C')az(fG,'2B3858',0.5)fE[fF]={title
-=w(fG,14,5,300,22,'',q,14),info=w(fG,14,26,300,18,'',r,11),eta=a4(fG,300,13,164,
-24,'',o,15)}end w(fD,0,178,478,22,'Objets de gacha manquants',q,14)local fF=a6(
-fD,204,118)local fG={}local fH=t(fD,0,332,478,112,'141A2C')az(fH,'2B3858',0.5)w(
-fH,14,6,300,20,'Power gagn\u{e9}, 7 derniers jours',r,11)local fI={}for fJ=1,7
-do local fK=14+(fJ-1)*65 fI[fJ]={bar=t(fH,fK+10,80,40,2,o),value=w(fH,fK,24,60,
-14,'',r,9),day=w(fH,fK,92,60,14,'',r,10)}fI[fJ].value.TextXAlignment=Enum.
-TextXAlignment.Center fI[fJ].day.TextXAlignment=Enum.TextXAlignment.Center l.
-bind(fI[fJ].bar,'BackgroundColor3',o)end local function fJ(fK)if fK~=fK or fK>=
-8640000 then return'tr\u{e8}s long'end if fK>=86400 then return string.format(
-'%d j %d h',fK//86400,fK//3600%24)end if fK>=3600 then return string.format(
-'%d h %02d',fK//3600,fK//60%60)end return math.max(1,math.ceil(fK/60))..' min'
-end local function fK(fL,fM)local fN,fO,fP=0,0,nil for fQ,fR in fL.Items do
-local fS=fR.WeightOverride or(fR.Rarity or{}).Weight or 0 fN+=fS if fQ==fM then
-fO=fS fP=(fR.Rarity or{})._id end end if fO<=0 or fN<=0 then return nil end
-local fQ,fR=fO/fN,nil for fS,fT in fL.Pity or{}do if fT.GuaranteedRarity==fP
-then fR=fT.Threshold end end return fR and(1-(1-fQ)^fR)/fQ or 1/fQ,fR,fP end
-function dq.ease(fL)local fM,fN,fO=dQ[fL],(e:get('GachaOwned')or{})[fL]or{},math
-.huge for fP in fM.Items do if not fN[fP]then fO=math.min(fO,(fK(fM,fP))or math.
-huge)end end return fO end local function fL(fM)local fN,fO=fE[1],fM.Rankup.
-Level if fO>=g.MAX_LEVEL then fN.title.Text='Rang maximum atteint'fN.info.Text=
-''fN.eta.Text=''else local fP=g.GetRankupCost(fO)fN.title.Text='Rang '..(fO+1)fN
-.info.Text=type(fP)=='number'and ac(math.min(fM.Power,fP))..' / '..ac(fP)..
-' Power'or''fN.eta.Text=type(fP)~='number'and''or fM.Power>=fP and'Pr\u{ea}t'or(
-eL.powerH or 0)>0 and fJ((fP-fM.Power)/eL.powerH*3600)or'Mesure...'end local fP,
-fQ=fE[2],dP()if not fQ or not fQ.need then fP.title.Text=
-'Toutes les missions sont finies'fP.info.Text=''fP.eta.Text=''else local fR=
-tostring(fQ.line)..tostring(fQ.stage)..tostring(fQ.zone)if fm.key~=fR or fQ.have
-<fm.from then fm={key=fR,from=fQ.have,at=os.clock()}end local fS=(fQ.have-fm.
-from)/math.max(1,os.clock()-fm.at)fP.title.Text=tostring(fQ.name or'Mission')fP.
-info.Text=((dN[fQ.zone]or{}).DisplayName or fQ.zone)..'   \u{b7}   '..ac(fQ.have
-)..' / '..ac(fQ.need)..(fQ.of and'   \u{b7}   mission '..fQ.stage..' sur '..fQ.
-of or'')fP.eta.Text=fS>0 and fJ((fQ.need-fQ.have)/fS)or'Mesure...'end local fR=(
-fM.GachaStats or{}).TotalSpins or 0 local fS=(fR-fn.from)*3600/math.max(1,os.
-clock()-fn.at)local fT={}for fU,fV in dQ do if dJ(fV.RequireZone)then for fW,fX
-in fV.Items do if not((fM.GachaOwned or{})[fU]or{})[fW]then local fY,fZ,f_=fK(fV
-,fW)if fY then table.insert(fT,{name=fX.Name or fW,from=fV.DisplayName,n=fY,cap=
-fZ,rarity=f_,left=(fM.Inventory.Items[fV.Cost.SubType]or 0)//fV.Cost.Amount})end
-end end end end table.sort(fT,function(fU,fV)return fU.n<fV.n end)for fU,fV in
-fT do local fW=fG[fU]if not fW then local fX=t(fF,0,(fU-1)*42,467,38,'141A2C')fW
-={card=fX,name=w(fX,14,2,260,19,'',q,12),info=w(fX,14,19,300,16,'',r,10),eta=a4(
-fX,300,8,153,22,'',o,13)}fG[fU]=fW end fW.card.Visible=true fW.name.Text=fV.name
-..'   \u{b7}   '..fV.from..'   \u{b7}   '..tostring(fV.rarity)fW.info.Text=
-'environ '..ac(math.ceil(fV.n))..' tirages'..(fV.cap and', garanti \u{e0} '..ac(
-fV.cap)or'')..'   \u{b7}   de quoi en faire '..ac(fV.left)fW.eta.Text=fS>30 and
-'~ '..fJ(fV.n/fS*3600)or'auto \u{e9}teint'end for fU=#fT+1,#fG do fG[fU].card.
-Visible=false end fF.CanvasSize=n(0,#fT*42)local fU=0 for fV=1,7 do fU=math.max(
-fU,(fk.days[os.date('%Y-%m-%d',os.time()-(7-fV)*86400)]or{}).p or 0)end for fV,
-fW in fI do local fX=os.time()-(7-fV)*86400 local fY=(fk.days[os.date('%Y-%m-%d'
-,fX)]or{}).p or 0 local fZ=fU>0 and math.max(2,46*fY/fU)or 2 fW.bar.Size=n(40,fZ
-)fW.bar.Position=n(14+(fV-1)*65+10,88-fZ)fW.value.Text=fY>0 and ac(fY)or''fW.day
-.Text=os.date('%d/%m',fX)end end local fM=false local fN fN=x(e6,0,404,478,
-'Mettre \u{e0} jour SGHub',function()if fM then return end fM=true fN.Text=
-'T\u{e9}l\u{e9}chargement...'task.spawn(function()local fO,fP=pcall(function()if
+table.insert(fH,fJ.Id)end local fI for fJ=2,#fH do if fG[fH[fJ] ]and(not fG[fH[
+fJ-1] ]or fG[fH[fJ] ]<fG[fH[fJ-1] ])then fI=fH[fJ]break end end if not fI or not
+s.Parent then break end pcall(dr.Fire,dr,'autoGamemodes/move',fI,-1)task.wait(
+0.7)end fD=false end)end)local fE=cH[20]a8(fE,'Objectifs',
+'Combien de temps il reste, \u{e0} ta vitesse actuelle.')local fF={}for fG=1,2
+do local fH=t(fE,0,62+(fG-1)*56,478,50,'141A2C')az(fH,'2B3858',0.5)fF[fG]={title
+=w(fH,14,5,300,22,'',q,14),info=w(fH,14,26,300,18,'',r,11),eta=a4(fH,300,13,164,
+24,'',o,15)}end w(fE,0,178,478,22,'Objets de gacha manquants',q,14)local fG=a6(
+fE,204,118)local fH={}local fI=t(fE,0,332,478,112,'141A2C')az(fI,'2B3858',0.5)w(
+fI,14,6,300,20,'Power gagn\u{e9}, 7 derniers jours',r,11)local fJ={}for fK=1,7
+do local fL=14+(fK-1)*65 fJ[fK]={bar=t(fI,fL+10,80,40,2,o),value=w(fI,fL,24,60,
+14,'',r,9),day=w(fI,fL,92,60,14,'',r,10)}fJ[fK].value.TextXAlignment=Enum.
+TextXAlignment.Center fJ[fK].day.TextXAlignment=Enum.TextXAlignment.Center l.
+bind(fJ[fK].bar,'BackgroundColor3',o)end local function fK(fL)if fL~=fL or fL>=
+8640000 then return'tr\u{e8}s long'end if fL>=86400 then return string.format(
+'%d j %d h',fL//86400,fL//3600%24)end if fL>=3600 then return string.format(
+'%d h %02d',fL//3600,fL//60%60)end return math.max(1,math.ceil(fL/60))..' min'
+end local function fL(fM,fN)local fO,fP,fQ=0,0,nil for fR,fS in fM.Items do
+local fT=fS.WeightOverride or(fS.Rarity or{}).Weight or 0 fO+=fT if fR==fN then
+fP=fT fQ=(fS.Rarity or{})._id end end if fP<=0 or fO<=0 then return nil end
+local fR,fS=fP/fO,nil for fT,fU in fM.Pity or{}do if fU.GuaranteedRarity==fQ
+then fS=fU.Threshold end end return fS and(1-(1-fR)^fS)/fR or 1/fR,fS,fQ end
+function dq.ease(fM)local fN,fO,fP=dR[fM],(e:get('GachaOwned')or{})[fM]or{},math
+.huge for fQ in fN.Items do if not fO[fQ]then fP=math.min(fP,(fL(fN,fQ))or math.
+huge)end end return fP end local function fM(fN)local fO,fP=fF[1],fN.Rankup.
+Level if fP>=g.MAX_LEVEL then fO.title.Text='Rang maximum atteint'fO.info.Text=
+''fO.eta.Text=''else local fQ=g.GetRankupCost(fP)fO.title.Text='Rang '..(fP+1)fO
+.info.Text=type(fQ)=='number'and ac(math.min(fN.Power,fQ))..' / '..ac(fQ)..
+' Power'or''fO.eta.Text=type(fQ)~='number'and''or fN.Power>=fQ and'Pr\u{ea}t'or(
+eM.powerH or 0)>0 and fK((fQ-fN.Power)/eM.powerH*3600)or'Mesure...'end local fQ,
+fR=fF[2],dQ()if not fR or not fR.need then fQ.title.Text=
+'Toutes les missions sont finies'fQ.info.Text=''fQ.eta.Text=''else local fS=
+tostring(fR.line)..tostring(fR.stage)..tostring(fR.zone)if fn.key~=fS or fR.have
+<fn.from then fn={key=fS,from=fR.have,at=os.clock()}end local fT=(fR.have-fn.
+from)/math.max(1,os.clock()-fn.at)fQ.title.Text=tostring(fR.name or'Mission')fQ.
+info.Text=((dN[fR.zone]or{}).DisplayName or fR.zone)..'   \u{b7}   '..ac(fR.have
+)..' / '..ac(fR.need)..(fR.of and'   \u{b7}   mission '..fR.stage..' sur '..fR.
+of or'')fQ.eta.Text=fT>0 and fK((fR.need-fR.have)/fT)or'Mesure...'end local fS=(
+fN.GachaStats or{}).TotalSpins or 0 local fT=(fS-fo.from)*3600/math.max(1,os.
+clock()-fo.at)local fU={}for fV,fW in dR do if dJ(fW.RequireZone)then for fX,fY
+in fW.Items do if not((fN.GachaOwned or{})[fV]or{})[fX]then local fZ,f_,f0=fL(fW
+,fX)if fZ then table.insert(fU,{name=fY.Name or fX,from=fW.DisplayName,n=fZ,cap=
+f_,rarity=f0,left=(fN.Inventory.Items[fW.Cost.SubType]or 0)//fW.Cost.Amount})end
+end end end end table.sort(fU,function(fV,fW)return fV.n<fW.n end)for fV,fW in
+fU do local fX=fH[fV]if not fX then local fY=t(fG,0,(fV-1)*42,467,38,'141A2C')fX
+={card=fY,name=w(fY,14,2,260,19,'',q,12),info=w(fY,14,19,300,16,'',r,10),eta=a4(
+fY,300,8,153,22,'',o,13)}fH[fV]=fX end fX.card.Visible=true fX.name.Text=fW.name
+..'   \u{b7}   '..fW.from..'   \u{b7}   '..tostring(fW.rarity)fX.info.Text=
+'environ '..ac(math.ceil(fW.n))..' tirages'..(fW.cap and', garanti \u{e0} '..ac(
+fW.cap)or'')..'   \u{b7}   de quoi en faire '..ac(fW.left)fX.eta.Text=fT>30 and
+'~ '..fK(fW.n/fT*3600)or'auto \u{e9}teint'end for fV=#fU+1,#fH do fH[fV].card.
+Visible=false end fG.CanvasSize=n(0,#fU*42)local fV=0 for fW=1,7 do fV=math.max(
+fV,(fl.days[os.date('%Y-%m-%d',os.time()-(7-fW)*86400)]or{}).p or 0)end for fW,
+fX in fJ do local fY=os.time()-(7-fW)*86400 local fZ=(fl.days[os.date('%Y-%m-%d'
+,fY)]or{}).p or 0 local f_=fV>0 and math.max(2,46*fZ/fV)or 2 fX.bar.Size=n(40,f_
+)fX.bar.Position=n(14+(fW-1)*65+10,88-f_)fX.value.Text=fZ>0 and ac(fZ)or''fX.day
+.Text=os.date('%d/%m',fY)end end local fN=false local fO fO=x(e7,0,404,478,
+'Mettre \u{e0} jour SGHub',function()if fN then return end fN=true fO.Text=
+'T\u{e9}l\u{e9}chargement...'task.spawn(function()local fP,fQ=pcall(function()if
 cJ and isfile('Pulse.luau')then return readfile('Pulse.luau')end return game:
 HttpGet(
 [[https://raw.githubusercontent.com/SpeedyGodsHub/SGHub/main/SGHub.luau]])end)
-local fQ=fO and type(fP)=='string'and#fP>50000 and loadstring(fP,'SGHub')if not
-fQ then fM=false fN.Text='\u{c9}chec, r\u{e9}essaie plus tard'return end fN.Text
-='Mise \u{e0} jour...'task.wait(6)fQ()end)end)function l.drawMore(fO)if a3==20
-then fL(fO)return end for fP,fQ in fx do a5(fQ,k.profile==fP)end fy.Text=k.
-rateBy=='c'and'Coins'or'Power'local fP=fA()for fQ,fR in fz do local fS=fP[fQ]fR.
-card.Visible=fS~=nil if fS then fR.name.Text=fQ..'.  '..fl[fS.id]fR.rate.Text=
-ac(fS.rate)..' / h   \u{b7}   '..fJ(fS.s)end end fB.Text=fC and
-"Je change l'ordre..."or#fP==0 and'Mesure en cours, il faut 1 min par endroit.'
+local fR=fP and type(fQ)=='string'and#fQ>50000 and loadstring(fQ,'SGHub')if not
+fR then fN=false fO.Text='\u{c9}chec, r\u{e9}essaie plus tard'return end fO.Text
+='Mise \u{e0} jour...'task.wait(6)fR()end)end)function l.drawMore(fP)if a3==20
+then fM(fP)return end for fQ,fR in fy do a5(fR,k.profile==fQ)end fz.Text=k.
+rateBy=='c'and'Coins'or'Power'local fQ=fB()for fR,fS in fA do local fT=fQ[fR]fS.
+card.Visible=fT~=nil if fT then fS.name.Text=fR..'.  '..fm[fT.id]fS.rate.Text=
+ac(fT.rate)..' / h   \u{b7}   '..fK(fT.s)end end fC.Text=fD and
+"Je change l'ordre..."or#fQ==0 and'Mesure en cours, il faut 1 min par endroit.'
 or"Change l'ordre des raids et donjons dans Modes de jeu."end function l.
-drawExtra(fO)if a3==16 then e5()elseif a3==17 then e8.Text=eA~=''and eA or k.
-hook and'Lien enregistr\u{e9}'or"Aucun lien : rien n'est envoy\u{e9}"for fP,fQ
-in fa do l.flip(fQ,'',fP=='eco'and k.eco==true or fP~='eco'and k.hookFor[fP]==
-true)end else local fP=os.clock()-eL.since fd.Text=eL.coinsH and ac(eL.coinsH)or
-'Mesure...'fe.Text=eL.coinsH and'+'..ac(eL.coinsH/3600)..' / s'or''ff.Text=
-string.format('+%s en %02d:%02d:%02d',ac(eL.coins),fP//3600,fP//60%60,fP%60)
-local function fQ(fR,fS,fT,fU)fh[fR].title.Text=fS fh[fR].info.Text=fT fh[fR].ok
-.Text=fU and'OK'or'\u{c0} faire'l.bind(fh[fR].ok,'TextColor3',fU and'6CE5AF'or
-'FFC46B')end local fR for fS,fT in dq.chain do if dJ(fT.zone)then fR=fT.zone end
-end fQ(1,'Meilleur monde : '..((dN[fR]or{}).DisplayName or tostring(fR)),
-'Le dernier monde d\u{e9}bloqu\u{e9}, dans Farm > Combat',fO.zone==fR)local fS=(
-(fO.LevelUp or{}).Points or{})local fT=0 for fU,fV in fS do fT+=fV end fQ(2,
-'Points dans Coins : '..(fS.Coins or 0)..' / '..fT,
-'\u{c0} faire dans le jeu, menu Stats. Regarde le prix de Reset avant.',fT>0 and
-(fS.Coins or 0)>=fT*0.9)local fU=fO.Artifacts or{}fQ(3,'Artefact Coins',
-'\u{c0} \u{e9}quiper dans le jeu, menu Artifacts',((fU.Equipped or{}).
-CoinsArtifact)==true)local fV,fW=0,false for fX,fY in fg do fV+=fO.Inventory.
-Items[fY._id]or 0 fW=fW or k.drink[fY._id]==true end dq.coinPots=fW fQ(4,
-'Boire les potions Coins','Tu en as '..fV,fW)fh[4].ok.Text=''l.flip(fi,'',fW)end
-end end if cJ then local ev=cH[13]a8(ev,'Archive',
-'Toutes les donn\u{e9}es du jeu \u{2014} visible seulement par toi.')local ew=
-a6(ev,96,348)j('UIListLayout',ew,{Padding=UDim.new(0,4),SortOrder=Enum.SortOrder
-.LayoutOrder})ew.AutomaticCanvasSize=Enum.AutomaticSize.Y local ex=0 local 
-function ey()for ez,eA in ew:GetChildren()do if eA:IsA('GuiObject')then eA:
-Destroy()end end ex=0 end local function ez(eA)ex+=1 local eB=w(ew,0,0,478,28,eA
-,o,15)eB.LayoutOrder=ex eB.FontFace=l.serif eB.Size=n(478,28)end local function 
-eA(eB,eC,eD)ex+=1 local eE=t(ew,0,0,478,24,'141A2C')eE.LayoutOrder=ex eE.Size=n(
-478,24)w(eE,10,0,300,24,eB,q,12)if eC then a4(eE,250,0,218,24,eC,eD or cA,12)end
-return eE end local eB for eC,eD in d:GetDescendants()do if eD:IsA(
-'ModuleScript')and eD.Name=='StringUtils'then local eE,eF=pcall(require,eD)if eE
-then eB=eF break end end end local function eC(eD)if eB then local eE,eF=pcall(
-function()return eB:abbreviate(eD)end)if eE then return eF end end return ac(eD)
-end local eD={mode=1,room=nil}local eE={}for eF,eG in require(ad.Zones).
-Directory do for eH,eI in eG.Spawners or{}do if eI.EnemyId then eE[tostring(eI.
-EnemyId)]=eF end end end local eF={{'Ennemis',function()local eF={}for eG,eH in
-require(ad.Enemies).Directory do local eI=eE[eG]or'autre'eF[eI]=eF[eI]or{}table.
-insert(eF[eI],{id=eG,e=eH})end for eG,eH in eF do ez('Ennemis \u{b7} '..eG)table
-.sort(eH,function(eI,eJ)return(eI.e.MaxHealth or 0)<(eJ.e.MaxHealth or 0)end)for
-eI,eJ in eH do eA((eJ.e.DisplayName or eJ.id)..'  \u{b7}  '..tostring(eJ.e.
-Difficulty or''),eC(eJ.e.MaxHealth or 0)..' PV')end end end},{'Champions',
-function()for eF,eG in require(ad.Player.ChampionsGachaConfig).Zones do ez(
-'Champions \u{b7} '..eF)for eH,eI in eG.Champions or{}do local eJ=eI.Drop if eJ
-then eA((eJ.Name or eJ.Id)..'  \u{b7}  '..tostring(eI.Rarity and eI.Rarity.Name)
-,'x'..tostring(eJ.Multiplier))end end end end},{'Raids',function()local eF=
-require(ad:FindFirstChild('Dungeon',true))local eG={{n='Frooze',m=require(ad:
+drawExtra(fP)if a3==16 then e6()elseif a3==17 then e9.Text=eB~=''and eB or k.
+hook and'Lien enregistr\u{e9}'or"Aucun lien : rien n'est envoy\u{e9}"for fQ,fR
+in fb do l.flip(fR,'',fQ=='eco'and k.eco==true or fQ~='eco'and k.hookFor[fQ]==
+true)end else local fQ=os.clock()-eM.since fe.Text=eM.coinsH and ac(eM.coinsH)or
+'Mesure...'ff.Text=eM.coinsH and'+'..ac(eM.coinsH/3600)..' / s'or''fg.Text=
+string.format('+%s en %02d:%02d:%02d',ac(eM.coins),fQ//3600,fQ//60%60,fQ%60)
+local function fR(fS,fT,fU,fV)fi[fS].title.Text=fT fi[fS].info.Text=fU fi[fS].ok
+.Text=fV and'OK'or'\u{c0} faire'l.bind(fi[fS].ok,'TextColor3',fV and'6CE5AF'or
+'FFC46B')end local fS for fT,fU in dq.chain do if dJ(fU.zone)then fS=fU.zone end
+end fR(1,'Meilleur monde : '..((dN[fS]or{}).DisplayName or tostring(fS)),
+'Le dernier monde d\u{e9}bloqu\u{e9}, dans Farm > Combat',fP.zone==fS)local fT=(
+(fP.LevelUp or{}).Points or{})local fU=0 for fV,fW in fT do fU+=fW end fR(2,
+'Points dans Coins : '..(fT.Coins or 0)..' / '..fU,
+'\u{c0} faire dans le jeu, menu Stats. Regarde le prix de Reset avant.',fU>0 and
+(fT.Coins or 0)>=fU*0.9)local fV=fP.Artifacts or{}fR(3,'Artefact Coins',
+'\u{c0} \u{e9}quiper dans le jeu, menu Artifacts',((fV.Equipped or{}).
+CoinsArtifact)==true)local fW,fX=0,false for fY,fZ in fh do fW+=fP.Inventory.
+Items[fZ._id]or 0 fX=fX or k.drink[fZ._id]==true end dq.coinPots=fX fR(4,
+'Boire les potions Coins','Tu en as '..fW,fX)fi[4].ok.Text=''l.flip(fj,'',fX)end
+end end if cJ then local ew=cH[13]a8(ew,'Archive',
+'Toutes les donn\u{e9}es du jeu \u{2014} visible seulement par toi.')local ex=
+a6(ew,96,348)j('UIListLayout',ex,{Padding=UDim.new(0,4),SortOrder=Enum.SortOrder
+.LayoutOrder})ex.AutomaticCanvasSize=Enum.AutomaticSize.Y local ey=0 local 
+function ez()for eA,eB in ex:GetChildren()do if eB:IsA('GuiObject')then eB:
+Destroy()end end ey=0 end local function eA(eB)ey+=1 local eC=w(ex,0,0,478,28,eB
+,o,15)eC.LayoutOrder=ey eC.FontFace=l.serif eC.Size=n(478,28)end local function 
+eB(eC,eD,eE)ey+=1 local eF=t(ex,0,0,478,24,'141A2C')eF.LayoutOrder=ey eF.Size=n(
+478,24)w(eF,10,0,300,24,eC,q,12)if eD then a4(eF,250,0,218,24,eD,eE or cA,12)end
+return eF end local eC for eD,eE in d:GetDescendants()do if eE:IsA(
+'ModuleScript')and eE.Name=='StringUtils'then local eF,eG=pcall(require,eE)if eF
+then eC=eG break end end end local function eD(eE)if eC then local eF,eG=pcall(
+function()return eC:abbreviate(eE)end)if eF then return eG end end return ac(eE)
+end local eE={mode=1,room=nil}local eF={}for eG,eH in require(ad.Zones).
+Directory do for eI,eJ in eH.Spawners or{}do if eJ.EnemyId then eF[tostring(eJ.
+EnemyId)]=eG end end end local eG={{'Ennemis',function()local eG={}for eH,eI in
+require(ad.Enemies).Directory do local eJ=eF[eH]or'autre'eG[eJ]=eG[eJ]or{}table.
+insert(eG[eJ],{id=eH,e=eI})end for eH,eI in eG do eA('Ennemis \u{b7} '..eH)table
+.sort(eI,function(eJ,eK)return(eJ.e.MaxHealth or 0)<(eK.e.MaxHealth or 0)end)for
+eJ,eK in eI do eB((eK.e.DisplayName or eK.id)..'  \u{b7}  '..tostring(eK.e.
+Difficulty or''),eD(eK.e.MaxHealth or 0)..' PV')end end end},{'Champions',
+function()for eG,eH in require(ad.Player.ChampionsGachaConfig).Zones do eA(
+'Champions \u{b7} '..eG)for eI,eJ in eH.Champions or{}do local eK=eJ.Drop if eK
+then eB((eK.Name or eK.Id)..'  \u{b7}  '..tostring(eJ.Rarity and eJ.Rarity.Name)
+,'x'..tostring(eK.Multiplier))end end end end},{'Raids',function()local eG=
+require(ad:FindFirstChild('Dungeon',true))local eH={{n='Frooze',m=require(ad:
 FindFirstChild('Raid',true)),kind='wave'},{n='No\u{eb}l',m=require(ad:
 FindFirstChild('ChristmasRaid',true)),kind='wave'},{n='Shadow',m=require(ad.
-Gamemodes.ShadowRaid),kind='wave'},{n='Easy',m=eF,phase=eF.PHASES[1],kind='room'
-},{n='Medium',m=eF,phase=eF.PHASES[2],kind='room'},{n='Hard',m=eF,phase=eF.
-PHASES[3],kind='room'}}local function eH()ey()local eI=eG[eD.mode]local eJ=eI.
-kind=='wave'and eI.m.WAVE_COUNT or eI.m.ROOM_AMOUNT if not eD.room or eD.room>eJ
-then eD.room=eJ end ex+=1 local eK=t(ew,0,0,478,32,'0E1322')eK.LayoutOrder=ex eK
-.Size=n(478,32)eK.BackgroundTransparency=1 for eL,eM in eG do local eN=x(eK,(eL-
-1)*80,0,77,eM.n,function()eD.mode=eL eD.room=nil eH()end)eN.TextSize=12 a5(eN,eL
-==eD.mode)end ex+=1 local eL=t(ew,0,0,478,34,'141A2C')eL.LayoutOrder=ex eL.Size=
-n(478,34)w(eL,12,0,160,34,(eI.kind=='wave'and'Vague'or'Room')..'  '..eD.room..
-' / '..eJ,q,14)local function eM(eN)eD.room=math.clamp(eD.room+eN,1,eJ)eH()end
-x(eL,250,3,34,'\u{2212}',function()eM(-1)end)x(eL,288,3,46,'-10',function()eM(-
-10)end)x(eL,338,3,46,'+10',function()eM(10)end)x(eL,388,3,34,'+',function()eM(1)
-end)x(eL,426,3,46,'Max',function()eD.room=eJ eH()end)ez((eI.kind=='wave'and
-'Vague 'or'Room ')..eD.room.."  \u{b7}  DPS moyen de toute l'\u{e9}quipe")local
-eN=eI.kind=='wave'or eI.m.IsBossRoom(eD.room)local eO=eI.kind=='wave'and eI.m.
-ENEMIES_PER_WAVE or eN and eI.m.BOSS_ADDS or eI.m.ENEMIES_PER_ROOM local eP=eI.
-kind=='wave'and eI.m.WAVE_DURATION or eI.m.GetRoomDuration(eD.room)for eQ=1,12
-do ex+=1 local eR=t(ew,0,0,478,24,'141A2C')eR.LayoutOrder=ex eR.Size=n(478,24)w(
-eR,10,0,66,24,eQ..' j',q,12)local eS,eT,eU=pcall(function()local eS=eI.kind==
-'wave'and eI.m.GetWaveEnemyHealth(eD.room)or eI.m.GetRoomEnemyHealth(eI.phase,eD
-.room)local eT=eI.m.GetPartyHealthMultiplier(eQ)return eS*eT,eS*eI.m.
-GetBossHealthMultiplier(eD.room)*eT end)if eS then w(eR,52,0,130,24,'Mob  '..eC(
-eT),r,12)w(eR,184,0,136,24,eN and'Boss  '..eC(eU)or'Pas de boss',r,12)a4(eR,318,
-0,150,24,'DPS  '..eC((eT*eO+(eN and eU or 0))/eP),o,12)else a4(eR,80,0,388,24,
-'\u{2014}',r,12)end end end eH()end},{'Update 1',function()local function eF(eG)
-return string.format('+%g %%',eG*100)end ez('Classes')local eG,eH={},0 for eI,eJ
-in require(ad.GachaConfig.ClassGacha).Items do local eK=eJ.WeightOverride or eJ.
-Rarity.Weight eH+=eK table.insert(eG,{c=eJ,w=eK})end table.sort(eG,function(eI,
-eJ)return eI.c.Rarity.Order<eJ.c.Rarity.Order end)for eI,eJ in eG do eA(eJ.c.
-Name..'  \u{b7}  '..eJ.c.Rarity.Name..'  \u{b7}  '..string.format('%.3g %%',eJ.w
-/eH*100),'x'..eJ.c.Multipliers[1].Amount..' '..eJ.c.Multipliers[1].Type)end ez(
-'Prestige')local eI=require(ad.Player.LevelConfig)for eJ=0,eI.MAX_PRESTIGE do
-eA('Prestige '..eJ..'  \u{b7}  niveau max '..eI.GetMaxLevel(eJ),eI.
-GetPointsPerLevel(eJ)..' pts / niveau')end ez('Rang de chasseur')local eJ=
-require(ad.HunterRankConfig)for eK,eL in eJ.Ranks do eA('Rang '..eL.Letter..
-'  \u{b7}  d\u{e8}s le niveau '..eL.FromLevel,eF(eL.FromLevel*eJ.POWER_PER_LEVEL
-)..' Power')end eA('Niveau max  \u{b7}  '..eJ.MAX_LEVEL,eF(eJ.MAX_LEVEL*eJ.
-POWER_PER_LEVEL)..' Power')ez('Ombres')local eK=require(ad.ShadowsConfig)eG={}
-for eL,eM in eK.Shadows do table.insert(eG,eM)end table.sort(eG,function(eL,eM)
-return eL.Power<eM.Power end)for eL,eM in eG do eA(eM.FullName,'x'..string.
-format('%.4g',eM.Power))end ez(
-'Notes des ombres  \u{b7}  bonus de d\u{e9}g\u{e2}ts')for eL,eM in eK.CLASSES do
-eA('Note '..eM.Letter,eF(eM.Damage))end end},{'Titres',function()ez('Titres')for
-eF,eG in(require(ad.Titles).Directory or{})do eA(type(eG)=='table'and(eG.
-DisplayName or eF)or tostring(eG),tostring(eF),p)end end},{'Notations',function(
-)ez('Notations  \u{b7}  du plus petit au plus grand')local eF={'mille','million'
+Gamemodes.ShadowRaid),kind='wave'},{n='Easy',m=eG,phase=eG.PHASES[1],kind='room'
+},{n='Medium',m=eG,phase=eG.PHASES[2],kind='room'},{n='Hard',m=eG,phase=eG.
+PHASES[3],kind='room'}}local function eI()ez()local eJ=eH[eE.mode]local eK=eJ.
+kind=='wave'and eJ.m.WAVE_COUNT or eJ.m.ROOM_AMOUNT if not eE.room or eE.room>eK
+then eE.room=eK end ey+=1 local eL=t(ex,0,0,478,32,'0E1322')eL.LayoutOrder=ey eL
+.Size=n(478,32)eL.BackgroundTransparency=1 for eM,eN in eH do local eO=x(eL,(eM-
+1)*80,0,77,eN.n,function()eE.mode=eM eE.room=nil eI()end)eO.TextSize=12 a5(eO,eM
+==eE.mode)end ey+=1 local eM=t(ex,0,0,478,34,'141A2C')eM.LayoutOrder=ey eM.Size=
+n(478,34)w(eM,12,0,160,34,(eJ.kind=='wave'and'Vague'or'Room')..'  '..eE.room..
+' / '..eK,q,14)local function eN(eO)eE.room=math.clamp(eE.room+eO,1,eK)eI()end
+x(eM,250,3,34,'\u{2212}',function()eN(-1)end)x(eM,288,3,46,'-10',function()eN(-
+10)end)x(eM,338,3,46,'+10',function()eN(10)end)x(eM,388,3,34,'+',function()eN(1)
+end)x(eM,426,3,46,'Max',function()eE.room=eK eI()end)eA((eJ.kind=='wave'and
+'Vague 'or'Room ')..eE.room.."  \u{b7}  DPS moyen de toute l'\u{e9}quipe")local
+eO=eJ.kind=='wave'or eJ.m.IsBossRoom(eE.room)local eP=eJ.kind=='wave'and eJ.m.
+ENEMIES_PER_WAVE or eO and eJ.m.BOSS_ADDS or eJ.m.ENEMIES_PER_ROOM local eQ=eJ.
+kind=='wave'and eJ.m.WAVE_DURATION or eJ.m.GetRoomDuration(eE.room)for eR=1,12
+do ey+=1 local eS=t(ex,0,0,478,24,'141A2C')eS.LayoutOrder=ey eS.Size=n(478,24)w(
+eS,10,0,66,24,eR..' j',q,12)local eT,eU,eV=pcall(function()local eT=eJ.kind==
+'wave'and eJ.m.GetWaveEnemyHealth(eE.room)or eJ.m.GetRoomEnemyHealth(eJ.phase,eE
+.room)local eU=eJ.m.GetPartyHealthMultiplier(eR)return eT*eU,eT*eJ.m.
+GetBossHealthMultiplier(eE.room)*eU end)if eT then w(eS,52,0,130,24,'Mob  '..eD(
+eU),r,12)w(eS,184,0,136,24,eO and'Boss  '..eD(eV)or'Pas de boss',r,12)a4(eS,318,
+0,150,24,'DPS  '..eD((eU*eP+(eO and eV or 0))/eQ),o,12)else a4(eS,80,0,388,24,
+'\u{2014}',r,12)end end end eI()end},{'Update 1',function()local function eG(eH)
+return string.format('+%g %%',eH*100)end eA('Classes')local eH,eI={},0 for eJ,eK
+in require(ad.GachaConfig.ClassGacha).Items do local eL=eK.WeightOverride or eK.
+Rarity.Weight eI+=eL table.insert(eH,{c=eK,w=eL})end table.sort(eH,function(eJ,
+eK)return eJ.c.Rarity.Order<eK.c.Rarity.Order end)for eJ,eK in eH do eB(eK.c.
+Name..'  \u{b7}  '..eK.c.Rarity.Name..'  \u{b7}  '..string.format('%.3g %%',eK.w
+/eI*100),'x'..eK.c.Multipliers[1].Amount..' '..eK.c.Multipliers[1].Type)end eA(
+'Prestige')local eJ=require(ad.Player.LevelConfig)for eK=0,eJ.MAX_PRESTIGE do
+eB('Prestige '..eK..'  \u{b7}  niveau max '..eJ.GetMaxLevel(eK),eJ.
+GetPointsPerLevel(eK)..' pts / niveau')end eA('Rang de chasseur')local eK=
+require(ad.HunterRankConfig)for eL,eM in eK.Ranks do eB('Rang '..eM.Letter..
+'  \u{b7}  d\u{e8}s le niveau '..eM.FromLevel,eG(eM.FromLevel*eK.POWER_PER_LEVEL
+)..' Power')end eB('Niveau max  \u{b7}  '..eK.MAX_LEVEL,eG(eK.MAX_LEVEL*eK.
+POWER_PER_LEVEL)..' Power')eA('Ombres')local eL=require(ad.ShadowsConfig)eH={}
+for eM,eN in eL.Shadows do table.insert(eH,eN)end table.sort(eH,function(eM,eN)
+return eM.Power<eN.Power end)for eM,eN in eH do eB(eN.FullName,'x'..string.
+format('%.4g',eN.Power))end eA(
+'Notes des ombres  \u{b7}  bonus de d\u{e9}g\u{e2}ts')for eM,eN in eL.CLASSES do
+eB('Note '..eN.Letter,eG(eN.Damage))end end},{'Titres',function()eA('Titres')for
+eG,eH in(require(ad.Titles).Directory or{})do eB(type(eH)=='table'and(eH.
+DisplayName or eG)or tostring(eH),tostring(eG),p)end end},{'Notations',function(
+)eA('Notations  \u{b7}  du plus petit au plus grand')local eG={'mille','million'
 ,'milliard','billion','billiard','trillion','trilliard','quadrillion',
-'quadrilliard','quintillion','quintilliard'}for eG=1,102 do local eH=eC(10^(3*eG
-)):match('^[%d%.,]+%s*(%a%w*)$')if not eH then break end local eI=ab[eG+1]eA(eH
-..(eF[eG]and'  \u{b7}  '..eF[eG]or'')..(eI and eI~=eH and'  \u{b7}  '..eI..
-' dans SGHub'or''),'1 et '..(3*eG)..' z\u{e9}ros')end end}}local eG={}for eH,eI
-in eF do eG[eH]=x(ev,(eH-1)*80,56,77,eI[1],function()for eJ,eK in eG do a5(eK,eJ
-==eH)end ey()eI[2]()ew.CanvasPosition=Vector2.zero end)eG[eH].TextSize=12 end
-a5(eG[1],true)eF[1][2]()end local function ev(ew)if a3==8 then for ex,ey in di
-do ey.here.Visible=ew.zone==ey.key if ey.g then local ez,eA=0,0 for eB in ey.g.
-Items do eA+=1 if((ew.GachaOwned or{})[ey.id]or{})[eB]then ez+=1 end end ey.
-owned.Text=ez..' / '..eA ey.tile.Text=ey.g.DisplayName..'    \u{b7}    '..ez..
-' / '..eA..' obtenus    \u{203a}'local eB=ey.g.Cost local eC=ew.Inventory.Items[
-eB.SubType]or 0 local eD=require(ad.Items).Directory[eB.SubType]ey.status.Text=
-ac(eC)..' '..(eD and eD.DisplayName or eB.SubType)..'   \u{b7}   '..eB.Amount..
-' par tirage'else ey.status.Text='Voir les syst\u{e8}mes de la zone'end end
-elseif a3>=19 then l.drawMore(ew)elseif a3>=16 then l.drawExtra(ew)elseif a3==7
-then dq.draw(ew)elseif a3==9 then l.drawGames(ew)elseif a3==11 then l.drawAuto(
-ew)elseif a3==12 then l.drawSummon(ew)elseif a3==14 then l.drawMerchant(ew)
-elseif a3==15 then l.drawProg(ew)end end local ew={}local function ex()cP:
-ClearAllChildren()local ey=cM.Text:lower()local ez=0 local function eA(eB,eC)if
-ez>=7 or not eB:lower():find(ey,1,true)then return end x(cP,8,7+ez*34,344,eB,
-function()cM.Text=''cP.Visible=false eC()end)ez+=1 end if ey~=''then for eB,eC
-in cG do eA(eC,function()bi(eB)end)end for eB,eC in di do eA(eC.c.DisplayName..(
-eC.g and'  \u{b7}  '..eC.g.DisplayName or''),function()bi(8)dh.CanvasPosition=
-Vector2.new(0,(eB-1)*141)end)end eA('Apparence et th\u{e8}mes',function()bi(6)l.
-switch(true)end)eA('R\u{e9}glages  \u{b7}  Mode anonyme et raccourci',function()
-bi(6)end)end if ez==0 and ey~=''then w(cP,12,4,330,35,'Aucun r\u{e9}sultat',r,14
-)ez=1 end cP.Size=n(360,13+ez*34)cP.Visible=ez>0 end cM:
-GetPropertyChangedSignal('Text'):Connect(ex)local ey=-3 function l.tick(ez,eA)if
+'quadrilliard','quintillion','quintilliard'}for eH=1,102 do local eI=eD(10^(3*eH
+)):match('^[%d%.,]+%s*(%a%w*)$')if not eI then break end local eJ=ab[eH+1]eB(eI
+..(eG[eH]and'  \u{b7}  '..eG[eH]or'')..(eJ and eJ~=eI and'  \u{b7}  '..eJ..
+' dans SGHub'or''),'1 et '..(3*eH)..' z\u{e9}ros')end end}}local eH={}for eI,eJ
+in eG do eH[eI]=x(ew,(eI-1)*80,56,77,eJ[1],function()for eK,eL in eH do a5(eL,eK
+==eI)end ez()eJ[2]()ex.CanvasPosition=Vector2.zero end)eH[eI].TextSize=12 end
+a5(eH[1],true)eG[1][2]()end local function ew(ex)if a3==8 then for ey,ez in di
+do ez.here.Visible=ex.zone==ez.key if ez.g then local eA,eB=0,0 for eC in ez.g.
+Items do eB+=1 if((ex.GachaOwned or{})[ez.id]or{})[eC]then eA+=1 end end ez.
+owned.Text=eA..' / '..eB ez.tile.Text=ez.g.DisplayName..'    \u{b7}    '..eA..
+' / '..eB..' obtenus    \u{203a}'local eC=ez.g.Cost local eD=ex.Inventory.Items[
+eC.SubType]or 0 local eE=require(ad.Items).Directory[eC.SubType]ez.status.Text=
+ac(eD)..' '..(eE and eE.DisplayName or eC.SubType)..'   \u{b7}   '..eC.Amount..
+' par tirage'else ez.status.Text='Voir les syst\u{e8}mes de la zone'end end
+elseif a3>=19 then l.drawMore(ex)elseif a3>=16 then l.drawExtra(ex)elseif a3==7
+then dq.draw(ex)elseif a3==9 then l.drawGames(ex)elseif a3==11 then l.drawAuto(
+ex)elseif a3==12 then l.drawSummon(ex)elseif a3==14 then l.drawMerchant(ex)
+elseif a3==15 then l.drawProg(ex)end end local ex={}local function ey()cP:
+ClearAllChildren()local ez=cM.Text:lower()local eA=0 local function eB(eC,eD)if
+eA>=7 or not eC:lower():find(ez,1,true)then return end x(cP,8,7+eA*34,344,eC,
+function()cM.Text=''cP.Visible=false eD()end)eA+=1 end if ez~=''then for eC,eD
+in cG do eB(eD,function()bi(eC)end)end for eC,eD in di do eB(eD.c.DisplayName..(
+eD.g and'  \u{b7}  '..eD.g.DisplayName or''),function()bi(8)dh.CanvasPosition=
+Vector2.new(0,(eC-1)*141)end)end eB('Apparence et th\u{e8}mes',function()bi(6)l.
+switch(true)end)eB('R\u{e9}glages  \u{b7}  Mode anonyme et raccourci',function()
+bi(6)end)end if eA==0 and ez~=''then w(cP,12,4,330,35,'Aucun r\u{e9}sultat',r,14
+)eA=1 end cP.Size=n(360,13+eA*34)cP.Visible=eA>0 end cM:
+GetPropertyChangedSignal('Text'):Connect(ey)local ez=-3 function l.tick(eA,eB)if
 not cD.Visible then return end cV.Text=k.anon and'Joueur priv\u{e9}'or'@'..b.
-Name cU.Image=k.anon and''or aM if ez-ey>=0.8 then ey=ez local eB=e:get()cX.Text
-=tostring(eB.zone)cY.Text=string.format('%02d:%02d:%02d',eA//3600,eA//60%60,eA%
-60)cW.Text=bQ.Text..' Power'ev(eB)end end local ez=l.onPage l.onPage=function()
-ey=-3 cM.Text=''ez()cV.Text=k.anon and'Joueur priv\u{e9}'or'@'..b.Name cU.Image=
-k.anon and''or aM end local function eA(eB)if eB:IsA('TextButton')and not eB:
-IsDescendantOf(da)and not eB:IsDescendantOf(cE)and not eB:IsDescendantOf(cP)then
-eB.Activated:Connect(function()if eB.Text~=''then c2(2,eB.Text:sub(1,40))end end
-)end end for eB,eC in s:GetDescendants()do eA(eC)end _(s.DescendantAdded,eA)c2(3
+Name cU.Image=k.anon and''or aM if eA-ez>=0.8 then ez=eA local eC=e:get()cX.Text
+=tostring(eC.zone)cY.Text=string.format('%02d:%02d:%02d',eB//3600,eB//60%60,eB%
+60)cW.Text=bQ.Text..' Power'ew(eC)end end local eA=l.onPage l.onPage=function()
+ez=-3 cM.Text=''eA()cV.Text=k.anon and'Joueur priv\u{e9}'or'@'..b.Name cU.Image=
+k.anon and''or aM end local function eB(eC)if eC:IsA('TextButton')and not eC:
+IsDescendantOf(da)and not eC:IsDescendantOf(cE)and not eC:IsDescendantOf(cP)then
+eC.Activated:Connect(function()if eC.Text~=''then c2(2,eC.Text:sub(1,40))end end
+)end end for eC,eD in s:GetDescendants()do eB(eD)end _(s.DescendantAdded,eB)c2(3
 ,'Interface charg\u{e9}e')end l.workspace()l.style()local cA=false bi(1)local 
 function cB()if b_.BackgroundColor3~=m(o)then l.primary(b_)end local cC=s.
 AbsoluteSize v.Scale=math.max(0.1,math.min(cC.X/(u.Size.X.Offset+6),cC.Y/(u.Size
